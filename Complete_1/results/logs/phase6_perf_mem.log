@@ -1,0 +1,121 @@
+[2026-12-31 09:52:42] >>> Spawning isolated subprocess for Phase VI stage: aurel_1_7b_avx2
+[2026-12-31 09:52:42] [aurel_1_7b_avx2] Starting AUREL benchmark (SmolLM2-1.7B, backend=cpu_avx2)
+[2026-12-31 09:52:42] [aurel_1_7b_avx2] Loaded in 468.4 ms | RSS=611.8 MiB | mmap=3072.0 MiB, owned_heap=384.4 MiB
+[2026-12-31 09:52:44] [aurel_1_7b_avx2] Warm-up complete.
+[2026-12-31 09:52:49]   [aurel_1_7b_avx2] short_5_gen16 run 1/3: prefill=547.6ms (9.1 tok/s), decode=5245.9ms (3.05 tok/s), total=5793.5ms, RSS=3684.4MiB, Peak=3693.4MiB
+[2026-12-31 09:52:55]   [aurel_1_7b_avx2] short_5_gen16 run 2/3: prefill=626.9ms (8.0 tok/s), decode=5031.8ms (3.18 tok/s), total=5658.7ms, RSS=3503.3MiB, Peak=3693.4MiB
+[2026-12-31 09:53:00]   [aurel_1_7b_avx2] short_5_gen16 run 3/3: prefill=566.3ms (8.8 tok/s), decode=4679.4ms (3.42 tok/s), total=5245.7ms, RSS=3481.9MiB, Peak=3693.4MiB
+[2026-12-31 09:53:07]   [aurel_1_7b_avx2] medium_34_gen16 run 1/3: prefill=1037.7ms (32.8 tok/s), decode=4472.3ms (3.58 tok/s), total=5510.0ms, RSS=3484.6MiB, Peak=3693.4MiB
+[2026-12-31 09:53:11]   [aurel_1_7b_avx2] medium_34_gen16 run 2/3: prefill=761.9ms (44.6 tok/s), decode=3557.5ms (4.50 tok/s), total=4319.4ms, RSS=3484.6MiB, Peak=3693.4MiB
+[2026-12-31 09:53:16]   [aurel_1_7b_avx2] medium_34_gen16 run 3/3: prefill=765.9ms (44.4 tok/s), decode=3525.1ms (4.54 tok/s), total=4291.0ms, RSS=3484.7MiB, Peak=3693.4MiB
+[2026-12-31 09:53:29] [aurel_1_7b_avx2] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\_tmp_phase6\aurel_1_7b_avx2.json
+[2026-12-31 09:53:29] >>> Spawning isolated subprocess for Phase VI stage: aurel_1_7b_scalar
+[2026-12-31 09:53:30] [aurel_1_7b_scalar] Starting AUREL benchmark (SmolLM2-1.7B, backend=cpu_scalar)
+[2026-12-31 09:53:31] [aurel_1_7b_scalar] Loaded in 1213.8 ms | RSS=612.6 MiB | mmap=3072.0 MiB, owned_heap=384.4 MiB
+[2026-12-31 09:54:18]   [aurel_1_7b_scalar] short_5_gen4 run 1/1: prefill=25156.5ms (0.2 tok/s), decode=21334.2ms (0.19 tok/s), total=46491.4ms, RSS=3459.1MiB, Peak=3462.9MiB
+[2026-12-31 09:54:18] [aurel_1_7b_scalar] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\_tmp_phase6\aurel_1_7b_scalar.json
+[2026-12-31 09:54:18] >>> Spawning isolated subprocess for Phase VI stage: hf_1_7b_fp32_offload
+[2026-12-31 09:54:36] [hf_1_7b_fp32_offload] Starting HF benchmark (SmolLM2-1.7B, dtype=fp32, disk_offload=True)
+[2026-12-31 09:54:52] [hf_1_7b_fp32_offload] Loaded HF in 16026.7 ms | RSS=356.9 MiB, Peak=3623.2 MiB
+[2026-12-31 09:56:20]   [hf_1_7b_fp32_offload] short_5_gen8 run 1/1: prefill=11997.6ms (0.4 tok/s), decode=74039.4ms (0.11 tok/s), total=86037.0ms, RSS=2320.6MiB, Peak=3623.2MiB
+[2026-12-31 09:56:20] [hf_1_7b_fp32_offload] Cleaned up temporary offload folder D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\logs\_tmp_hf_offload
+[2026-12-31 09:56:20] [hf_1_7b_fp32_offload] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\_tmp_phase6\hf_1_7b_fp32_offload.json
+[2026-12-31 09:56:22] >>> Spawning isolated subprocess for Phase VI stage: aurel_135m_avx2
+[2026-12-31 09:56:22] [aurel_135m_avx2] Starting AUREL benchmark (SmolLM2-135M, backend=cpu_avx2)
+[2026-12-31 09:56:22] [aurel_135m_avx2] Loaded in 366.6 ms | RSS=198.3 MiB | mmap=202.5 MiB, owned_heap=108.1 MiB
+[2026-12-31 09:56:23] [aurel_135m_avx2] Warm-up complete.
+[2026-12-31 09:56:24]   [aurel_135m_avx2] short_5_gen16 run 1/3: prefill=30.7ms (162.9 tok/s), decode=380.9ms (42.00 tok/s), total=411.6ms, RSS=401.5MiB, Peak=402.9MiB
+[2026-12-31 09:56:24]   [aurel_135m_avx2] short_5_gen16 run 2/3: prefill=40.4ms (123.7 tok/s), decode=396.4ms (40.36 tok/s), total=436.9ms, RSS=402.2MiB, Peak=403.2MiB
+[2026-12-31 09:56:24]   [aurel_135m_avx2] short_5_gen16 run 3/3: prefill=29.7ms (168.2 tok/s), decode=371.3ms (43.09 tok/s), total=401.0ms, RSS=401.6MiB, Peak=403.3MiB
+[2026-12-31 09:56:25]   [aurel_135m_avx2] medium_34_gen16 run 1/3: prefill=53.4ms (637.1 tok/s), decode=372.3ms (42.97 tok/s), total=425.7ms, RSS=402.0MiB, Peak=405.3MiB
+[2026-12-31 09:56:25]   [aurel_135m_avx2] medium_34_gen16 run 2/3: prefill=48.2ms (705.7 tok/s), decode=375.1ms (42.65 tok/s), total=423.3ms, RSS=402.1MiB, Peak=405.4MiB
+[2026-12-31 09:56:26]   [aurel_135m_avx2] medium_34_gen16 run 3/3: prefill=55.0ms (617.8 tok/s), decode=368.9ms (43.37 tok/s), total=424.0ms, RSS=402.2MiB, Peak=405.4MiB
+[2026-12-31 09:56:26] [aurel_135m_avx2] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\_tmp_phase6\aurel_135m_avx2.json
+[2026-12-31 09:56:26] >>> Spawning isolated subprocess for Phase VI stage: aurel_135m_scalar
+[2026-12-31 09:56:26] [aurel_135m_scalar] Starting AUREL benchmark (SmolLM2-135M, backend=cpu_scalar)
+[2026-12-31 09:56:26] [aurel_135m_scalar] Loaded in 195.9 ms | RSS=198.1 MiB | mmap=202.5 MiB, owned_heap=108.1 MiB
+[2026-12-31 09:56:27] [aurel_135m_scalar] Warm-up complete.
+[2026-12-31 09:56:30]   [aurel_135m_scalar] short_5_gen16 run 1/3: prefill=550.9ms (9.1 tok/s), decode=2015.7ms (7.94 tok/s), total=2566.6ms, RSS=401.2MiB, Peak=402.5MiB
+[2026-12-31 09:56:32]   [aurel_135m_scalar] short_5_gen16 run 2/3: prefill=546.2ms (9.2 tok/s), decode=2013.2ms (7.95 tok/s), total=2559.4ms, RSS=401.8MiB, Peak=402.8MiB
+[2026-12-31 09:56:35]   [aurel_135m_scalar] short_5_gen16 run 3/3: prefill=544.6ms (9.2 tok/s), decode=2019.0ms (7.92 tok/s), total=2563.6ms, RSS=401.4MiB, Peak=402.9MiB
+[2026-12-31 09:56:40]   [aurel_135m_scalar] medium_34_gen16 run 1/3: prefill=3518.0ms (9.7 tok/s), decode=2022.5ms (7.91 tok/s), total=5540.5ms, RSS=401.6MiB, Peak=404.7MiB
+[2026-12-31 09:56:46]   [aurel_135m_scalar] medium_34_gen16 run 2/3: prefill=3527.7ms (9.6 tok/s), decode=2035.0ms (7.86 tok/s), total=5562.8ms, RSS=402.2MiB, Peak=404.8MiB
+[2026-12-31 09:56:52]   [aurel_135m_scalar] medium_34_gen16 run 3/3: prefill=3528.7ms (9.6 tok/s), decode=2033.9ms (7.87 tok/s), total=5562.6ms, RSS=401.7MiB, Peak=404.8MiB
+[2026-12-31 09:56:52] [aurel_135m_scalar] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\_tmp_phase6\aurel_135m_scalar.json
+[2026-12-31 09:56:52] >>> Spawning isolated subprocess for Phase VI stage: hf_135m_fp32
+[2026-12-31 09:57:08] [hf_135m_fp32] Starting HF benchmark (SmolLM2-135M, dtype=fp32, disk_offload=False)
+[2026-12-31 09:57:09] [hf_135m_fp32] Loaded HF in 506.1 ms | RSS=958.9 MiB, Peak=1215.1 MiB
+[2026-12-31 09:57:09] [hf_135m_fp32] Warm-up complete.
+[2026-12-31 09:57:10]   [hf_135m_fp32] short_5_gen16 run 1/3: prefill=80.1ms (62.4 tok/s), decode=895.4ms (17.87 tok/s), total=975.5ms, RSS=965.4MiB, Peak=1215.1MiB
+[2026-12-31 09:57:11]   [hf_135m_fp32] short_5_gen16 run 2/3: prefill=77.8ms (64.3 tok/s), decode=905.7ms (17.67 tok/s), total=983.5ms, RSS=965.9MiB, Peak=1215.1MiB
+[2026-12-31 09:57:13]   [hf_135m_fp32] short_5_gen16 run 3/3: prefill=70.9ms (70.5 tok/s), decode=878.1ms (18.22 tok/s), total=949.0ms, RSS=965.4MiB, Peak=1215.1MiB
+[2026-12-31 09:57:14]   [hf_135m_fp32] medium_34_gen16 run 1/3: prefill=93.5ms (363.7 tok/s), decode=931.0ms (17.19 tok/s), total=1024.5ms, RSS=975.0MiB, Peak=1215.1MiB
+[2026-12-31 09:57:15]   [hf_135m_fp32] medium_34_gen16 run 2/3: prefill=90.5ms (375.8 tok/s), decode=902.0ms (17.74 tok/s), total=992.4ms, RSS=975.0MiB, Peak=1215.1MiB
+[2026-12-31 09:57:16]   [hf_135m_fp32] medium_34_gen16 run 3/3: prefill=89.8ms (378.8 tok/s), decode=917.8ms (17.43 tok/s), total=1007.5ms, RSS=975.0MiB, Peak=1215.1MiB
+[2026-12-31 09:57:16] [hf_135m_fp32] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\_tmp_phase6\hf_135m_fp32.json
+[2026-12-31 09:57:17] >>> Spawning isolated subprocess for Phase VI stage: hf_135m_bf16
+[2026-12-31 09:57:27] [hf_135m_bf16] Starting HF benchmark (SmolLM2-135M, dtype=bf16, disk_offload=False)
+[2026-12-31 09:57:28] [hf_135m_bf16] Loaded HF in 337.4 ms | RSS=444.4 MiB, Peak=444.4 MiB
+[2026-12-31 09:57:28] [hf_135m_bf16] Warm-up complete.
+[2026-12-31 09:57:29]   [hf_135m_bf16] short_5_gen16 run 1/3: prefill=88.1ms (56.8 tok/s), decode=691.6ms (23.13 tok/s), total=779.7ms, RSS=705.0MiB, Peak=705.0MiB
+[2026-12-31 09:57:30]   [hf_135m_bf16] short_5_gen16 run 2/3: prefill=85.1ms (58.8 tok/s), decode=696.7ms (22.97 tok/s), total=781.8ms, RSS=705.7MiB, Peak=705.7MiB
+[2026-12-31 09:57:31]   [hf_135m_bf16] short_5_gen16 run 3/3: prefill=86.4ms (57.9 tok/s), decode=686.9ms (23.29 tok/s), total=773.5ms, RSS=704.8MiB, Peak=705.9MiB
+[2026-12-31 09:57:32]   [hf_135m_bf16] medium_34_gen16 run 1/3: prefill=468.7ms (72.5 tok/s), decode=722.6ms (22.14 tok/s), total=1191.6ms, RSS=705.5MiB, Peak=709.5MiB
+[2026-12-31 09:57:34]   [hf_135m_bf16] medium_34_gen16 run 2/3: prefill=465.7ms (73.0 tok/s), decode=731.3ms (21.88 tok/s), total=1197.2ms, RSS=705.9MiB, Peak=709.5MiB
+[2026-12-31 09:57:35]   [hf_135m_bf16] medium_34_gen16 run 3/3: prefill=493.9ms (68.8 tok/s), decode=723.8ms (22.11 tok/s), total=1217.9ms, RSS=705.8MiB, Peak=709.6MiB
+[2026-12-31 09:57:35] [hf_135m_bf16] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\_tmp_phase6\hf_135m_bf16.json
+[2026-12-31 09:57:36] >>> Spawning isolated subprocess for Phase VI stage: aggregate
+[2026-12-31 09:57:36] Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\phase6_performance_benchmarks.json, D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\performance\phase6_performance_summary.csv, and D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\memory\phase6_memory_audit.json
+[2026-12-31 09:57:36] === PHASE VI COMPARISONS ===
+[2026-12-31 09:57:36] {
+  "135m_avx2_vs_scalar_speedup": {
+    "short_prefill_speedup_x": 17.792,
+    "short_decode_speedup_x": 5.292,
+    "short_total_speedup_x": 6.228,
+    "medium_prefill_speedup_x": 66.102,
+    "medium_decode_speedup_x": 5.463,
+    "medium_total_speedup_x": 13.12
+  },
+  "1_7b_avx2_vs_scalar_speedup": {
+    "short_5tok_prefill_speedup_x": 44.425,
+    "decode_fwd_per_step_speedup_x": 20.333,
+    "aurel_avx2_decode_fwd_ms_per_step": 349.4212,
+    "aurel_scalar_decode_fwd_ms_per_step": 7104.9466
+  },
+  "135m_in_memory_aurel_avx2_vs_hf_fp32": {
+    "disk_offloaded": false,
+    "short_prefill_ratio_hf_over_aurel": 2.533,
+    "short_decode_ratio_hf_over_aurel": 2.351,
+    "short_total_ratio_hf_over_aurel": 2.37,
+    "medium_prefill_ratio_hf_over_aurel": 1.695,
+    "medium_decode_ratio_hf_over_aurel": 2.465,
+    "medium_total_ratio_hf_over_aurel": 2.376,
+    "peak_rss_aurel_mb": 405.383,
+    "peak_rss_hf_fp32_mb": 1215.129
+  },
+  "135m_in_memory_aurel_avx2_vs_hf_bf16": {
+    "disk_offloaded": false,
+    "short_prefill_ratio_hf_over_aurel": 2.815,
+    "short_decode_ratio_hf_over_aurel": 1.816,
+    "short_total_ratio_hf_over_aurel": 1.894,
+    "medium_prefill_ratio_hf_over_aurel": 8.783,
+    "medium_decode_ratio_hf_over_aurel": 1.944,
+    "medium_total_ratio_hf_over_aurel": 2.824,
+    "peak_rss_aurel_mb": 405.383,
+    "peak_rss_hf_bf16_mb": 709.52
+  },
+  "1_7b_aurel_in_memory_vs_hf_fp32_disk_offloaded": {
+    "caveat": "NOT APPLES-TO-APPLES: HF FP32 requires disk offloading on this 7.87 GiB RAM host (max_memory=2500MiB), whereas AUREL runs 100% in-memory via read-only safetensors mmap.",
+    "aurel_disk_offloaded": false,
+    "hf_disk_offloaded": true,
+    "aurel_load_ms": 468.3716,
+    "hf_load_ms": 16026.6503,
+    "aurel_prefill_5tok_ms": 566.2746,
+    "hf_prefill_5tok_ms": 11997.5742,
+    "aurel_decode_tok_s": 3.1798,
+    "hf_decode_tok_s": 0.1081,
+    "aurel_peak_rss_mb": 3693.395,
+    "hf_peak_rss_mb": 3623.23
+  }
+}
+[2026-12-31 09:57:36] Phase VI Performance & Memory Audit COMPLETE.

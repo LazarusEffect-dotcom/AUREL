@@ -1,0 +1,42 @@
+{
+  "hf_prompt_ids": [
+    34505,
+    5290,
+    314,
+    14702,
+    260,
+    905,
+    975
+  ],
+  "aurel_prompt_ids": [
+    34505,
+    5290,
+    314,
+    14702,
+    260,
+    905,
+    975
+  ],
+  "prompt_id_parity": true,
+  "prompt_decode_parity": true,
+  "generated_ids": [
+    357,
+    314,
+    253,
+    1835,
+    338,
+    416,
+    325,
+    4035,
+    288,
+    2743,
+    897,
+    2729,
+    30,
+    657,
+    314,
+    253
+  ],
+  "hf_generated_decode": " it is a technology that can be applied to almost every industry. It is a",
+  "aurel_generated_decode": " it is a technology that can be applied to almost every industry. It is a"
+}

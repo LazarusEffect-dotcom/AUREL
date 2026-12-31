@@ -1,0 +1,80 @@
+{
+  "model": "Models\\SmolLM2-1.7B",
+  "prompt": "Artificial intelligence is transforming the world because",
+  "input_token_ids": [
+    34505,
+    5290,
+    314,
+    14702,
+    260,
+    905,
+    975
+  ],
+  "logits_shape": [
+    7,
+    49152
+  ],
+  "logits_dtype": "float32",
+  "top_10": [
+    {
+      "rank": 1,
+      "token_id": 357,
+      "logit": 24.898868560791016,
+      "decoded": " it"
+    },
+    {
+      "rank": 2,
+      "token_id": 282,
+      "logit": 23.8748779296875,
+      "decoded": " of"
+    },
+    {
+      "rank": 3,
+      "token_id": 392,
+      "logit": 22.060352325439453,
+      "decoded": " we"
+    },
+    {
+      "rank": 4,
+      "token_id": 260,
+      "logit": 22.038965225219727,
+      "decoded": " the"
+    },
+    {
+      "rank": 5,
+      "token_id": 5646,
+      "logit": 21.556507110595703,
+      "decoded": " AI"
+    },
+    {
+      "rank": 6,
+      "token_id": 6120,
+      "logit": 21.407203674316406,
+      "decoded": " machines"
+    },
+    {
+      "rank": 7,
+      "token_id": 5530,
+      "logit": 21.385459899902344,
+      "decoded": " computers"
+    },
+    {
+      "rank": 8,
+      "token_id": 624,
+      "logit": 21.236103057861328,
+      "decoded": " its"
+    },
+    {
+      "rank": 9,
+      "token_id": 28,
+      "logit": 20.991252899169922,
+      "decoded": ","
+    },
+    {
+      "rank": 10,
+      "token_id": 6416,
+      "logit": 20.711498260498047,
+      "decoded": " artificial"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+[2026-12-31 09:34:05] Starting Phase III Controlled 3-Path KV-Cache Experiment (num_steps=8)
+[2026-12-31 09:34:05] >>> Spawning isolated subprocess for stage: tokenize
+[2026-12-31 09:34:15] Stage 0 (tokenize): Verified 5 prompts match generation_inputs_1_7b.json. Lengths=[5, 6, 7, 31, 33]
+[2026-12-31 09:34:16] >>> Spawning isolated subprocess for stage: cpp_c1_c3
+[2026-12-31 09:34:16] Stage 1 (cpp_c1_c3): Running D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\phase3_4_cpp_kv_harness.exe phase3_trace --model D:\FunPlus\Desktop\Inference(Attention)\Models\SmolLM2-1.7B --backend cpu_avx2 --max-ctx 512 --prompt-ids-file D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\_tmp_phase3\prompt_ids.txt --num-steps 8 --out-dir D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\_tmp_phase3\cpp
+[2026-12-31 09:35:17]   [cpp] [phase3_trace] Loaded D:\FunPlus\Desktop\Inference(Attention)\Models\SmolLM2-1.7B (llama, layers=24, kv_heads=32, head_dim=64, vocab=49152) in 895.5 ms
+[2026-12-31 09:35:17]   [cpp] [phase3_trace] Prompt 0 (P=5, steps=8)...
+[2026-12-31 09:35:17]   [cpp] [phase3_trace] Prompt 1 (P=6, steps=8)...
+[2026-12-31 09:35:17]   [cpp] [phase3_trace] Prompt 2 (P=7, steps=8)...
+[2026-12-31 09:35:17]   [cpp] [phase3_trace] Prompt 3 (P=31, steps=8)...
+[2026-12-31 09:35:17]   [cpp] [phase3_trace] Prompt 4 (P=33, steps=8)...
+[2026-12-31 09:35:17]   [cpp] [phase3_trace] Completed. Wrote D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\_tmp_phase3\cpp\cpp_phase3_trace.json
+[2026-12-31 09:35:17] Stage 1 (cpp_c1_c3): Completed in 61.74s
+[2026-12-31 09:35:18] >>> Spawning isolated subprocess for stage: aurel_c2
+[2026-12-31 09:35:18] Stage 2 (aurel_c2): Loading SmolLM2-1.7B via Python AurelEngine (cpu_avx2, max_ctx=512, max_batch=1)...
+[2026-12-31 09:35:19] Stage 2 (aurel_c2): Loaded in 882.2 ms
+[2026-12-31 09:35:21]   [c2] Prompt 0: P=5, gen=[7042, 30, 198, 198, 504, 3575, 282, 260], prefill_calls=None, decode_calls=None, decode_tokens=None, kv_bytes=5111808, total=2601.9 ms
+[2026-12-31 09:35:24]   [c2] Prompt 1: P=6, gen=[12840, 15213, 260, 3179, 11805, 281, 2745, 30], prefill_calls=None, decode_calls=None, decode_tokens=None, kv_bytes=5505024, total=2428.7 ms
+[2026-12-31 09:35:26]   [c2] Prompt 2: P=7, gen=[357, 314, 253, 1835, 338, 416, 325, 4035], prefill_calls=None, decode_calls=None, decode_tokens=None, kv_bytes=5898240, total=2396.2 ms
+[2026-12-31 09:35:29]   [c2] Prompt 3: P=31, gen=[919, 614, 253, 2583, 817, 30, 198, 198], prefill_calls=None, decode_calls=None, decode_tokens=None, kv_bytes=15335424, total=2584.3 ms
+[2026-12-31 09:35:31]   [c2] Prompt 4: P=33, gen=[198, 198, 504, 5496, 817, 314, 260, 768], prefill_calls=None, decode_calls=None, decode_tokens=None, kv_bytes=16121856, total=2293.9 ms
+[2026-12-31 09:35:31] Stage 2 (aurel_c2): Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\_tmp_phase3\c2_profile_trace.json
+[2026-12-31 09:35:31] >>> Spawning isolated subprocess for stage: hf_a_b
+[2026-12-31 09:35:55] Stage 3 (hf_a_b): Loading HF FP32 SmolLM2-1.7B with disk offload (max_memory={'cpu': '2500MiB'})...
+[2026-12-31 09:36:07] Stage 3 (hf_a_b): Loaded HF FP32 in 12044.4 ms (device_map keys=28, warnings=0)
+[2026-12-31 09:36:07]   [hf] Prompt 0 (P=5): Starting Path A (use_cache=False)...
+[2026-12-31 09:37:19]   [hf] Prompt 0 Path A done: gen=[7042, 30, 198, 198, 504, 3575, 282, 260], total=70706.9 ms
+[2026-12-31 09:37:19]   [hf] Prompt 0 (P=5): Starting Path B (use_cache=True)...
+[2026-12-31 09:38:29]   [hf] Prompt 0 Path B done: gen=[7042, 30, 198, 198, 504, 3575, 282, 260], total=69954.7 ms
+[2026-12-31 09:38:29]   [hf] Prompt 1 (P=6): Starting Path A (use_cache=False)...
+[2026-12-31 09:39:40]   [hf] Prompt 1 Path A done: gen=[12840, 15213, 260, 3179, 11805, 281, 2745, 30], total=70434.1 ms
+[2026-12-31 09:39:40]   [hf] Prompt 1 (P=6): Starting Path B (use_cache=True)...
+[2026-12-31 09:40:45]   [hf] Prompt 1 Path B done: gen=[12840, 15213, 260, 3179, 11805, 281, 2745, 30], total=64745.4 ms
+[2026-12-31 09:40:45]   [hf] Prompt 2 (P=7): Starting Path A (use_cache=False)...
+[2026-12-31 09:41:55]   [hf] Prompt 2 Path A done: gen=[357, 314, 253, 1835, 338, 416, 325, 4035], total=69919.0 ms
+[2026-12-31 09:41:55]   [hf] Prompt 2 (P=7): Starting Path B (use_cache=True)...
+[2026-12-31 09:43:03]   [hf] Prompt 2 Path B done: gen=[357, 314, 253, 1835, 338, 416, 325, 4035], total=67928.1 ms
+[2026-12-31 09:43:03]   [hf] Prompt 3 (P=31): Starting Path A (use_cache=False)...
+[2026-12-31 09:44:13]   [hf] Prompt 3 Path A done: gen=[919, 614, 253, 2583, 817, 30, 198, 198], total=69923.3 ms
+[2026-12-31 09:44:13]   [hf] Prompt 3 (P=31): Starting Path B (use_cache=True)...
+[2026-12-31 09:45:25]   [hf] Prompt 3 Path B done: gen=[919, 614, 253, 2583, 817, 30, 198, 198], total=71677.6 ms
+[2026-12-31 09:45:25]   [hf] Prompt 4 (P=33): Starting Path A (use_cache=False)...
+[2026-12-31 09:46:36]   [hf] Prompt 4 Path A done: gen=[198, 198, 504, 5496, 817, 314, 260, 768], total=71530.8 ms
+[2026-12-31 09:46:36]   [hf] Prompt 4 (P=33): Starting Path B (use_cache=True)...
+[2026-12-31 09:47:40]   [hf] Prompt 4 Path B done: gen=[198, 198, 504, 5496, 817, 314, 260, 768], total=63644.6 ms
+[2026-12-31 09:47:40] Stage 3 (hf_a_b): Cleaned up temporary offload folder D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\logs\_tmp_hf_offload
+[2026-12-31 09:47:42] >>> Spawning isolated subprocess for stage: analyze
+[2026-12-31 09:47:42] Stage 4 (analyze): Refreshing c2_profile_trace.json with updated profiler keys in clean subprocess...
+[2026-12-31 09:47:43] Stage 2 (aurel_c2): Loading SmolLM2-1.7B via Python AurelEngine (cpu_avx2, max_ctx=512, max_batch=1)...
+[2026-12-31 09:47:45] Stage 2 (aurel_c2): Loaded in 1822.8 ms
+[2026-12-31 09:47:56]   [c2] Prompt 0: P=5, gen=[7042, 30, 198, 198, 504, 3575, 282, 260], prefill_calls=1, decode_calls=7, decode_tokens=7, kv_bytes=5111808, total=11615.0 ms
+[2026-12-31 09:47:59]   [c2] Prompt 1: P=6, gen=[12840, 15213, 260, 3179, 11805, 281, 2745, 30], prefill_calls=1, decode_calls=7, decode_tokens=7, kv_bytes=5505024, total=2082.8 ms
+[2026-12-31 09:48:01]   [c2] Prompt 2: P=7, gen=[357, 314, 253, 1835, 338, 416, 325, 4035], prefill_calls=1, decode_calls=7, decode_tokens=7, kv_bytes=5898240, total=2280.0 ms
+[2026-12-31 09:48:03]   [c2] Prompt 3: P=31, gen=[919, 614, 253, 2583, 817, 30, 198, 198], prefill_calls=1, decode_calls=7, decode_tokens=7, kv_bytes=15335424, total=2423.8 ms
+[2026-12-31 09:48:05]   [c2] Prompt 4: P=33, gen=[198, 198, 504, 5496, 817, 314, 260, 768], prefill_calls=1, decode_calls=7, decode_tokens=7, kv_bytes=16121856, total=2165.4 ms
+[2026-12-31 09:48:06] Stage 2 (aurel_c2): Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\_tmp_phase3\c2_profile_trace.json
+[2026-12-31 09:48:08] Stage 4 (analyze): Saved D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\phase3_controlled_kv_report.json, D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\phase3_stepwise_metrics.csv, and D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\phase3_logits_compressed.npz (27.09 MiB)
+[2026-12-31 09:48:08] === PHASE III SUMMARY ===
+[2026-12-31 09:48:08] Greedy token parity: {"total_positions": 40, "all_5_paths_exact_sequence_matches": 5, "A_vs_B_matching_tokens": 40, "A_vs_C1_matching_tokens": 40, "B_vs_C1_matching_tokens": 40, "C1_vs_C2_matching_tokens": 40, "C1_vs_C3_matching_tokens": 40, "all_prompts_kv_immutability_bit_exact": true, "all_prompts_c2_kv_execution_proved": true}
+[2026-12-31 09:48:08]   A_vs_B (all 40 steps): top1=40/40 | max_abs(mean/max)=3.172755e-05/5.435944e-05 | mae(mean)=3.877637e-06 | rmse(mean)=4.917878e-06 | cos(min/mean)=1.000000000/1.000000000 | top5=5.000/5 | bit_exact=5/40
+[2026-12-31 09:48:08]   A_vs_C1 (all 40 steps): top1=40/40 | max_abs(mean/max)=3.255978e-05/5.722046e-05 | mae(mean)=4.285845e-06 | rmse(mean)=5.358401e-06 | cos(min/mean)=1.000000000/1.000000000 | top5=5.000/5 | bit_exact=0/40
+[2026-12-31 09:48:08]   B_vs_C1 (all 40 steps): top1=40/40 | max_abs(mean/max)=3.312826e-05/5.531311e-05 | mae(mean)=4.054660e-06 | rmse(mean)=5.132592e-06 | cos(min/mean)=1.000000000/1.000000000 | top5=5.000/5 | bit_exact=0/40
+[2026-12-31 09:48:08]   C1_vs_C3 (all 40 steps): top1=40/40 | max_abs(mean/max)=1.552105e-05/4.673004e-05 | mae(mean)=2.241856e-06 | rmse(mean)=2.780168e-06 | cos(min/mean)=1.000000000/1.000000000 | top5=5.000/5 | bit_exact=10/40
+[2026-12-31 09:48:08]   A_vs_C3 (all 40 steps): top1=40/40 | max_abs(mean/max)=3.281236e-05/5.173683e-05 | mae(mean)=4.504913e-06 | rmse(mean)=5.591162e-06 | cos(min/mean)=1.000000000/1.000000000 | top5=5.000/5 | bit_exact=0/40
+[2026-12-31 09:48:08] Stage 4 (analyze): Cleaned temporary working directory D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\_tmp_phase3
+[2026-12-31 09:48:08] Phase III Controlled 3-Path KV-Cache Experiment COMPLETE.

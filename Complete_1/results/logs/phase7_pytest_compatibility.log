@@ -1,0 +1,59 @@
+﻿=== PYTEST COMPATIBILITY SUITE ===
+Timestamp: 2026-12-31T09:24:21.1773829+05:30
+Command: E:\js.bsic\python.exe -m pytest tests/compatibility -v -ra
+DurationSec: 77.57
+ExitCode: 0
+=== OUTPUT ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- E:\js.bsic\python.exe
+cachedir: .pytest_cache
+rootdir: D:\FunPlus\Desktop\Inference(Attention)
+configfile: pyproject.toml
+plugins: anyio-4.14.0
+collecting ... collected 34 items
+
+tests/compatibility/test_arch_pytorch_ref.py::test_safetensors_fp32_fp16_matches_pytorch_and_avx2[charlatan_v1] PASSED [  2%]
+tests/compatibility/test_arch_pytorch_ref.py::test_safetensors_fp32_fp16_matches_pytorch_and_avx2[charlatan_v2] PASSED [  5%]
+tests/compatibility/test_arch_pytorch_ref.py::test_safetensors_fp32_fp16_matches_pytorch_and_avx2[llama2_mha] PASSED [  8%]
+tests/compatibility/test_arch_pytorch_ref.py::test_safetensors_fp32_fp16_matches_pytorch_and_avx2[llama3_gqa] PASSED [ 11%]
+tests/compatibility/test_arch_pytorch_ref.py::test_safetensors_fp32_fp16_matches_pytorch_and_avx2[qwen2_untied] PASSED [ 14%]
+tests/compatibility/test_arch_pytorch_ref.py::test_safetensors_fp32_fp16_matches_pytorch_and_avx2[qwen2_5_tied] PASSED [ 17%]
+tests/compatibility/test_arch_pytorch_ref.py::test_pytorch_import_to_safetensors_matches_reference[charlatan_v1] PASSED [ 20%]
+tests/compatibility/test_arch_pytorch_ref.py::test_pytorch_import_to_safetensors_matches_reference[charlatan_v2] PASSED [ 23%]
+tests/compatibility/test_arch_pytorch_ref.py::test_pytorch_import_to_safetensors_matches_reference[llama2_mha] PASSED [ 26%]
+tests/compatibility/test_arch_pytorch_ref.py::test_pytorch_import_to_safetensors_matches_reference[llama3_gqa] PASSED [ 29%]
+tests/compatibility/test_arch_pytorch_ref.py::test_pytorch_import_to_safetensors_matches_reference[qwen2_untied] PASSED [ 32%]
+tests/compatibility/test_arch_pytorch_ref.py::test_pytorch_import_to_safetensors_matches_reference[qwen2_5_tied] PASSED [ 35%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F32-0.0001-charlatan_v1] PASSED [ 38%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F32-0.0001-charlatan_v2] PASSED [ 41%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F32-0.0001-llama2_mha] PASSED [ 44%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F32-0.0001-llama3_gqa] PASSED [ 47%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F32-0.0001-qwen2_untied] PASSED [ 50%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F32-0.0001-qwen2_5_tied] PASSED [ 52%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F16-0.005-charlatan_v1] PASSED [ 55%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F16-0.005-charlatan_v2] PASSED [ 58%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F16-0.005-llama2_mha] PASSED [ 61%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F16-0.005-llama3_gqa] PASSED [ 64%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F16-0.005-qwen2_untied] PASSED [ 67%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[F16-0.005-qwen2_5_tied] PASSED [ 70%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[Q8_0-0.05-charlatan_v1] PASSED [ 73%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[Q8_0-0.05-charlatan_v2] PASSED [ 76%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[Q8_0-0.05-llama2_mha] PASSED [ 79%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[Q8_0-0.05-llama3_gqa] PASSED [ 82%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[Q8_0-0.05-qwen2_untied] PASSED [ 85%]
+tests/compatibility/test_arch_pytorch_ref.py::test_gguf_formats_match_pytorch_reference[Q8_0-0.05-qwen2_5_tied] PASSED [ 88%]
+tests/compatibility/test_smollm2_generation_parity.py::test_synthetic_bf16_gqa_llama_multitile_parity[cpu_scalar] PASSED [ 91%]
+tests/compatibility/test_smollm2_generation_parity.py::test_synthetic_bf16_gqa_llama_multitile_parity[cpu_avx2] PASSED [ 94%]
+tests/compatibility/test_smollm2_generation_parity.py::test_smollm2_multiprompt_generation_and_isolation_parity[cpu_scalar] PASSED [ 97%]
+tests/compatibility/test_smollm2_generation_parity.py::test_smollm2_multiprompt_generation_and_isolation_parity[cpu_avx2] PASSED [100%]
+
+============================== warnings summary ===============================
+E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14
+  E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 34 passed, 1 warning in 76.72s (0:01:16) ===================

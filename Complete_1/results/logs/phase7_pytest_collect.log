@@ -1,0 +1,158 @@
+﻿=== PYTEST COLLECT-ONLY ===
+Timestamp: 2026-12-31T09:22:09.9553661+05:30
+Command: E:\js.bsic\python.exe -m pytest --collect-only
+DurationSec: 26.651
+ExitCode: 0
+=== OUTPUT ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\FunPlus\Desktop\Inference(Attention)
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.14.0
+collected 121 items
+
+<Dir Inference(Attention)>
+  <Package tests>
+    <Dir compatibility>
+      <Module test_arch_pytorch_ref.py>
+        <Function test_safetensors_fp32_fp16_matches_pytorch_and_avx2[charlatan_v1]>
+        <Function test_safetensors_fp32_fp16_matches_pytorch_and_avx2[charlatan_v2]>
+        <Function test_safetensors_fp32_fp16_matches_pytorch_and_avx2[llama2_mha]>
+        <Function test_safetensors_fp32_fp16_matches_pytorch_and_avx2[llama3_gqa]>
+        <Function test_safetensors_fp32_fp16_matches_pytorch_and_avx2[qwen2_untied]>
+        <Function test_safetensors_fp32_fp16_matches_pytorch_and_avx2[qwen2_5_tied]>
+        <Function test_pytorch_import_to_safetensors_matches_reference[charlatan_v1]>
+        <Function test_pytorch_import_to_safetensors_matches_reference[charlatan_v2]>
+        <Function test_pytorch_import_to_safetensors_matches_reference[llama2_mha]>
+        <Function test_pytorch_import_to_safetensors_matches_reference[llama3_gqa]>
+        <Function test_pytorch_import_to_safetensors_matches_reference[qwen2_untied]>
+        <Function test_pytorch_import_to_safetensors_matches_reference[qwen2_5_tied]>
+        <Function test_gguf_formats_match_pytorch_reference[F32-0.0001-charlatan_v1]>
+        <Function test_gguf_formats_match_pytorch_reference[F32-0.0001-charlatan_v2]>
+        <Function test_gguf_formats_match_pytorch_reference[F32-0.0001-llama2_mha]>
+        <Function test_gguf_formats_match_pytorch_reference[F32-0.0001-llama3_gqa]>
+        <Function test_gguf_formats_match_pytorch_reference[F32-0.0001-qwen2_untied]>
+        <Function test_gguf_formats_match_pytorch_reference[F32-0.0001-qwen2_5_tied]>
+        <Function test_gguf_formats_match_pytorch_reference[F16-0.005-charlatan_v1]>
+        <Function test_gguf_formats_match_pytorch_reference[F16-0.005-charlatan_v2]>
+        <Function test_gguf_formats_match_pytorch_reference[F16-0.005-llama2_mha]>
+        <Function test_gguf_formats_match_pytorch_reference[F16-0.005-llama3_gqa]>
+        <Function test_gguf_formats_match_pytorch_reference[F16-0.005-qwen2_untied]>
+        <Function test_gguf_formats_match_pytorch_reference[F16-0.005-qwen2_5_tied]>
+        <Function test_gguf_formats_match_pytorch_reference[Q8_0-0.05-charlatan_v1]>
+        <Function test_gguf_formats_match_pytorch_reference[Q8_0-0.05-charlatan_v2]>
+        <Function test_gguf_formats_match_pytorch_reference[Q8_0-0.05-llama2_mha]>
+        <Function test_gguf_formats_match_pytorch_reference[Q8_0-0.05-llama3_gqa]>
+        <Function test_gguf_formats_match_pytorch_reference[Q8_0-0.05-qwen2_untied]>
+        <Function test_gguf_formats_match_pytorch_reference[Q8_0-0.05-qwen2_5_tied]>
+      <Module test_smollm2_generation_parity.py>
+        <Function test_synthetic_bf16_gqa_llama_multitile_parity[cpu_scalar]>
+        <Function test_synthetic_bf16_gqa_llama_multitile_parity[cpu_avx2]>
+        <Function test_smollm2_multiprompt_generation_and_isolation_parity[cpu_scalar]>
+        <Function test_smollm2_multiprompt_generation_and_isolation_parity[cpu_avx2]>
+    <Package integration>
+      <Module test_cli_sdk_http.py>
+        <Function test_python_cli_end_to_end>
+        <Function test_native_cli_binary_if_built>
+        <Function test_python_sdk_and_model_manager>
+        <Function test_http_api_endpoints_and_sse_streaming>
+        <Function test_http_api_security_controls>
+        <Function test_http_chat_completions_empty_eos_returns_empty_string>
+        <Function test_python_concurrent_unload_and_reentrant_callback_safety>
+        <Function test_setup_py_marks_distribution_non_pure_when_native_ext_present>
+        <Function test_http_streaming_finish_reason_model_id_and_batch_cancel>
+        <Function test_pybind_params_snapshot_during_stream_cb_mutation_and_bounded_stream_queue>
+        <Function test_cli_sanitization_and_seed_validation_regressions>
+        <Function test_benchmark_runner_failure_notice_and_nonzero_exit>
+        <Function test_stream_generate_unload_mid_stream_full_queue_no_deadlock>
+        <Function test_stateful_streaming_ansi_sanitizer_python_and_native_cli>
+        <Function test_benchmark_runner_timeout_handling>
+    <Dir unit>
+      <Module test_profiler.py>
+        <Function test_process_memory_info_available>
+        <Function test_profiler_preserves_exact_outputs_and_timing_consistency[cpu_scalar]>
+        <Function test_profiler_preserves_exact_outputs_and_timing_consistency[cpu_avx2]>
+        <Function test_repeated_request_memory_growth_and_toggle>
+        <Function test_cli_profile_single_json_output_repeated_and_matrix>
+      <Module test_python_reference.py>
+        <Function test_elementwise_ops_vs_numpy[backend0]>
+        <Function test_elementwise_ops_vs_numpy[backend1]>
+        <Function test_matmul_and_transpose_vs_pytorch[backend0]>
+        <Function test_matmul_and_transpose_vs_pytorch[backend1]>
+        <Function test_linear_fp32_fp16_bf16_vs_pytorch[backend0]>
+        <Function test_linear_fp32_fp16_bf16_vs_pytorch[backend1]>
+        <Function test_softmax_silu_gelu_swiglu_vs_pytorch[backend0]>
+        <Function test_softmax_silu_gelu_swiglu_vs_pytorch[backend1]>
+        <Function test_rmsnorm_and_layernorm_vs_pytorch[backend0]>
+        <Function test_rmsnorm_and_layernorm_vs_pytorch[backend1]>
+        <Function test_rope_vs_pytorch[False-backend0]>
+        <Function test_rope_vs_pytorch[False-backend1]>
+        <Function test_rope_vs_pytorch[True-backend0]>
+        <Function test_rope_vs_pytorch[True-backend1]>
+        <Function test_embedding_vs_pytorch[backend0]>
+        <Function test_embedding_vs_pytorch[backend1]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[4-True-backend0]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[4-True-backend1]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[4-False-backend0]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[4-False-backend1]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[2-True-backend0]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[2-True-backend1]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[2-False-backend0]>
+        <Function test_attention_naive_and_tiled_vs_pytorch[2-False-backend1]>
+        <Function test_quantization_formats_and_linear_vs_reference[backend0]>
+        <Function test_quantization_formats_and_linear_vs_reference[backend1]>
+        <Function test_python_native_boundary_validation>
+        <Function test_strict_int_validation_rejects_bool_and_float>
+        <Function test_deleting_native_error_attr_does_not_crash_translation>
+      <Module test_pytorch_importer.py>
+        <Function test_plain_state_dict_conversion_bitwise_exact>
+        <Function test_wrapped_state_dict_variants_and_config_export>
+        <Function test_malicious_pickle_eval_and_os_system_rejected_without_execution>
+        <Function test_oversized_checkpoint_and_source_overwrite_protection>
+        <Function test_rejects_unsupported_tensor_dtypes_and_layouts>
+        <Function test_rejects_old_or_unparseable_torch_version>
+        <Function test_rejects_reserved_metadata_tensor_name>
+        <Function test_singleton_stride_transposed_tensor_and_zero_numel_without_numpy>
+        <Function test_blocks_output_filename_config_collision_before_writing>
+        <Function test_blocks_deflate_zip_bomb_and_zip_traversal_before_torch_load>
+        <Function test_refuses_silent_overwrite_of_existing_outputs_unless_explicit>
+        <Function test_rejects_legacy_non_zip_pytorch_checkpoints_before_load>
+        <Function test_overwrite_refuses_preexisting_symlink_destination>
+        <Function test_rejects_custom_torch_add_safe_globals_allowlist>
+        <Function test_lazy_negated_tensor_exports_true_logical_values>
+      <Module test_tokenizer_hf_reference.py>
+        <Function test_digits_pre_tokenizer_matches_hf_reference[False]>
+        <Function test_digits_pre_tokenizer_matches_hf_reference[True]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_true_then_byte_level_no_prefix]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_false_then_byte_level_no_prefix]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_true_then_byte_level_prefix]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[byte_level_no_prefix_then_digits_true]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[whitespace_then_digits_true]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_true_then_whitespace]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[whitespace_split_then_digits_false]>
+        <Function test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[nested_sequence_digits_true_then_byte_level]>
+        <Function test_smollm2_135m_tokenizer_exact_id_parity_with_huggingface>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[split_standalone_string]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[split_standalone_regex]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[sequence_split_byte_level]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[metaspace_pre_tokenizer]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[punctuation_pre_tokenizer]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[bert_pre_tokenizer]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[normalizer_lowercase]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[normalizer_nfc]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[post_processor_template_processing]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[decoder_metaspace]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[invalid_digits_individual_digits_type]>
+        <Function test_unsupported_tokenizer_components_fail_explicitly[unsupported_model_unigram]>
+
+============================== warnings summary ===============================
+E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14
+  E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 121 tests collected in 24.54s ========================

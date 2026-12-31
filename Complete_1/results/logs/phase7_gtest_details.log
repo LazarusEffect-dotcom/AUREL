@@ -1,0 +1,314 @@
+﻿=== GTEST DIRECT VERIFICATION (CHECKING FOR SKIPS/WARNINGS) ===
+Timestamp: 2026-12-31T09:22:24.2527853+05:30
+--- build\aurel_test_tensor_core.exe ---
+Running main() from D:/FunPlus/Desktop/Inference(Attention)/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 12 tests from 4 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from TensorCoreTest
+[ RUN      ] TensorCoreTest.CreationMetadataAndCheckedIndexing
+[       OK ] TensorCoreTest.CreationMetadataAndCheckedIndexing (1 ms)
+[ RUN      ] TensorCoreTest.RejectsInvalidShapesAndIntegerOverflow
+[       OK ] TensorCoreTest.RejectsInvalidShapesAndIntegerOverflow (0 ms)
+[ RUN      ] TensorCoreTest.ViewsReshapesSlicesTransposeContiguousClone
+[       OK ] TensorCoreTest.ViewsReshapesSlicesTransposeContiguousClone (0 ms)
+[ RUN      ] TensorCoreTest.ExternalReadOnlyEnforcement
+[       OK ] TensorCoreTest.ExternalReadOnlyEnforcement (0 ms)
+[----------] 4 tests from TensorCoreTest (3 ms total)
+
+[----------] 2 tests from JsonParserTest
+[ RUN      ] JsonParserTest.ValidComplexJsonAndUnicodeSurrogates
+[       OK ] JsonParserTest.ValidComplexJsonAndUnicodeSurrogates (0 ms)
+[ RUN      ] JsonParserTest.RejectsMalformedAndLimitViolations
+[       OK ] JsonParserTest.RejectsMalformedAndLimitViolations (0 ms)
+[----------] 2 tests from JsonParserTest (0 ms total)
+
+[----------] 4 tests from OperatorsScalarTest
+[ RUN      ] OperatorsScalarTest.ElementwiseAndScale
+[       OK ] OperatorsScalarTest.ElementwiseAndScale (0 ms)
+[ RUN      ] OperatorsScalarTest.MatmulLinearTranspose2D
+[       OK ] OperatorsScalarTest.MatmulLinearTranspose2D (0 ms)
+[ RUN      ] OperatorsScalarTest.SoftmaxNumericalStabilityAndAxes
+[       OK ] OperatorsScalarTest.SoftmaxNumericalStabilityAndAxes (0 ms)
+[ RUN      ] OperatorsScalarTest.ActivationsNormsRopeEmbeddingSwiglu
+[       OK ] OperatorsScalarTest.ActivationsNormsRopeEmbeddingSwiglu (0 ms)
+[----------] 4 tests from OperatorsScalarTest (1 ms total)
+
+[----------] 2 tests from CoreRegressionTest
+[ RUN      ] CoreRegressionTest.JsonStringLiteralCtorUtf8ValidationAndChainedEmptySlices
+[       OK ] CoreRegressionTest.JsonStringLiteralCtorUtf8ValidationAndChainedEmptySlices (0 ms)
+[ RUN      ] CoreRegressionTest.DtypeStorageBytesPackedValidationAndZeroNumelNoOverflow
+[       OK ] CoreRegressionTest.DtypeStorageBytesPackedValidationAndZeroNumelNoOverflow (0 ms)
+[----------] 2 tests from CoreRegressionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 4 test suites ran. (5 ms total)
+[  PASSED  ] 12 tests.
+EXIT_CODE=0
+--- build\aurel_test_backends_quant.exe ---
+Running main() from D:/FunPlus/Desktop/Inference(Attention)/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 14 tests from 9 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from HalfPrecisionTest
+[ RUN      ] HalfPrecisionTest.Fp16AndBf16BitLevelConversions
+[       OK ] HalfPrecisionTest.Fp16AndBf16BitLevelConversions (0 ms)
+[----------] 1 test from HalfPrecisionTest (1 ms total)
+
+[----------] 2 tests from BackendEquivalenceTest
+[ RUN      ] BackendEquivalenceTest.ScalarVsAvx2AllOperators
+[       OK ] BackendEquivalenceTest.ScalarVsAvx2AllOperators (4 ms)
+[ RUN      ] BackendEquivalenceTest.Avx2BlockedMultiThreadedLinearAndAttentionMicrokernels
+[       OK ] BackendEquivalenceTest.Avx2BlockedMultiThreadedLinearAndAttentionMicrokernels (239 ms)
+[----------] 2 tests from BackendEquivalenceTest (243 ms total)
+
+[----------] 1 test from QuantizationTest
+[ RUN      ] QuantizationTest.RoundTripAndLinearAccuracy
+[       OK ] QuantizationTest.RoundTripAndLinearAccuracy (0 ms)
+[----------] 1 test from QuantizationTest (0 ms total)
+
+[----------] 1 test from AttentionTest
+[ RUN      ] AttentionTest.TiledFlashAttentionMatchesNaiveAcrossModes
+[       OK ] AttentionTest.TiledFlashAttentionMatchesNaiveAcrossModes (0 ms)
+[----------] 1 test from AttentionTest (0 ms total)
+
+[----------] 1 test from MemoryPoolTest
+[ RUN      ] MemoryPoolTest.AlignmentReusePeakLimitAndOutlivingSafety
+[       OK ] MemoryPoolTest.AlignmentReusePeakLimitAndOutlivingSafety (0 ms)
+[----------] 1 test from MemoryPoolTest (0 ms total)
+
+[----------] 1 test from MmapFileTest
+[ RUN      ] MmapFileTest.ReadonlyEmptyMissingDirectoryAndMaxLimit
+[       OK ] MmapFileTest.ReadonlyEmptyMissingDirectoryAndMaxLimit (2 ms)
+[----------] 1 test from MmapFileTest (2 ms total)
+
+[----------] 1 test from CudaCapabilityTest
+[ RUN      ] CudaCapabilityTest.ExplicitErrorWhenUnavailableNoSilentFallback
+[       OK ] CudaCapabilityTest.ExplicitErrorWhenUnavailableNoSilentFallback (0 ms)
+[----------] 1 test from CudaCapabilityTest (0 ms total)
+
+[----------] 1 test from QuantizationAndBackendRegressionTest
+[ RUN      ] QuantizationAndBackendRegressionTest.NonFp32Avx2TransposeAndInt4QuantEdgeValidation
+[       OK ] QuantizationAndBackendRegressionTest.NonFp32Avx2TransposeAndInt4QuantEdgeValidation (0 ms)
+[----------] 1 test from QuantizationAndBackendRegressionTest (0 ms total)
+
+[----------] 5 tests from OperatorsAndBackendsRegressionTest
+[ RUN      ] OperatorsAndBackendsRegressionTest.TiledAttentionLargeFiniteValuesNoOverflow
+[       OK ] OperatorsAndBackendsRegressionTest.TiledAttentionLargeFiniteValuesNoOverflow (0 ms)
+[ RUN      ] OperatorsAndBackendsRegressionTest.QuantizersRejectNonFiniteHandleSubnormalsAndAvoidLinearOverflow
+[       OK ] OperatorsAndBackendsRegressionTest.QuantizersRejectNonFiniteHandleSubnormalsAndAvoidLinearOverflow (0 ms)
+[ RUN      ] OperatorsAndBackendsRegressionTest.Avx2NormsLargeValuesEmbeddingHiddenZeroAndRopeOverflow
+[       OK ] OperatorsAndBackendsRegressionTest.Avx2NormsLargeValuesEmbeddingHiddenZeroAndRopeOverflow (0 ms)
+[ RUN      ] OperatorsAndBackendsRegressionTest.AttentionPreScaleNoOverflowAndCausalMaskedNanIsolation
+[       OK ] OperatorsAndBackendsRegressionTest.AttentionPreScaleNoOverflowAndCausalMaskedNanIsolation (0 ms)
+[ RUN      ] OperatorsAndBackendsRegressionTest.AttentionTiledNanPropagationAndMultiTileGqaParity
+[       OK ] OperatorsAndBackendsRegressionTest.AttentionTiledNanPropagationAndMultiTileGqaParity (22 ms)
+[----------] 5 tests from OperatorsAndBackendsRegressionTest (23 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 9 test suites ran. (273 ms total)
+[  PASSED  ] 14 tests.
+EXIT_CODE=0
+--- build\aurel_test_loaders_security.exe ---
+Running main() from D:/FunPlus/Desktop/Inference(Attention)/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from LoadersSecurityTest
+[ RUN      ] LoadersSecurityTest.SafetensorsValidMultiDtypeAndZeroCopy
+[       OK ] LoadersSecurityTest.SafetensorsValidMultiDtypeAndZeroCopy (5 ms)
+[ RUN      ] LoadersSecurityTest.SafetensorsShardedDirectoryAndSniffing
+[       OK ] LoadersSecurityTest.SafetensorsShardedDirectoryAndSniffing (8 ms)
+[ RUN      ] LoadersSecurityTest.SafetensorsSecurityRejectsMalformed
+[       OK ] LoadersSecurityTest.SafetensorsSecurityRejectsMalformed (35 ms)
+[ RUN      ] LoadersSecurityTest.GgufValidV2AndV3AllSupportedDtypesAndConfig
+[       OK ] LoadersSecurityTest.GgufValidV2AndV3AllSupportedDtypesAndConfig (3 ms)
+[ RUN      ] LoadersSecurityTest.GgufSecurityRejectsMalformedAndUnsupportedQuant
+[       OK ] LoadersSecurityTest.GgufSecurityRejectsMalformedAndUnsupportedQuant (27 ms)
+[ RUN      ] LoadersSecurityTest.DeterministicFuzzSafetensorsAndGguf
+[       OK ] LoadersSecurityTest.DeterministicFuzzSafetensorsAndGguf (278 ms)
+[ RUN      ] LoadersSecurityTest.PathTraversalBlockedAndStringsSanitized
+[       OK ] LoadersSecurityTest.PathTraversalBlockedAndStringsSanitized (4 ms)
+[ RUN      ] LoadersSecurityTest.ResourceLimitsAndModelConfigValidation
+[       OK ] LoadersSecurityTest.ResourceLimitsAndModelConfigValidation (5 ms)
+[ RUN      ] LoadersSecurityTest.SafetensorsMixedDtypeUnalignedReadsSafely
+[       OK ] LoadersSecurityTest.SafetensorsMixedDtypeUnalignedReadsSafely (1 ms)
+[ RUN      ] LoadersSecurityTest.MultiEosTokenIdsParsedAndValidated
+[       OK ] LoadersSecurityTest.MultiEosTokenIdsParsedAndValidated (0 ms)
+[ RUN      ] LoadersSecurityTest.RejectsUnsupportedRopeScalingSlidingWindowAndAlibi
+[       OK ] LoadersSecurityTest.RejectsUnsupportedRopeScalingSlidingWindowAndAlibi (3 ms)
+[----------] 11 tests from LoadersSecurityTest (374 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (374 ms total)
+[  PASSED  ] 11 tests.
+EXIT_CODE=0
+--- build\aurel_test_tokenizer.exe ---
+Running main() from D:/FunPlus/Desktop/Inference(Attention)/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 7 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 7 tests from TokenizerDigitsTest
+[ RUN      ] TokenizerDigitsTest.DigitsIndividualFalseKeepsNumericSpansAndOffsets
+[       OK ] TokenizerDigitsTest.DigitsIndividualFalseKeepsNumericSpansAndOffsets (3 ms)
+[ RUN      ] TokenizerDigitsTest.DigitsIndividualTrueSplitsEachDigitAndPreservesOffsets
+[       OK ] TokenizerDigitsTest.DigitsIndividualTrueSplitsEachDigitAndPreservesOffsets (4 ms)
+[ RUN      ] TokenizerDigitsTest.DigitsUnicodeNumericCharactersAndOffsets
+[       OK ] TokenizerDigitsTest.DigitsUnicodeNumericCharactersAndOffsets (2 ms)
+[ RUN      ] TokenizerDigitsTest.DigitsInsideSequencePreservesStepOrderAndOffsets
+[       OK ] TokenizerDigitsTest.DigitsInsideSequencePreservesStepOrderAndOffsets (6 ms)
+[ RUN      ] TokenizerDigitsTest.RejectsInvalidDigitsConfigAndUnsupportedComponentsExplicitly
+[       OK ] TokenizerDigitsTest.RejectsInvalidDigitsConfigAndUnsupportedComponentsExplicitly (29 ms)
+[ RUN      ] TokenizerDigitsTest.SmolLM2TokenizerJsonLoadsAndMatchesExpectedTokens
+[       OK ] TokenizerDigitsTest.SmolLM2TokenizerJsonLoadsAndMatchesExpectedTokens (91 ms)
+[ RUN      ] TokenizerDigitsTest.JsonSemanticsByteFallbackWordLevelSpecialFalseMergesAndPreMergeUnk
+[       OK ] TokenizerDigitsTest.JsonSemanticsByteFallbackWordLevelSpecialFalseMergesAndPreMergeUnk (17 ms)
+[----------] 7 tests from TokenizerDigitsTest (156 ms total)
+
+[----------] Global test environment tear-down
+[==========] 7 tests from 1 test suite ran. (156 ms total)
+[  PASSED  ] 7 tests.
+EXIT_CODE=0
+--- build\aurel_test_profiler.exe ---
+Running main() from D:/FunPlus/Desktop/Inference(Attention)/build/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 6 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 6 tests from ProfilerTest
+[ RUN      ] ProfilerTest.ProcessMemoryQueryReturnsValidWindowsOrPosixStats
+[       OK ] ProfilerTest.ProcessMemoryQueryReturnsValidWindowsOrPosixStats (0 ms)
+[ RUN      ] ProfilerTest.DisabledByDefaultAndToggleWorksWithoutAlteringOutputs
+[       OK ] ProfilerTest.DisabledByDefaultAndToggleWorksWithoutAlteringOutputs (7 ms)
+[ RUN      ] ProfilerTest.TimingMeasurementsAreInternallyConsistentAcrossAllLayersAndSteps
+[       OK ] ProfilerTest.TimingMeasurementsAreInternallyConsistentAcrossAllLayersAndSteps (4 ms)
+[ RUN      ] ProfilerTest.MemoryDiagnosticsTrackWeightsKvCacheScratchAndTemporaryTensors
+[       OK ] ProfilerTest.MemoryDiagnosticsTrackWeightsKvCacheScratchAndTemporaryTensors (2 ms)
+[ RUN      ] ProfilerTest.ExceptionInsideProfiledCallRestoresActiveProfilerCleanly
+[       OK ] ProfilerTest.ExceptionInsideProfiledCallRestoresActiveProfilerCleanly (0 ms)
+[ RUN      ] ProfilerTest.LastTokenOnlyPrefillMatchesFullLogitsAndReducesTempMemory
+[       OK ] ProfilerTest.LastTokenOnlyPrefillMatchesFullLogitsAndReducesTempMemory (8 ms)
+[----------] 6 tests from ProfilerTest (23 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 1 test suite ran. (23 ms total)
+[  PASSED  ] 6 tests.
+EXIT_CODE=0
+--- build\aurel_test_architectures.exe --gtest_filter=-*RealSmolLM2* ---
+Running main() from D:/FunPlus/Desktop/Inference(Attention)/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = -*RealSmolLM2*
+[==========] Running 38 tests from 13 test suites.
+[----------] Global test environment set-up.
+[----------] 5 tests from TransformerLayersTest
+[ RUN      ] TransformerLayersTest.LinearLayerWithAndWithoutBias
+[       OK ] TransformerLayersTest.LinearLayerWithAndWithoutBias (0 ms)
+[ RUN      ] TransformerLayersTest.NormLayerRMSNormAndLayerNorm
+[       OK ] TransformerLayersTest.NormLayerRMSNormAndLayerNorm (0 ms)
+[ RUN      ] TransformerLayersTest.SwiGLUAndGeGLUMlp
+[       OK ] TransformerLayersTest.SwiGLUAndGeGLUMlp (0 ms)
+[ RUN      ] TransformerLayersTest.AttentionLayerMHAAndGQAWithKVCacheEquivalence
+[       OK ] TransformerLayersTest.AttentionLayerMHAAndGQAWithKVCacheEquivalence (0 ms)
+[ RUN      ] TransformerLayersTest.DecoderBlockFullVsIncremental
+[       OK ] TransformerLayersTest.DecoderBlockFullVsIncremental (0 ms)
+[----------] 5 tests from TransformerLayersTest (1 ms total)
+
+[----------] 4 tests from CharlatanArchitectureTest
+[ RUN      ] CharlatanArchitectureTest.VariantV1RMSNormMHANativeWeightsAndKVCacheEquivalence
+[       OK ] CharlatanArchitectureTest.VariantV1RMSNormMHANativeWeightsAndKVCacheEquivalence (2 ms)
+[ RUN      ] CharlatanArchitectureTest.VariantV2GQAQKNormTiedEmbeddings
+[       OK ] CharlatanArchitectureTest.VariantV2GQAQKNormTiedEmbeddings (0 ms)
+[ RUN      ] CharlatanArchitectureTest.VariantLayerNormGeGLUGGUFWeights
+[       OK ] CharlatanArchitectureTest.VariantLayerNormGeGLUGGUFWeights (0 ms)
+[ RUN      ] CharlatanArchitectureTest.RejectsMissingAndMisshapenWeights
+[       OK ] CharlatanArchitectureTest.RejectsMissingAndMisshapenWeights (1 ms)
+[----------] 4 tests from CharlatanArchitectureTest (4 ms total)
+
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.WordLevelAndBPEJsonRoundTrip
+[       OK ] TokenizerTest.WordLevelAndBPEJsonRoundTrip (2 ms)
+[----------] 1 test from TokenizerTest (2 ms total)
+
+[----------] 1 test from SamplerTest
+[ RUN      ] SamplerTest.GreedyTopKTopPRepetitionPenaltyAndValidation
+[       OK ] SamplerTest.GreedyTopKTopPRepetitionPenaltyAndValidation (0 ms)
+[----------] 1 test from SamplerTest (0 ms total)
+
+[----------] 1 test from InferenceEngineTest
+[ RUN      ] InferenceEngineTest.GenerateStreamingCancellationAndResourceLimits
+[       OK ] InferenceEngineTest.GenerateStreamingCancellationAndResourceLimits (1 ms)
+[----------] 1 test from InferenceEngineTest (1 ms total)
+
+[----------] 3 tests from LlamaArchitectureTest
+[ RUN      ] LlamaArchitectureTest.Llama2MHAUntiedHFAndGGUFEquivalence
+[       OK ] LlamaArchitectureTest.Llama2MHAUntiedHFAndGGUFEquivalence (0 ms)
+[ RUN      ] LlamaArchitectureTest.Llama3GQATiedEmbeddings
+[       OK ] LlamaArchitectureTest.Llama3GQATiedEmbeddings (0 ms)
+[ RUN      ] LlamaArchitectureTest.RejectsUnsupportedDeviationsExplicitly
+[       OK ] LlamaArchitectureTest.RejectsUnsupportedDeviationsExplicitly (0 ms)
+[----------] 3 tests from LlamaArchitectureTest (1 ms total)
+
+[----------] 3 tests from QwenArchitectureTest
+[ RUN      ] QwenArchitectureTest.Qwen2GQARequiredQKVBiasNoOBiasHFAndGGUFEquivalence
+[       OK ] QwenArchitectureTest.Qwen2GQARequiredQKVBiasNoOBiasHFAndGGUFEquivalence (1 ms)
+[ RUN      ] QwenArchitectureTest.Qwen3StyleQKNormWithDecoupledHeadDim
+[       OK ] QwenArchitectureTest.Qwen3StyleQKNormWithDecoupledHeadDim (0 ms)
+[ RUN      ] QwenArchitectureTest.RejectsMissingQKVBiasAndUnsupportedConfigs
+[       OK ] QwenArchitectureTest.RejectsMissingQKVBiasAndUnsupportedConfigs (0 ms)
+[----------] 3 tests from QwenArchitectureTest (2 ms total)
+
+[----------] 1 test from ArchitectureRegistryTest
+[ RUN      ] ArchitectureRegistryTest.SupportedListAndUnknownArchitectureRejection
+[       OK ] ArchitectureRegistryTest.SupportedListAndUnknownArchitectureRejection (0 ms)
+[----------] 1 test from ArchitectureRegistryTest (0 ms total)
+
+[----------] 2 tests from BatchInferenceTest
+[ RUN      ] BatchInferenceTest.BatchedGenerationMatchesSingleSequenceExactly
+[       OK ] BatchInferenceTest.BatchedGenerationMatchesSingleSequenceExactly (4 ms)
+[ RUN      ] BatchInferenceTest.RejectsBatchExceedingMaxBatchSize
+[       OK ] BatchInferenceTest.RejectsBatchExceedingMaxBatchSize (0 ms)
+[----------] 2 tests from BatchInferenceTest (5 ms total)
+
+[----------] 4 tests from InferenceEngineRegressionTest
+[ RUN      ] InferenceEngineRegressionTest.MultiEosStopsOnSecondEosId
+[       OK ] InferenceEngineRegressionTest.MultiEosStopsOnSecondEosId (0 ms)
+[ RUN      ] InferenceEngineRegressionTest.ReentrantUnloadAndLoadInsideStreamCallbackRejected
+[       OK ] InferenceEngineRegressionTest.ReentrantUnloadAndLoadInsideStreamCallbackRejected (0 ms)
+[ RUN      ] InferenceEngineRegressionTest.RejectsCudaBackendUpfrontInLoadFromMemory
+[       OK ] InferenceEngineRegressionTest.RejectsCudaBackendUpfrontInLoadFromMemory (0 ms)
+[ RUN      ] InferenceEngineRegressionTest.ConcurrentGenerateAndUnloadRemainsMemorySafe
+[       OK ] InferenceEngineRegressionTest.ConcurrentGenerateAndUnloadRemainsMemorySafe (1 ms)
+[----------] 4 tests from InferenceEngineRegressionTest (2 ms total)
+
+[----------] 1 test from TokenizerRegressionTest
+[ RUN      ] TokenizerRegressionTest.ByteHexDecodeAddedTokensWhitespaceGroupsAndNormalizerRejection
+[       OK ] TokenizerRegressionTest.ByteHexDecodeAddedTokensWhitespaceGroupsAndNormalizerRejection (9 ms)
+[----------] 1 test from TokenizerRegressionTest (9 ms total)
+
+[----------] 5 tests from ArchitectureRegressionTest
+[ RUN      ] ArchitectureRegressionTest.CharlatanAndLlamaRejectUnexpectedBiasQkNormAndLayerNormBiasTensors
+[       OK ] ArchitectureRegressionTest.CharlatanAndLlamaRejectUnexpectedBiasQkNormAndLayerNormBiasTensors (1 ms)
+[ RUN      ] ArchitectureRegressionTest.RunDecoderForwardDoesNotAdvanceKvCacheOnDownstreamFailure
+[       OK ] ArchitectureRegressionTest.RunDecoderForwardDoesNotAdvanceKvCacheOnDownstreamFailure (0 ms)
+[ RUN      ] ArchitectureRegressionTest.AllArchitecturesRejectMlpBiasesAndQwenRejectsNormBiases
+[       OK ] ArchitectureRegressionTest.AllArchitecturesRejectMlpBiasesAndQwenRejectsNormBiases (3 ms)
+[ RUN      ] ArchitectureRegressionTest.KvCacheAndDecoderForwardRejectForwardGapsWhileAllowingAppendAndRewind
+[       OK ] ArchitectureRegressionTest.KvCacheAndDecoderForwardRejectForwardGapsWhileAllowingAppendAndRewind (0 ms)
+[ RUN      ] ArchitectureRegressionTest.TiedEmbeddingsRejectExplicitLmHeadAndFailedRewindTruncatesKvCache
+[       OK ] ArchitectureRegressionTest.TiedEmbeddingsRejectExplicitLmHeadAndFailedRewindTruncatesKvCache (0 ms)
+[----------] 5 tests from ArchitectureRegressionTest (5 ms total)
+
+[----------] 7 tests from RuntimeHardeningRegressionTest
+[ RUN      ] RuntimeHardeningRegressionTest.KvCacheUpdateHandlesOverlappingAndCrossAliasedSlices
+[       OK ] RuntimeHardeningRegressionTest.KvCacheUpdateHandlesOverlappingAndCrossAliasedSlices (0 ms)
+[ RUN      ] RuntimeHardeningRegressionTest.OversizedPromptRejectedBeforeTokenization
+[       OK ] RuntimeHardeningRegressionTest.OversizedPromptRejectedBeforeTokenization (0 ms)
+[ RUN      ] RuntimeHardeningRegressionTest.StreamCallbackReceivesFinalEventOnImmediateEosAndStopToken
+[       OK ] RuntimeHardeningRegressionTest.StreamCallbackReceivesFinalEventOnImmediateEosAndStopToken (0 ms)
+[ RUN      ] RuntimeHardeningRegressionTest.MissingTokenizerAssetsRejectTextGenerateButAllowTokenInference
+[       OK ] RuntimeHardeningRegressionTest.MissingTokenizerAssetsRejectTextGenerateButAllowTokenInference (3 ms)
+[ RUN      ] RuntimeHardeningRegressionTest.Bf16GqaLlamaMultiTileKvCacheEquivalenceAndUnlimitedHostLimit
+[       OK ] RuntimeHardeningRegressionTest.Bf16GqaLlamaMultiTileKvCacheEquivalenceAndUnlimitedHostLimit (634 ms)
+[ RUN      ] RuntimeHardeningRegressionTest.SamplerNanVsNegInfNegativeLogitsTieBreakAndNoOpRepPenalty
+[       OK ] RuntimeHardeningRegressionTest.SamplerNanVsNegInfNegativeLogitsTieBreakAndNoOpRepPenalty (0 ms)
+[ RUN      ] RuntimeHardeningRegressionTest.DecoderPreValidatesKvCacheHeadDimsWithoutMutatingSeqLen
+[       OK ] RuntimeHardeningRegressionTest.DecoderPreValidatesKvCacheHeadDimsWithoutMutatingSeqLen (0 ms)
+[----------] 7 tests from RuntimeHardeningRegressionTest (639 ms total)
+
+[----------] Global test environment tear-down
+[==========] 38 tests from 13 test suites ran. (676 ms total)
+[  PASSED  ] 38 tests.
+EXIT_CODE=0

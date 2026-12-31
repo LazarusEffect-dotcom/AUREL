@@ -1,0 +1,46 @@
+﻿=== POWERSHELL SYSTEM & TOOL PROBES ===
+Timestamp: 2026-12-31T09:20:02.4661389+05:30
+Get-Command python (all): C:\Users\maina\AppData\Local\Microsoft\WindowsApps\python.exe; E:\C++\ucrt64\bin\python.exe
+Get-Command cmake: E:\js.bsic\Scripts\cmake.exe
+Get-Command ctest: E:\js.bsic\Scripts\ctest.exe
+Get-Command ninja: E:\js.bsic\Scripts\ninja.exe
+Get-Command g++: E:\C++\ucrt64\bin\g++.exe
+=== RUNNING phase1_env_and_checkpoint_audit.py ===
+========================================================================
+AUREL COMPLETE AUDIT — PHASE I: ENVIRONMENT & CHECKPOINT VERIFICATION
+========================================================================
+
+[1/5] Environment & Hardware Summary
+  OS: Microsoft Windows 11 Pro
+  Build: {'major': 10, 'minor': 0, 'build': 22621, 'platform': 2, 'service_pack': '', 'product_type': 1}
+  CPU: Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+  Cores: 6 physical / 12 logical
+  ISA (empirical): SSE4_2=True, AVX=True, AVX2=True, FMA=True, F16C=True, AVX512F=False
+  RAM: 7.87 GiB total (8,449,048,576 bytes), 1.25 GiB available (84.1% used)
+  Python: 3.13.2 (E:\js.bsic\python.exe)
+  PyTorch: 2.12.1+cpu (CUDA available=False)
+  Transformers: 5.12.1 | NumPy: 2.4.6 | safetensors: 0.8.0 | psutil: 7.2.2 | pytest: 9.2.0
+  AUREL v0.1.0 | default_backend=BackendType.CpuAvx2 | backends={'cpu_scalar': True, 'cpu_avx2': True, 'cuda': False}
+
+[2/5] Inspecting Models\SmolLM2-1.7B (header-only, zero weight loading)...
+  File size: 3,422,777,952 bytes (expected 3,422,777,952, match=True)
+  Tensor count: 218 | Total params: 1,711,376,384 (expected 1,711,376,384, match=True)
+  Dtypes: {'BF16': 218} | lm_head.weight present: False | tie_word_embeddings: True
+  __metadata__: {'format': 'pt'}
+  All expected config.json fields match: True
+  Safetensors exact size accounting: True | offset errors: 0
+
+[3/5] Inspecting Models\SmolLM2-135M (secondary regression model, header-only)...
+  File size: 269,060,552 bytes | Tensors: 272 | Total params: 134,515,008 | Dtypes: {'BF16': 272} | lm_head.weight present: False
+
+[4/5] Forensic inspection of audit\hf_reference_smollm2_1_7b & script paths...
+  model.safetensors: samefile(hardlink)=False | is_symlink=False | is_reparse_point=False | st_nlink(primary=1, hf_ref=1) | byte_for_byte_identical=True (sha256 in 16.984s)
+    primary sha256: 1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0
+    hf_ref  sha256: 1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0
+
+[5/5] Archiving existing audit/ evidence files into Complete_1/results/*...
+  Copied 16/16 artifacts (all_primary_present=True)
+
+Saved Phase I JSON report: D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\environment\environment_and_checkpoint.json
+Total elapsed: 26.052s
+EXIT_CODE=0

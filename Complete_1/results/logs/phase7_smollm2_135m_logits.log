@@ -1,0 +1,42 @@
+﻿=== STANDALONE 135M LOGIT REGRESSION (tests\compare_smollm2_logits.py) ===
+Timestamp: 2026-12-31T09:25:08.2098728+05:30
+Command: E:\js.bsic\python.exe tests\compare_smollm2_logits.py
+DurationSec: 17.539
+ExitCode: 0
+=== OUTPUT ===
+python.exe : [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+At line:1 char:286
++ ... w(); $out = & "E:\js.bsic\python.exe" "tests\compare_smollm2_logits.p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([transformers] ...dtype` instead!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading Hugging Face reference...
+
+Loading weights:   0%|          | 0/272 [00:00<?, ?it/s]
+Loading weights:  51%|█████     | 138/272 [00:00<00:00, 1265.67it/s]
+Loading weights:  97%|█████████▋| 265/272 [00:00<00:00, 568.24it/s] 
+Loading weights: 100%|██████████| 272/272 [00:00<00:00, 632.76it/s]
+Loading AUREL...
+
+Token IDs:
+Hugging Face: [504, 3575, 282, 4649, 314]
+AUREL:        [504, 3575, 282, 4649, 314]
+
+Running Hugging Face forward pass...
+Running AUREL forward pass...
+
+Logit shapes:
+Hugging Face: (5, 49152)
+AUREL:        (5, 49152)
+
+Numerical comparison:
+Maximum absolute error: 0.0003383159637451172
+Mean absolute error:    4.0003917092690244e-05
+
+Top 5 next-token predictions:
+Hugging Face: [260, 7042, 3807, 1217, 253]
+AUREL:        [260, 7042, 3807, 1217, 253]
+
+Final validation:
+PASS: AUREL logits match Hugging Face.

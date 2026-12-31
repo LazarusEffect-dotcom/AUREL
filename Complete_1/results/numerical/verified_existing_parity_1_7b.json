@@ -1,0 +1,1825 @@
+{
+  "audit_task": "Task 1 \u2014 Independent Verification of Existing Test A, B, C, D Artifacts",
+  "model": "SmolLM2-1.7B",
+  "artifact_shapes_and_dtypes": {
+    "aurel_multi_prompt_1_7b.npz": {
+      "logits_shape": [
+        15,
+        49152
+      ],
+      "logits_dtype": "float32"
+    },
+    "hf_multi_prompt_fp32_1_7b.npz": {
+      "logits_shape": [
+        15,
+        49152
+      ],
+      "logits_dtype": "float32"
+    },
+    "hf_multi_prompt_bf16_1_7b.npz": {
+      "logits_shape": [
+        15,
+        49152
+      ],
+      "logits_dtype": "float32"
+    }
+  },
+  "test_a_aurel_fp32_vs_hf_fp32": {
+    "comparison": "Test A: AUREL FP32 (AVX2) vs Hugging Face FP32 (15 prompts)",
+    "prompt_count": 15,
+    "vocab_size": 49152,
+    "top1_matches": 15,
+    "top1_agreement": 1.0,
+    "top1_mismatched_prompt_indices": [],
+    "any_nan_or_inf": false,
+    "summary": {
+      "max_abs_error": {
+        "min": 1.9073486328125e-05,
+        "median": 2.86102294921875e-05,
+        "mean": 2.918243408203125e-05,
+        "max": 4.673004150390625e-05
+      },
+      "mean_abs_error": {
+        "min": 2.8034565389134514e-06,
+        "median": 3.3061554252829715e-06,
+        "mean": 3.933536774841035e-06,
+        "max": 6.2994420962544e-06
+      },
+      "rmse": {
+        "min": 3.6457956946262866e-06,
+        "median": 4.317534122540838e-06,
+        "mean": 4.929118285970606e-06,
+        "max": 7.517637133769661e-06
+      },
+      "cosine_similarity": {
+        "min": 0.9999999999982757,
+        "median": 0.9999999999992947,
+        "mean": 0.9999999999992791,
+        "max": 0.9999999999998687
+      },
+      "top5_overlap": {
+        "min": 5,
+        "mean": 5.0,
+        "max": 5
+      },
+      "top10_overlap": {
+        "min": 10,
+        "mean": 10.0,
+        "max": 10
+      }
+    },
+    "per_prompt": [
+      {
+        "max_abs_error": 2.193450927734375e-05,
+        "mean_abs_error": 2.9024876653238607e-06,
+        "rmse": 3.753140341870222e-06,
+        "cosine_similarity": 0.9999999999992782,
+        "top1_match": true,
+        "top1_id_a": 7042,
+        "top1_id_b": 7042,
+        "top1_logit_a": 16.98558807373047,
+        "top1_logit_b": 16.985586166381836,
+        "top1_margin_a": 1.8228445053100586,
+        "top1_margin_b": 1.8228445053100586,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          7042,
+          260,
+          253,
+          1217,
+          3807
+        ],
+        "top5_ids_b": [
+          7042,
+          260,
+          253,
+          1217,
+          3807
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 0,
+        "prompt": "The capital of France is"
+      },
+      {
+        "max_abs_error": 2.86102294921875e-05,
+        "mean_abs_error": 2.8034565389134514e-06,
+        "rmse": 3.6457956946262866e-06,
+        "cosine_similarity": 0.9999999999996687,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 20.639699935913086,
+        "top1_logit_b": 20.63970184326172,
+        "top1_margin_a": 0.40175819396972656,
+        "top1_margin_b": 0.40175628662109375,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          260,
+          282,
+          913,
+          357,
+          338
+        ],
+        "top5_ids_b": [
+          260,
+          282,
+          913,
+          357,
+          338
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 1,
+        "prompt": "Water boils at 100 degrees Celsius because"
+      },
+      {
+        "max_abs_error": 4.673004150390625e-05,
+        "mean_abs_error": 3.808762831643738e-06,
+        "rmse": 4.840974036046744e-06,
+        "cosine_similarity": 0.9999999999986966,
+        "top1_match": true,
+        "top1_id_a": 198,
+        "top1_id_b": 198,
+        "top1_logit_a": 19.319332122802734,
+        "top1_logit_b": 19.319320678710938,
+        "top1_margin_a": 0.23608779907226562,
+        "top1_margin_b": 0.236083984375,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          198,
+          288,
+          42,
+          216,
+          1116
+        ],
+        "top5_ids_b": [
+          198,
+          288,
+          42,
+          216,
+          1116
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 2,
+        "prompt": "If x = 12 and y = 8, then x + y equals"
+      },
+      {
+        "max_abs_error": 2.765655517578125e-05,
+        "mean_abs_error": 5.220836101216264e-06,
+        "rmse": 6.555093891038246e-06,
+        "cosine_similarity": 0.999999999998603,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 25.561874389648438,
+        "top1_logit_b": 25.561870574951172,
+        "top1_margin_a": 5.128314971923828,
+        "top1_margin_b": 5.128314971923828,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          260,
+          253,
+          753,
+          38612,
+          2179
+        ],
+        "top5_ids_b": [
+          260,
+          253,
+          753,
+          38612,
+          2179
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 3,
+        "prompt": "In Python, a function is defined using"
+      },
+      {
+        "max_abs_error": 3.075599670410156e-05,
+        "mean_abs_error": 5.250121366392098e-06,
+        "rmse": 6.437720756124993e-06,
+        "cosine_similarity": 0.9999999999988453,
+        "top1_match": true,
+        "top1_id_a": 12840,
+        "top1_id_b": 12840,
+        "top1_logit_a": 21.410858154296875,
+        "top1_logit_b": 21.410863876342773,
+        "top1_margin_a": 0.827911376953125,
+        "top1_margin_b": 0.8279018402099609,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          12840,
+          15213,
+          10348,
+          4345,
+          10225
+        ],
+        "top5_ids_b": [
+          12840,
+          15213,
+          10348,
+          4345,
+          10225
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 4,
+        "prompt": "A binary search algorithm works by"
+      },
+      {
+        "max_abs_error": 2.0503997802734375e-05,
+        "mean_abs_error": 3.1449444766925203e-06,
+        "rmse": 3.962304019416099e-06,
+        "cosine_similarity": 0.9999999999997411,
+        "top1_match": true,
+        "top1_id_a": 28,
+        "top1_id_b": 28,
+        "top1_logit_a": 21.641677856445312,
+        "top1_logit_b": 21.64168930053711,
+        "top1_margin_a": 1.8359413146972656,
+        "top1_margin_b": 1.8359527587890625,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          28,
+          26140,
+          511,
+          634,
+          502
+        ],
+        "top5_ids_b": [
+          28,
+          26140,
+          511,
+          634,
+          502
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 5,
+        "prompt": "All roses are flowers. Some flowers fade quickly. Therefore"
+      },
+      {
+        "max_abs_error": 2.09808349609375e-05,
+        "mean_abs_error": 2.895744927400301e-06,
+        "rmse": 3.673306924969911e-06,
+        "cosine_similarity": 0.9999999999992947,
+        "top1_match": true,
+        "top1_id_a": 5679,
+        "top1_id_b": 5679,
+        "top1_logit_a": 18.90019416809082,
+        "top1_logit_b": 18.900188446044922,
+        "top1_margin_a": 0.3669414520263672,
+        "top1_margin_b": 0.3669395446777344,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          5679,
+          260,
+          3996,
+          3756,
+          216
+        ],
+        "top5_ids_b": [
+          5679,
+          260,
+          3996,
+          3756,
+          216
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 6,
+        "prompt": "The Industrial Revolution began in"
+      },
+      {
+        "max_abs_error": 2.956390380859375e-05,
+        "mean_abs_error": 6.069474276652424e-06,
+        "rmse": 7.1652632883245894e-06,
+        "cosine_similarity": 0.9999999999982757,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 18.118366241455078,
+        "top1_logit_b": 18.118358612060547,
+        "top1_margin_a": 3.5933284759521484,
+        "top1_margin_b": 3.59332275390625,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          260,
+          16642,
+          378,
+          441,
+          19224
+        ],
+        "top5_ids_b": [
+          260,
+          16642,
+          378,
+          441,
+          19224
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 7,
+        "prompt": "The longest river in Africa is"
+      },
+      {
+        "max_abs_error": 3.0994415283203125e-05,
+        "mean_abs_error": 2.837628017005045e-06,
+        "rmse": 3.812183393905805e-06,
+        "cosine_similarity": 0.9999999999998687,
+        "top1_match": true,
+        "top1_id_a": 357,
+        "top1_id_b": 357,
+        "top1_logit_a": 24.898868560791016,
+        "top1_logit_b": 24.898866653442383,
+        "top1_margin_a": 1.0239906311035156,
+        "top1_margin_b": 1.0239925384521484,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          357,
+          282,
+          392,
+          260,
+          5646
+        ],
+        "top5_ids_b": [
+          357,
+          282,
+          392,
+          260,
+          5646
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 8,
+        "prompt": "Artificial intelligence is transforming the world because"
+      },
+      {
+        "max_abs_error": 1.9073486328125e-05,
+        "mean_abs_error": 2.9138008509714077e-06,
+        "rmse": 3.6973448266838363e-06,
+        "cosine_similarity": 0.999999999999454,
+        "top1_match": true,
+        "top1_id_a": 2109,
+        "top1_id_b": 2109,
+        "top1_logit_a": 19.46339225769043,
+        "top1_logit_b": 19.463396072387695,
+        "top1_margin_a": 0.46501731872558594,
+        "top1_margin_b": 0.46502113342285156,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          2109,
+          2654,
+          1420,
+          1439,
+          253
+        ],
+        "top5_ids_b": [
+          2109,
+          2654,
+          1420,
+          1439,
+          253
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 9,
+        "prompt": "Photosynthesis is the process by which"
+      },
+      {
+        "max_abs_error": 2.7418136596679688e-05,
+        "mean_abs_error": 2.82506243820535e-06,
+        "rmse": 3.6652328594175846e-06,
+        "cosine_similarity": 0.9999999999998235,
+        "top1_match": true,
+        "top1_id_a": 339,
+        "top1_id_b": 339,
+        "top1_logit_a": 22.520000457763672,
+        "top1_logit_b": 22.52000617980957,
+        "top1_margin_a": 0.6437664031982422,
+        "top1_margin_b": 0.6437702178955078,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          339,
+          357,
+          282,
+          2056,
+          260
+        ],
+        "top5_ids_b": [
+          339,
+          357,
+          282,
+          2056,
+          260
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 10,
+        "prompt": "I would like to learn computer science because"
+      },
+      {
+        "max_abs_error": 3.7670135498046875e-05,
+        "mean_abs_error": 4.527637391523361e-06,
+        "rmse": 5.797831919622721e-06,
+        "cosine_similarity": 0.9999999999990413,
+        "top1_match": true,
+        "top1_id_a": 897,
+        "top1_id_b": 897,
+        "top1_logit_a": 21.42620086669922,
+        "top1_logit_b": 21.42620086669922,
+        "top1_margin_a": 2.7090492248535156,
+        "top1_margin_b": 2.7090320587158203,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          897,
+          511,
+          330,
+          198,
+          392
+        ],
+        "top5_ids_b": [
+          897,
+          511,
+          330,
+          198,
+          392
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 11,
+        "prompt": "If every A is B and every B is C, then"
+      },
+      {
+        "max_abs_error": 2.6226043701171875e-05,
+        "mean_abs_error": 4.197497219138313e-06,
+        "rmse": 5.095411081201549e-06,
+        "cosine_similarity": 0.9999999999998286,
+        "top1_match": true,
+        "top1_id_a": 919,
+        "top1_id_b": 919,
+        "top1_logit_a": 26.85448455810547,
+        "top1_logit_b": 26.854482650756836,
+        "top1_margin_a": 0.00409698486328125,
+        "top1_margin_b": 0.00409698486328125,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          919,
+          746,
+          5202,
+          910,
+          1167
+        ],
+        "top5_ids_b": [
+          919,
+          746,
+          5202,
+          910,
+          1167
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 12,
+        "prompt": "A computer system consists of hardware and software. Hardware includes the processor, memory, and storage. Software provides instructions that control the hardware. Together, these components"
+      },
+      {
+        "max_abs_error": 3.0517578125e-05,
+        "mean_abs_error": 3.3061554252829715e-06,
+        "rmse": 4.317534122540838e-06,
+        "cosine_similarity": 0.999999999999822,
+        "top1_match": true,
+        "top1_id_a": 314,
+        "top1_id_b": 314,
+        "top1_logit_a": 27.170570373535156,
+        "top1_logit_b": 27.170570373535156,
+        "top1_margin_a": 1.4420204162597656,
+        "top1_margin_b": 1.4420223236083984,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          314,
+          416,
+          2518,
+          553,
+          2311
+        ],
+        "top5_ids_b": [
+          314,
+          416,
+          2518,
+          553,
+          2311
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 13,
+        "prompt": "Machine learning is a branch of artificial intelligence. It uses data to identify patterns and improve predictions. A model is trained using examples and then evaluated on unseen data. This approach"
+      },
+      {
+        "max_abs_error": 3.910064697265625e-05,
+        "mean_abs_error": 6.2994420962544e-06,
+        "rmse": 7.517637133769661e-06,
+        "cosine_similarity": 0.9999999999989438,
+        "top1_match": true,
+        "top1_id_a": 198,
+        "top1_id_b": 198,
+        "top1_logit_a": 16.04851722717285,
+        "top1_logit_b": 16.048519134521484,
+        "top1_margin_a": 1.7305831909179688,
+        "top1_margin_b": 1.730581283569336,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          198,
+          378,
+          28914,
+          8875,
+          1117
+        ],
+        "top5_ids_b": [
+          198,
+          378,
+          28914,
+          8875,
+          1117
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 14,
+        "prompt": "An operating system manages the resources of a computer. It coordinates processes, memory, files, and devices. Applications rely on the operating system to access these resources safely."
+      }
+    ]
+  },
+  "test_b_aurel_fp32_vs_hf_bf16": {
+    "comparison": "Test B: AUREL FP32 (AVX2) vs Hugging Face BF16 (15 prompts)",
+    "prompt_count": 15,
+    "vocab_size": 49152,
+    "top1_matches": 14,
+    "top1_agreement": 0.9333333333333333,
+    "top1_mismatched_prompt_indices": [
+      12
+    ],
+    "any_nan_or_inf": false,
+    "summary": {
+      "max_abs_error": {
+        "min": 0.13321876525878906,
+        "median": 0.22629547119140625,
+        "mean": 0.23370623588562012,
+        "max": 0.34084320068359375
+      },
+      "mean_abs_error": {
+        "min": 0.02353775743661875,
+        "median": 0.03523016703214429,
+        "mean": 0.041898040858116777,
+        "max": 0.10068609564662741
+      },
+      "rmse": {
+        "min": 0.029254649256041376,
+        "median": 0.04374646641119593,
+        "mean": 0.05046520795510277,
+        "max": 0.10875329807680796
+      },
+      "cosine_similarity": {
+        "min": 0.9996055271491974,
+        "median": 0.9999468014556163,
+        "mean": 0.9999305306102055,
+        "max": 0.999991557533916
+      },
+      "top5_overlap": {
+        "min": 4,
+        "mean": 4.933333333333334,
+        "max": 5
+      },
+      "top10_overlap": {
+        "min": 9,
+        "mean": 9.866666666666667,
+        "max": 10
+      }
+    },
+    "per_prompt": [
+      {
+        "max_abs_error": 0.21755123138427734,
+        "mean_abs_error": 0.027315577004931885,
+        "rmse": 0.03471351924537038,
+        "cosine_similarity": 0.9999392585920936,
+        "top1_match": true,
+        "top1_id_a": 7042,
+        "top1_id_b": 7042,
+        "top1_logit_a": 16.98558807373047,
+        "top1_logit_b": 17.0,
+        "top1_margin_a": 1.8228445053100586,
+        "top1_margin_b": 1.8125,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          7042,
+          260,
+          253,
+          1217,
+          3807
+        ],
+        "top5_ids_b": [
+          7042,
+          260,
+          253,
+          3807,
+          1217
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 0,
+        "prompt": "The capital of France is"
+      },
+      {
+        "max_abs_error": 0.2415447235107422,
+        "mean_abs_error": 0.03525464386378493,
+        "rmse": 0.04374646641119593,
+        "cosine_similarity": 0.9999575751828489,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 20.639699935913086,
+        "top1_logit_b": 20.625,
+        "top1_margin_a": 0.40175819396972656,
+        "top1_margin_b": 0.375,
+        "top5_overlap": 5,
+        "top10_overlap": 9,
+        "top5_ids_a": [
+          260,
+          282,
+          913,
+          357,
+          338
+        ],
+        "top5_ids_b": [
+          260,
+          282,
+          913,
+          357,
+          338
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 1,
+        "prompt": "Water boils at 100 degrees Celsius because"
+      },
+      {
+        "max_abs_error": 0.16437149047851562,
+        "mean_abs_error": 0.027229840440365177,
+        "rmse": 0.034001575491281875,
+        "cosine_similarity": 0.999936323385177,
+        "top1_match": true,
+        "top1_id_a": 198,
+        "top1_id_b": 198,
+        "top1_logit_a": 19.319332122802734,
+        "top1_logit_b": 19.25,
+        "top1_margin_a": 0.23608779907226562,
+        "top1_margin_b": 0.125,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          198,
+          288,
+          42,
+          216,
+          1116
+        ],
+        "top5_ids_b": [
+          198,
+          288,
+          42,
+          216,
+          1116
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 2,
+        "prompt": "If x = 12 and y = 8, then x + y equals"
+      },
+      {
+        "max_abs_error": 0.2229156494140625,
+        "mean_abs_error": 0.03523016703214429,
+        "rmse": 0.044535121664647535,
+        "cosine_similarity": 0.999938888419885,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 25.561874389648438,
+        "top1_logit_b": 25.5,
+        "top1_margin_a": 5.128314971923828,
+        "top1_margin_b": 5.0,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          260,
+          253,
+          753,
+          38612,
+          2179
+        ],
+        "top5_ids_b": [
+          260,
+          253,
+          753,
+          38612,
+          2179
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 3,
+        "prompt": "In Python, a function is defined using"
+      },
+      {
+        "max_abs_error": 0.2556495666503906,
+        "mean_abs_error": 0.029022571803276758,
+        "rmse": 0.036638752869530625,
+        "cosine_similarity": 0.9999603996534149,
+        "top1_match": true,
+        "top1_id_a": 12840,
+        "top1_id_b": 12840,
+        "top1_logit_a": 21.410858154296875,
+        "top1_logit_b": 21.375,
+        "top1_margin_a": 0.827911376953125,
+        "top1_margin_b": 0.875,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          12840,
+          15213,
+          10348,
+          4345,
+          10225
+        ],
+        "top5_ids_b": [
+          12840,
+          15213,
+          10348,
+          4345,
+          10225
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 4,
+        "prompt": "A binary search algorithm works by"
+      },
+      {
+        "max_abs_error": 0.17917919158935547,
+        "mean_abs_error": 0.030581453773568985,
+        "rmse": 0.03849058550625304,
+        "cosine_similarity": 0.9999719562243221,
+        "top1_match": true,
+        "top1_id_a": 28,
+        "top1_id_b": 28,
+        "top1_logit_a": 21.641677856445312,
+        "top1_logit_b": 21.625,
+        "top1_margin_a": 1.8359413146972656,
+        "top1_margin_b": 1.875,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          28,
+          26140,
+          511,
+          634,
+          502
+        ],
+        "top5_ids_b": [
+          28,
+          26140,
+          511,
+          634,
+          502
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 5,
+        "prompt": "All roses are flowers. Some flowers fade quickly. Therefore"
+      },
+      {
+        "max_abs_error": 0.22629547119140625,
+        "mean_abs_error": 0.029463199915577814,
+        "rmse": 0.03860731226749034,
+        "cosine_similarity": 0.9999269464627415,
+        "top1_match": true,
+        "top1_id_a": 5679,
+        "top1_id_b": 5679,
+        "top1_logit_a": 18.90019416809082,
+        "top1_logit_b": 18.875,
+        "top1_margin_a": 0.3669414520263672,
+        "top1_margin_b": 0.375,
+        "top5_overlap": 5,
+        "top10_overlap": 9,
+        "top5_ids_a": [
+          5679,
+          260,
+          3996,
+          3756,
+          216
+        ],
+        "top5_ids_b": [
+          5679,
+          3996,
+          260,
+          3756,
+          216
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 6,
+        "prompt": "The Industrial Revolution began in"
+      },
+      {
+        "max_abs_error": 0.34084320068359375,
+        "mean_abs_error": 0.10068609564662741,
+        "rmse": 0.10875329807680796,
+        "cosine_similarity": 0.9996055271491974,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 18.118366241455078,
+        "top1_logit_b": 18.0,
+        "top1_margin_a": 3.5933284759521484,
+        "top1_margin_b": 3.5625,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          260,
+          16642,
+          378,
+          441,
+          19224
+        ],
+        "top5_ids_b": [
+          260,
+          16642,
+          378,
+          441,
+          19224
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 7,
+        "prompt": "The longest river in Africa is"
+      },
+      {
+        "max_abs_error": 0.28054237365722656,
+        "mean_abs_error": 0.037248724947858136,
+        "rmse": 0.047572739975912555,
+        "cosine_similarity": 0.999981700220682,
+        "top1_match": true,
+        "top1_id_a": 357,
+        "top1_id_b": 357,
+        "top1_logit_a": 24.898868560791016,
+        "top1_logit_b": 24.875,
+        "top1_margin_a": 1.0239906311035156,
+        "top1_margin_b": 1.0,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          357,
+          282,
+          392,
+          260,
+          5646
+        ],
+        "top5_ids_b": [
+          357,
+          282,
+          392,
+          260,
+          5646
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 8,
+        "prompt": "Artificial intelligence is transforming the world because"
+      },
+      {
+        "max_abs_error": 0.18573689460754395,
+        "mean_abs_error": 0.028861501662656035,
+        "rmse": 0.03682724289890736,
+        "cosine_similarity": 0.9999468014556163,
+        "top1_match": true,
+        "top1_id_a": 2109,
+        "top1_id_b": 2109,
+        "top1_logit_a": 19.46339225769043,
+        "top1_logit_b": 19.5,
+        "top1_margin_a": 0.46501731872558594,
+        "top1_margin_b": 0.5,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          2109,
+          2654,
+          1420,
+          1439,
+          253
+        ],
+        "top5_ids_b": [
+          2109,
+          2654,
+          1420,
+          1439,
+          253
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 9,
+        "prompt": "Photosynthesis is the process by which"
+      },
+      {
+        "max_abs_error": 0.13321876525878906,
+        "mean_abs_error": 0.02353775743661875,
+        "rmse": 0.029254649256041376,
+        "cosine_similarity": 0.999991557533916,
+        "top1_match": true,
+        "top1_id_a": 339,
+        "top1_id_b": 339,
+        "top1_logit_a": 22.520000457763672,
+        "top1_logit_b": 22.625,
+        "top1_margin_a": 0.6437664031982422,
+        "top1_margin_b": 0.625,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          339,
+          357,
+          282,
+          2056,
+          260
+        ],
+        "top5_ids_b": [
+          339,
+          357,
+          282,
+          2056,
+          260
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 10,
+        "prompt": "I would like to learn computer science because"
+      },
+      {
+        "max_abs_error": 0.24446392059326172,
+        "mean_abs_error": 0.04796931740747823,
+        "rmse": 0.057764823419124055,
+        "cosine_similarity": 0.9999336589596937,
+        "top1_match": true,
+        "top1_id_a": 897,
+        "top1_id_b": 897,
+        "top1_logit_a": 21.42620086669922,
+        "top1_logit_b": 21.5,
+        "top1_margin_a": 2.7090492248535156,
+        "top1_margin_b": 2.75,
+        "top5_overlap": 4,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          897,
+          511,
+          330,
+          198,
+          392
+        ],
+        "top5_ids_b": [
+          897,
+          511,
+          330,
+          198,
+          357
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 11,
+        "prompt": "If every A is B and every B is C, then"
+      },
+      {
+        "max_abs_error": 0.2745342254638672,
+        "mean_abs_error": 0.06037964510081414,
+        "rmse": 0.069034644597604,
+        "cosine_similarity": 0.999969791347415,
+        "top1_match": false,
+        "top1_id_a": 919,
+        "top1_id_b": 746,
+        "top1_logit_a": 26.85448455810547,
+        "top1_logit_b": 26.75,
+        "top1_margin_a": 0.00409698486328125,
+        "top1_margin_b": 0.0,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          919,
+          746,
+          5202,
+          910,
+          1167
+        ],
+        "top5_ids_b": [
+          746,
+          919,
+          5202,
+          910,
+          1167
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 12,
+        "prompt": "A computer system consists of hardware and software. Hardware includes the processor, memory, and storage. Software provides instructions that control the hardware. Together, these components"
+      },
+      {
+        "max_abs_error": 0.2133159637451172,
+        "mean_abs_error": 0.051847560125073265,
+        "rmse": 0.06018520046100241,
+        "cosine_similarity": 0.9999850920706345,
+        "top1_match": true,
+        "top1_id_a": 314,
+        "top1_id_b": 314,
+        "top1_logit_a": 27.170570373535156,
+        "top1_logit_b": 27.125,
+        "top1_margin_a": 1.4420204162597656,
+        "top1_margin_b": 1.5,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          314,
+          416,
+          2518,
+          553,
+          2311
+        ],
+        "top5_ids_b": [
+          314,
+          416,
+          2518,
+          553,
+          2311
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 13,
+        "prompt": "Machine learning is a branch of artificial intelligence. It uses data to identify patterns and improve predictions. A model is trained using examples and then evaluated on unseen data. This approach"
+      },
+      {
+        "max_abs_error": 0.32543087005615234,
+        "mean_abs_error": 0.06384255671097587,
+        "rmse": 0.07685218718537214,
+        "cosine_similarity": 0.9999124824954466,
+        "top1_match": true,
+        "top1_id_a": 198,
+        "top1_id_b": 198,
+        "top1_logit_a": 16.04851722717285,
+        "top1_logit_b": 16.125,
+        "top1_margin_a": 1.7305831909179688,
+        "top1_margin_b": 1.8125,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          198,
+          378,
+          28914,
+          8875,
+          1117
+        ],
+        "top5_ids_b": [
+          198,
+          378,
+          28914,
+          8875,
+          1117
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 14,
+        "prompt": "An operating system manages the resources of a computer. It coordinates processes, memory, files, and devices. Applications rely on the operating system to access these resources safely."
+      }
+    ]
+  },
+  "hf_bf16_vs_hf_fp32_internal_delta": {
+    "comparison": "HF Internal Precision Delta: Hugging Face BF16 vs Hugging Face FP32 (15 prompts)",
+    "prompt_count": 15,
+    "vocab_size": 49152,
+    "top1_matches": 14,
+    "top1_agreement": 0.9333333333333333,
+    "top1_mismatched_prompt_indices": [
+      12
+    ],
+    "any_nan_or_inf": false,
+    "summary": {
+      "max_abs_error": {
+        "min": 0.13321876525878906,
+        "median": 0.22629451751708984,
+        "mean": 0.23370532194773355,
+        "max": 0.3408321142196655
+      },
+      "mean_abs_error": {
+        "min": 0.023537093402713555,
+        "median": 0.035230109114915344,
+        "mean": 0.04189742254198638,
+        "max": 0.10068037611430707
+      },
+      "rmse": {
+        "min": 0.02925388808315136,
+        "median": 0.04374628450446412,
+        "mean": 0.05046456541043195,
+        "max": 0.10874772803059092
+      },
+      "cosine_similarity": {
+        "min": 0.9996055657866206,
+        "median": 0.9999468019399484,
+        "mean": 0.9999305342417286,
+        "max": 0.9999915576394164
+      },
+      "top5_overlap": {
+        "min": 4,
+        "mean": 4.933333333333334,
+        "max": 5
+      },
+      "top10_overlap": {
+        "min": 9,
+        "mean": 9.866666666666667,
+        "max": 10
+      }
+    },
+    "per_prompt": [
+      {
+        "max_abs_error": 0.21754074096679688,
+        "mean_abs_error": 0.02731495025047555,
+        "rmse": 0.034712838412803926,
+        "cosine_similarity": 0.9999392614470708,
+        "top1_match": true,
+        "top1_id_a": 7042,
+        "top1_id_b": 7042,
+        "top1_logit_a": 17.0,
+        "top1_logit_b": 16.985586166381836,
+        "top1_margin_a": 1.8125,
+        "top1_margin_b": 1.8228445053100586,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          7042,
+          260,
+          253,
+          3807,
+          1217
+        ],
+        "top5_ids_b": [
+          7042,
+          260,
+          253,
+          1217,
+          3807
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 0,
+        "prompt": "The capital of France is"
+      },
+      {
+        "max_abs_error": 0.24153614044189453,
+        "mean_abs_error": 0.03525444362945033,
+        "rmse": 0.04374628450446412,
+        "cosine_similarity": 0.9999575754994601,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 20.625,
+        "top1_logit_b": 20.63970184326172,
+        "top1_margin_a": 0.375,
+        "top1_margin_b": 0.40175628662109375,
+        "top5_overlap": 5,
+        "top10_overlap": 9,
+        "top5_ids_a": [
+          260,
+          282,
+          913,
+          357,
+          338
+        ],
+        "top5_ids_b": [
+          260,
+          282,
+          913,
+          357,
+          338
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 1,
+        "prompt": "Water boils at 100 degrees Celsius because"
+      },
+      {
+        "max_abs_error": 0.16437053680419922,
+        "mean_abs_error": 0.02722984377743387,
+        "rmse": 0.03400150255681162,
+        "cosine_similarity": 0.9999363242686085,
+        "top1_match": true,
+        "top1_id_a": 198,
+        "top1_id_b": 198,
+        "top1_logit_a": 19.25,
+        "top1_logit_b": 19.319320678710938,
+        "top1_margin_a": 0.125,
+        "top1_margin_b": 0.236083984375,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          198,
+          288,
+          42,
+          216,
+          1116
+        ],
+        "top5_ids_b": [
+          198,
+          288,
+          42,
+          216,
+          1116
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 2,
+        "prompt": "If x = 12 and y = 8, then x + y equals"
+      },
+      {
+        "max_abs_error": 0.22292709350585938,
+        "mean_abs_error": 0.035230109114915344,
+        "rmse": 0.044535060660195955,
+        "cosine_similarity": 0.9999388883951278,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 25.5,
+        "top1_logit_b": 25.561870574951172,
+        "top1_margin_a": 5.0,
+        "top1_margin_b": 5.128314971923828,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          260,
+          253,
+          753,
+          38612,
+          2179
+        ],
+        "top5_ids_b": [
+          260,
+          253,
+          753,
+          38612,
+          2179
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 3,
+        "prompt": "In Python, a function is defined using"
+      },
+      {
+        "max_abs_error": 0.2556438446044922,
+        "mean_abs_error": 0.029023347390146153,
+        "rmse": 0.03663963562606173,
+        "cosine_similarity": 0.9999603981068692,
+        "top1_match": true,
+        "top1_id_a": 12840,
+        "top1_id_b": 12840,
+        "top1_logit_a": 21.375,
+        "top1_logit_b": 21.410863876342773,
+        "top1_margin_a": 0.875,
+        "top1_margin_b": 0.8279018402099609,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          12840,
+          15213,
+          10348,
+          4345,
+          10225
+        ],
+        "top5_ids_b": [
+          12840,
+          15213,
+          10348,
+          4345,
+          10225
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 4,
+        "prompt": "A binary search algorithm works by"
+      },
+      {
+        "max_abs_error": 0.17917633056640625,
+        "mean_abs_error": 0.03058031569293007,
+        "rmse": 0.03848916064731433,
+        "cosine_similarity": 0.9999719580923125,
+        "top1_match": true,
+        "top1_id_a": 28,
+        "top1_id_b": 28,
+        "top1_logit_a": 21.625,
+        "top1_logit_b": 21.64168930053711,
+        "top1_margin_a": 1.875,
+        "top1_margin_b": 1.8359527587890625,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          28,
+          26140,
+          511,
+          634,
+          502
+        ],
+        "top5_ids_b": [
+          28,
+          26140,
+          511,
+          634,
+          502
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 5,
+        "prompt": "All roses are flowers. Some flowers fade quickly. Therefore"
+      },
+      {
+        "max_abs_error": 0.22629451751708984,
+        "mean_abs_error": 0.029463264969431673,
+        "rmse": 0.038607348744190396,
+        "cosine_similarity": 0.9999269453254593,
+        "top1_match": true,
+        "top1_id_a": 5679,
+        "top1_id_b": 5679,
+        "top1_logit_a": 18.875,
+        "top1_logit_b": 18.900188446044922,
+        "top1_margin_a": 0.375,
+        "top1_margin_b": 0.3669395446777344,
+        "top5_overlap": 5,
+        "top10_overlap": 9,
+        "top5_ids_a": [
+          5679,
+          3996,
+          260,
+          3756,
+          216
+        ],
+        "top5_ids_b": [
+          5679,
+          260,
+          3996,
+          3756,
+          216
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 6,
+        "prompt": "The Industrial Revolution began in"
+      },
+      {
+        "max_abs_error": 0.3408321142196655,
+        "mean_abs_error": 0.10068037611430707,
+        "rmse": 0.10874772803059092,
+        "cosine_similarity": 0.9996055657866206,
+        "top1_match": true,
+        "top1_id_a": 260,
+        "top1_id_b": 260,
+        "top1_logit_a": 18.0,
+        "top1_logit_b": 18.118358612060547,
+        "top1_margin_a": 3.5625,
+        "top1_margin_b": 3.59332275390625,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          260,
+          16642,
+          378,
+          441,
+          19224
+        ],
+        "top5_ids_b": [
+          260,
+          16642,
+          378,
+          441,
+          19224
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 7,
+        "prompt": "The longest river in Africa is"
+      },
+      {
+        "max_abs_error": 0.280548095703125,
+        "mean_abs_error": 0.03725014267274673,
+        "rmse": 0.047574622970149597,
+        "cosine_similarity": 0.9999816988306022,
+        "top1_match": true,
+        "top1_id_a": 357,
+        "top1_id_b": 357,
+        "top1_logit_a": 24.875,
+        "top1_logit_b": 24.898866653442383,
+        "top1_margin_a": 1.0,
+        "top1_margin_b": 1.0239925384521484,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          357,
+          282,
+          392,
+          260,
+          5646
+        ],
+        "top5_ids_b": [
+          357,
+          282,
+          392,
+          260,
+          5646
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 8,
+        "prompt": "Artificial intelligence is transforming the world because"
+      },
+      {
+        "max_abs_error": 0.18573427200317383,
+        "mean_abs_error": 0.028861431566610918,
+        "rmse": 0.036827154655765304,
+        "cosine_similarity": 0.9999468019399484,
+        "top1_match": true,
+        "top1_id_a": 2109,
+        "top1_id_b": 2109,
+        "top1_logit_a": 19.5,
+        "top1_logit_b": 19.463396072387695,
+        "top1_margin_a": 0.5,
+        "top1_margin_b": 0.46502113342285156,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          2109,
+          2654,
+          1420,
+          1439,
+          253
+        ],
+        "top5_ids_b": [
+          2109,
+          2654,
+          1420,
+          1439,
+          253
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 9,
+        "prompt": "Photosynthesis is the process by which"
+      },
+      {
+        "max_abs_error": 0.13321876525878906,
+        "mean_abs_error": 0.023537093402713555,
+        "rmse": 0.02925388808315136,
+        "cosine_similarity": 0.9999915576394164,
+        "top1_match": true,
+        "top1_id_a": 339,
+        "top1_id_b": 339,
+        "top1_logit_a": 22.625,
+        "top1_logit_b": 22.52000617980957,
+        "top1_margin_a": 0.625,
+        "top1_margin_b": 0.6437702178955078,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          339,
+          357,
+          282,
+          2056,
+          260
+        ],
+        "top5_ids_b": [
+          339,
+          357,
+          282,
+          2056,
+          260
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 10,
+        "prompt": "I would like to learn computer science because"
+      },
+      {
+        "max_abs_error": 0.24446392059326172,
+        "mean_abs_error": 0.04796954133648038,
+        "rmse": 0.057765096516832884,
+        "cosine_similarity": 0.9999336596360346,
+        "top1_match": true,
+        "top1_id_a": 897,
+        "top1_id_b": 897,
+        "top1_logit_a": 21.5,
+        "top1_logit_b": 21.42620086669922,
+        "top1_margin_a": 2.75,
+        "top1_margin_b": 2.7090320587158203,
+        "top5_overlap": 4,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          897,
+          511,
+          330,
+          198,
+          357
+        ],
+        "top5_ids_b": [
+          897,
+          511,
+          330,
+          198,
+          392
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 11,
+        "prompt": "If every A is B and every B is C, then"
+      },
+      {
+        "max_abs_error": 0.27454280853271484,
+        "mean_abs_error": 0.060382585977095005,
+        "rmse": 0.06903747075153505,
+        "cosine_similarity": 0.9999697900818975,
+        "top1_match": false,
+        "top1_id_a": 746,
+        "top1_id_b": 919,
+        "top1_logit_a": 26.75,
+        "top1_logit_b": 26.854482650756836,
+        "top1_margin_a": 0.0,
+        "top1_margin_b": 0.00409698486328125,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          746,
+          919,
+          5202,
+          910,
+          1167
+        ],
+        "top5_ids_b": [
+          919,
+          746,
+          5202,
+          910,
+          1167
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 12,
+        "prompt": "A computer system consists of hardware and software. Hardware includes the processor, memory, and storage. Software provides instructions that control the hardware. Together, these components"
+      },
+      {
+        "max_abs_error": 0.21332073211669922,
+        "mean_abs_error": 0.051847205506116247,
+        "rmse": 0.06018481299694961,
+        "cosine_similarity": 0.9999850921493034,
+        "top1_match": true,
+        "top1_id_a": 314,
+        "top1_id_b": 314,
+        "top1_logit_a": 27.125,
+        "top1_logit_b": 27.170570373535156,
+        "top1_margin_a": 1.5,
+        "top1_margin_b": 1.4420223236083984,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          314,
+          416,
+          2518,
+          553,
+          2311
+        ],
+        "top5_ids_b": [
+          314,
+          416,
+          2518,
+          553,
+          2311
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 13,
+        "prompt": "Machine learning is a branch of artificial intelligence. It uses data to identify patterns and improve predictions. A model is trained using examples and then evaluated on unseen data. This approach"
+      },
+      {
+        "max_abs_error": 0.32542991638183594,
+        "mean_abs_error": 0.06383668672894298,
+        "rmse": 0.07684587599966244,
+        "cosine_similarity": 0.999912496427196,
+        "top1_match": true,
+        "top1_id_a": 198,
+        "top1_id_b": 198,
+        "top1_logit_a": 16.125,
+        "top1_logit_b": 16.048519134521484,
+        "top1_margin_a": 1.8125,
+        "top1_margin_b": 1.730581283569336,
+        "top5_overlap": 5,
+        "top10_overlap": 10,
+        "top5_ids_a": [
+          198,
+          378,
+          28914,
+          8875,
+          1117
+        ],
+        "top5_ids_b": [
+          198,
+          378,
+          28914,
+          8875,
+          1117
+        ],
+        "nan_or_inf_a": false,
+        "nan_or_inf_b": false,
+        "prompt_index": 14,
+        "prompt": "An operating system manages the resources of a computer. It coordinates processes, memory, files, and devices. Applications rely on the operating system to access these resources safely."
+      }
+    ]
+  },
+  "prompt_12_top1_mismatch_root_cause": {
+    "prompt_index": 12,
+    "prompt": "A computer system consists of hardware and software. Hardware includes the processor, memory, and storage. Software provides instructions that control the hardware. Together, these components",
+    "aurel_fp32_top1_id": 919,
+    "hf_fp32_top1_id": 919,
+    "hf_bf16_top1_id": 746,
+    "aurel_vs_hf_fp32_top1_match": true,
+    "aurel_vs_hf_bf16_top1_match": false,
+    "hf_bf16_vs_hf_fp32_top1_match": false,
+    "hf_fp32_top1_margin": 0.00409698486328125,
+    "aurel_fp32_top1_margin": 0.00409698486328125,
+    "hf_bf16_top1_margin": 0.0,
+    "explanation": "AUREL FP32 matches Hugging Face FP32 on prompt #12 (both select token 919 with a tiny top1-top2 margin of 0.00410 logits). Hugging Face's own BF16 run flips to token 746 due to BF16 quantization noise (HF BF16 vs HF FP32 max_abs_error=0.27454 vs AUREL FP32 vs HF FP32 max_abs_error=0.000026)."
+  },
+  "single_prompt_full_logits_verification": {
+    "prompt": "Artificial intelligence is transforming the world because",
+    "input_token_ids_match": true,
+    "aurel_full_vs_hf_full": {
+      "max_abs_error": 0.28054237365722656,
+      "mean_abs_error": 0.037248724947858136,
+      "rmse": 0.047572739975912555,
+      "cosine_similarity": 0.999981700220682,
+      "top1_match": true,
+      "top1_id_a": 357,
+      "top1_id_b": 357,
+      "top1_logit_a": 24.898868560791016,
+      "top1_logit_b": 24.875,
+      "top1_margin_a": 1.0239906311035156,
+      "top1_margin_b": 1.0,
+      "top5_overlap": 5,
+      "top10_overlap": 10,
+      "top5_ids_a": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "top5_ids_b": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "nan_or_inf_a": false,
+      "nan_or_inf_b": false
+    },
+    "aurel_full_vs_aurel_mp_idx8": {
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "rmse": 0.0,
+      "cosine_similarity": 1.0,
+      "top1_match": true,
+      "top1_id_a": 357,
+      "top1_id_b": 357,
+      "top1_logit_a": 24.898868560791016,
+      "top1_logit_b": 24.898868560791016,
+      "top1_margin_a": 1.0239906311035156,
+      "top1_margin_b": 1.0239906311035156,
+      "top5_overlap": 5,
+      "top10_overlap": 10,
+      "top5_ids_a": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "top5_ids_b": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "nan_or_inf_a": false,
+      "nan_or_inf_b": false
+    },
+    "hf_full_vs_hf_fp32_mp_idx8": {
+      "max_abs_error": 0.280548095703125,
+      "mean_abs_error": 0.03725014267274673,
+      "rmse": 0.047574622970149597,
+      "cosine_similarity": 0.9999816988306022,
+      "top1_match": true,
+      "top1_id_a": 357,
+      "top1_id_b": 357,
+      "top1_logit_a": 24.875,
+      "top1_logit_b": 24.898866653442383,
+      "top1_margin_a": 1.0,
+      "top1_margin_b": 1.0239925384521484,
+      "top5_overlap": 5,
+      "top10_overlap": 10,
+      "top5_ids_a": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "top5_ids_b": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "nan_or_inf_a": false,
+      "nan_or_inf_b": false
+    },
+    "hf_full_vs_hf_bf16_mp_idx8": {
+      "max_abs_error": 0.0,
+      "mean_abs_error": 0.0,
+      "rmse": 0.0,
+      "cosine_similarity": 1.0,
+      "top1_match": true,
+      "top1_id_a": 357,
+      "top1_id_b": 357,
+      "top1_logit_a": 24.875,
+      "top1_logit_b": 24.875,
+      "top1_margin_a": 1.0,
+      "top1_margin_b": 1.0,
+      "top5_overlap": 5,
+      "top10_overlap": 10,
+      "top5_ids_a": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "top5_ids_b": [
+        357,
+        282,
+        392,
+        260,
+        5646
+      ],
+      "nan_or_inf_a": false,
+      "nan_or_inf_b": false
+    },
+    "hf_full_logits_reference_precision": "BF16"
+  },
+  "cross_checks": {
+    "multi_prompt_token_ids_exact_match_npz": true,
+    "multi_prompt_report_1_7b_verified_against_test_b": true,
+    "multi_prompt_report_max_metric_discrepancy": 0.0,
+    "aurel_next_token_1_7b_verified": true,
+    "aurel_next_token_max_logit_diff": 0.0,
+    "tokenizer_parity_1_7b_verified": true,
+    "generation_parity_report_1_7b": {
+      "verified_exact_sequence_matches": 5,
+      "reported_exact_sequence_matches": 5,
+      "verified_matching_positions": 80,
+      "verified_compared_positions": 80,
+      "raw_jsons_consistent": true,
+      "verified": true
+    },
+    "kv_cache_parity_report_1_7b": {
+      "verified_exact_sequence_matches": 5,
+      "reported_exact_sequence_matches": 5,
+      "verified_matching_positions": 80,
+      "verified_compared_positions": 80,
+      "raw_jsons_consistent": true,
+      "matches_test_c_generation_ids": true,
+      "verified": true
+    }
+  }
+}

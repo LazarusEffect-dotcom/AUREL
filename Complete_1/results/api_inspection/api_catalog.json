@@ -1,0 +1,696 @@
+{
+  "audit_metadata": {
+    "phase": "Phase II — Complete API and Source-Code Inspection",
+    "auditor": "Agent 1 (Source & Architecture Auditor)",
+    "workspace_root": "D:/FunPlus/Desktop/Inference(Attention)",
+    "scope": "All core C++20 engine files, pybind11 native bindings, Python SDK, C++/Python CLIs, and FastAPI HTTP server",
+    "total_component_groups": 12
+  },
+  "python_vs_cpp_api_exposure_summary": {
+    "exposed_to_python": [
+      "AurelEngine(model_path, backend='auto'|'cpu_scalar'|'cpu_avx2'|'cuda', max_context_length=0, max_batch_size=8, limits=None)",
+      "AurelEngine.inspect / aurel.inspect_model(model_path, limits=None, context_length=0)",
+      "AurelEngine.load / unload / is_loaded / model_path / config / backend_type / load_time_ms / max_context_length / estimated_memory_bytes / weight_map",
+      "AurelEngine.encode(text, add_bos=True) / decode(token_ids, skip_special=True) / pre_tokenize(text)",
+      "AurelEngine.forward_logits(token_ids) -> Tensor [seq_len, vocab_size] (NO KV cache)",
+      "AurelEngine.generate(prompt, config=GenerationConfig(...), stream_cb=None) -> GenerationOutput (ephemeral internal KV cache)",
+      "AurelEngine.generate_tokens(prompt_ids, config=GenerationConfig(...), stream_cb=None) -> GenerationOutput (ephemeral internal KV cache, skips text tokenization)",
+      "AurelEngine.stream_generate(prompt, config=GenerationConfig(...), max_queue_size=64) -> Iterator[StreamChunk]",
+      "AurelEngine.generate_batch(prompts, config=GenerationConfig(...), cancel_token=None) -> list[GenerationOutput] (ephemeral per-batch KV cache)",
+      "AurelEngine.set_profiling_enabled / profiling_enabled / last_profile / last_load_profile",
+      "AurelEngine.profile_forward_logits(token_ids) -> (Tensor, dict)",
+      "AurelEngine.profile_generate(prompt, config, stream_cb) -> ProfileResult",
+      "AurelEngine.profile_generate_tokens(prompt_ids, config, stream_cb) -> ProfileResult",
+      "AurelEngine.profile_repeated / profile_repeated_tokens",
+      "aurel.Tensor, aurel.Tokenizer, aurel.PreToken, aurel.GenerationConfig, aurel.GenerationOutput, aurel.StreamChunk, aurel.ModelManager",
+      "aurel.ops.{add, sub, mul, div, scale, matmul, linear, transpose_2d, softmax, silu, gelu, rmsnorm, layernorm, rope, embedding, swiglu, attention_naive, attention_tiled}",
+      "aurel.quant.{quantize_q8_0, dequantize_q8_0, quantize_q4_0, dequantize_q4_0, quantize_int8_per_row, dequantize_int8_per_row, quantize_int4_per_row, dequantize_int4_per_row, quantized_linear, quantized_linear_per_row}",
+      "aurel.{detect_capabilities, default_backend, set_default_backend, is_backend_available, memory_pool_stats, clear_memory_pool, process_memory_info}",
+      "_aurel_native.{CancelToken, ResourceLimits, RuntimeLoadOptions, SamplingParams, BackendType, DType, DeviceType, ModelConfig, MemoryEstimate, ModelInspectionReport, InferenceProfile, ModelLoadProfile}"
+    ],
+    "cpp_only_not_exposed_to_python": [
+      "aurel::KVCache (constructor, update, get_k, get_v, seq_len, set_seq_len, reset, reset_slot, memory_bytes)",
+      "aurel::ModelArchitecture::forward(token_ids, kv_cache, start_pos, batch_idx, backend, last_token_only)",
+      "aurel::InferenceEngine::architecture() / registry() / tokenizer() / load_from_memory()",
+      "aurel::InferenceEngine::generate(..., cancel_flag) and generate_tokens(..., cancel_flag) — cancel_flag is hardcoded nullptr in pybind11",
+      "aurel::run_decoder_forward / AttentionLayer / TransformerDecoderBlock / SwiGLUMlp / NormLayer / LinearLayer",
+      "aurel::TensorRegistry (direct open/get_tensor/add_memory_tensor)",
+      "aurel::MmapFile / aurel::MemoryPool (direct construction/acquire/set_max_bytes)",
+      "aurel::Sampler (direct step-by-step sampling)",
+      "aurel::Backend / CpuScalarBackend / CpuAvx2Backend / CudaBackend direct kernel invocation",
+      "Intermediate per-step decode logits during generate() / generate_tokens() (not stored or returned in C++ or Python)"
+    ]
+  },
+  "apis": [
+    {
+      "component": "Runtime",
+      "symbol": "aurel::InferenceEngine::load",
+      "file_path": "engine/runtime/inference_engine.cpp",
+      "line_range": "509-560",
+      "signature": "void InferenceEngine::load(const std::string& model_path, const RuntimeLoadOptions& options = {})",
+      "internal_calls": [
+        "InferenceEngine::unload",
+        "query_process_memory",
+        "TensorRegistry::open",
+        "ModelConfig::validate",
+        "resolve_safe_path",
+        "Tokenizer::from_tokenizer_json",
+        "load_tokenizer_from_gguf_metadata",
+        "InferenceEngine::load_from_memory_impl"
+      ],
+      "data_structures": [
+        "RuntimeLoadOptions",
+        "TensorRegistry",
+        "Tokenizer",
+        "LoadedState (std::shared_ptr<const LoadedState>)",
+        "ModelLoadProfile"
+      ],
+      "cache_behavior": "Does not allocate KVCache at load time; validates effective max_context_length and estimates theoretical worst-case KV cache + activation scratch + weights via ModelConfig::estimate_memory before constructing architecture.",
+      "limitations": [
+        "Default RuntimeLoadOptions (max_context_length=0, max_batch_size=8, max_host_memory_bytes=16 GiB) causes models with large max_position_embeddings (e.g. SmolLM2-1.7B, 8192) to exceed the 16 GiB estimate and fail load unless caller lowers max_context_length or max_batch_size or raises max_host_memory_bytes.",
+        "Loads sibling tokenizer.json without passing config.json special-token IDs (bos/eos/pad), causing tokenizer.bos_id() to diverge from config.bos_token_id for models like SmolLM2.",
+        "CUDA backend explicitly rejected for end-to-end execution (load_from_memory_impl L638-640)."
+      ]
+    },
+    {
+      "component": "Runtime",
+      "symbol": "aurel::InferenceEngine::load_from_memory_impl",
+      "file_path": "engine/runtime/inference_engine.cpp",
+      "line_range": "572-687",
+      "signature": "void InferenceEngine::load_from_memory_impl(TensorRegistry registry, Tokenizer tokenizer, const RuntimeLoadOptions& options, steady_clock::time_point t0, std::string model_path, double registry_open_ms, double tokenizer_load_ms, ProcessMemoryInfo mem_before)",
+      "internal_calls": [
+        "is_in_stream_callback",
+        "InferenceEngine::unload",
+        "ModelConfig::validate",
+        "ModelConfig::estimate_memory",
+        "BackendRegistry::is_backend_available",
+        "ArchitectureRegistry::create",
+        "ModelArchitecture::weight_memory_stats",
+        "query_process_memory"
+      ],
+      "data_structures": [
+        "LoadedState",
+        "MemoryEstimate",
+        "ModelWeightMemoryStats",
+        "std::mutex state_mutex_"
+      ],
+      "cache_behavior": "Publishes immutable shared_ptr<const LoadedState> under state_mutex_ so in-flight inference retains its snapshot safely across concurrent load/unload. No persistent KVCache lives on LoadedState.",
+      "limitations": [
+        "Cannot be called re-entrantly from inside a StreamCallback (throws RuntimeError).",
+        "ModelConfig::estimate_memory does not account for unconditional FP32 promotion of token_embeddings in Llama/Qwen/Charlatan."
+      ]
+    },
+    {
+      "component": "Runtime",
+      "symbol": "aurel::InferenceEngine::forward_logits",
+      "file_path": "engine/runtime/inference_engine.cpp",
+      "line_range": "689-702",
+      "signature": "Tensor InferenceEngine::forward_logits(const std::vector<int64_t>& token_ids) const",
+      "internal_calls": [
+        "InferenceEngine::profile_forward_logits (when profiling_enabled_)",
+        "InferenceEngine::require_state",
+        "ModelArchitecture::forward(token_ids, nullptr, 0, 0, snap->backend)"
+      ],
+      "data_structures": [
+        "Tensor ([seq_len, vocab_size], FP32)"
+      ],
+      "cache_behavior": "Passes kv_cache=nullptr, start_pos=0, batch_idx=0, last_token_only=false. Pure stateless full-sequence forward pass with NO KV cache.",
+      "limitations": [
+        "Does not accept kv_cache, start_pos, or last_token_only parameters.",
+        "Throws InvalidArgument on empty token_ids and ResourceLimitExceeded if token_ids.size() > max_context_length."
+      ]
+    },
+    {
+      "component": "Runtime",
+      "symbol": "aurel::InferenceEngine::profile_forward_logits",
+      "file_path": "engine/runtime/inference_engine.cpp",
+      "line_range": "704-730",
+      "signature": "std::pair<Tensor, InferenceProfile> InferenceEngine::profile_forward_logits(const std::vector<int64_t>& token_ids) const",
+      "internal_calls": [
+        "ProfilerSession",
+        "ScopedProfiler",
+        "ScopedProfilePhase(Prefill)",
+        "ModelArchitecture::forward(token_ids, nullptr, 0, 0, snap->backend)",
+        "ProfilerSession::record_memory_after_prefill",
+        "ProfilerSession::finalize",
+        "populate_profile_metadata",
+        "store_last_profile"
+      ],
+      "data_structures": [
+        "ProfilerSession",
+        "InferenceProfile",
+        "Tensor"
+      ],
+      "cache_behavior": "No KV cache (kv_cache=nullptr). Records prefill layer/operator timings and temp tensor allocations.",
+      "limitations": [
+        "Calls session.finalize() while the returned `logits` Tensor is still alive, causing `temp_tensor_unfreed_bytes` to include `logits.nbytes()` (false-positive leak reading if misinterpreted)."
+      ]
+    },
+    {
+      "component": "Runtime",
+      "symbol": "aurel::InferenceEngine::generate / generate_impl",
+      "file_path": "engine/runtime/inference_engine.cpp",
+      "line_range": "732-792",
+      "signature": "GenerationResult InferenceEngine::generate(const std::string& prompt, const SamplingParams& params = {}, const StreamCallback& stream_cb = nullptr, const std::atomic<bool>* cancel_flag = nullptr)",
+      "internal_calls": [
+        "SamplingParams::validate",
+        "validate_prompt_byte_budget",
+        "encode_prompt_ids",
+        "generate_tokens_with_state"
+      ],
+      "data_structures": [
+        "SamplingParams",
+        "GenerationResult",
+        "ProfilerSession (when profiling active)"
+      ],
+      "cache_behavior": "Delegates to generate_tokens_with_state which allocates an ephemeral per-request KVCache, runs prefill once, then runs incremental 1-token decoding.",
+      "limitations": [
+        "encode_prompt_ids (L205) unconditionally invokes tokenizer.encode(prompt, /*add_bos=*/true) with no parameter to disable BOS injection."
+      ]
+    },
+    {
+      "component": "Runtime",
+      "symbol": "aurel::InferenceEngine::generate_tokens_with_state",
+      "file_path": "engine/runtime/inference_engine.cpp",
+      "line_range": "843-1114",
+      "signature": "GenerationResult InferenceEngine::generate_tokens_with_state(const std::shared_ptr<const LoadedState>& snap, const std::vector<int64_t>& prompt_ids, const SamplingParams& params, const StreamCallback& stream_cb, const std::atomic<bool>* cancel_flag) const",
+      "internal_calls": [
+        "SamplingParams::validate",
+        "KVCache::KVCache(num_layers, num_kv_heads, head_dim, prompt_len + max_new_tokens, 1)",
+        "ModelArchitecture::forward(prompt_ids, &kv_cache, 0, 0, backend, true)",
+        "collect_eos_token_ids",
+        "extract_last_logits_cpu",
+        "Sampler::sample",
+        "decode_generated_tokens",
+        "check_and_trim_stop_sequence",
+        "compute_stop_sequence_holdback",
+        "ModelArchitecture::forward({next_token}, &kv_cache, current_pos, 0, backend, true)"
+      ],
+      "data_structures": [
+        "std::optional<KVCache>",
+        "Sampler",
+        "std::vector<int64_t> history",
+        "DecodeStepRecorder",
+        "GenerationResult"
+      ],
+      "cache_behavior": "Allocates ephemeral KVCache of capacity total_capacity = prompt_len + max_new_tokens (batch=1). Prefills prompt_ids once at start_pos=0 (committing seq_len=prompt_len). Each decode step 0..max_new_tokens-2 forwards ONLY {next_token} at start_pos=current_pos (starting at prompt_len) with last_token_only=true, incrementing current_pos by 1. Cache is destroyed on function return.",
+      "limitations": [
+        "Rejects request up front if prompt_len + max_new_tokens > max_context_length instead of capping generation.",
+        "When max_new_tokens == 0, still allocates full KVCache and runs full prefill before discarding.",
+        "Runs O(T^2) full-sequence detokenization on every step even when neither stream_cb nor stop_sequences is set.",
+        "Emits raw potentially-incomplete UTF-8 byte deltas to stream_cb (breaks Python pybind11 UTF-8 decoding on split multi-byte BPE tokens).",
+        "stop_sequences trims result.text without trimming result.generated_token_ids.",
+        "DecodeStepRecorder marks step_rec.active=true before EOS/stop_token checks, recording an extra decode_step on early EOS/stop_token exit.",
+        "Does not expose per-step logits or KVCache contents."
+      ]
+    },
+    {
+      "component": "Runtime",
+      "symbol": "aurel::InferenceEngine::generate_batch",
+      "file_path": "engine/runtime/inference_engine.cpp",
+      "line_range": "1116-1308",
+      "signature": "std::vector<GenerationResult> InferenceEngine::generate_batch(const std::vector<std::string>& prompts, const SamplingParams& params = {}, const std::atomic<bool>* cancel_flag = nullptr)",
+      "internal_calls": [
+        "validate_prompt_byte_budget",
+        "encode_prompt_ids",
+        "KVCache::KVCache(..., max_needed_seq, batch_size)",
+        "ModelArchitecture::forward(slot.history, &kv_cache, 0, b, backend, true)",
+        "Sampler::sample",
+        "decode_generated_tokens",
+        "ModelArchitecture::forward({next_token}, &kv_cache, slot.current_pos, b, backend, true)"
+      ],
+      "data_structures": [
+        "KVCache (max_batch_size = prompts.size())",
+        "std::vector<SlotState>"
+      ],
+      "cache_behavior": "Allocates one multi-slot KVCache [batch_size, max_needed_seq, num_kv_heads, head_dim]. Prefills each slot sequentially into its batch_idx b, then runs lockstep sequential per-slot 1-token forwards.",
+      "limitations": [
+        "No batched GEMM or inter-slot parallelism; executes slots sequentially inside a lockstep loop.",
+        "Per-slot decode_ms and total_ms use a single t_batch_end after all slots finish, distorting timing and tokens_per_second for earlier-finishing slots.",
+        "Does not hook into ProfilerSession even when profiling_enabled_ is true.",
+        "Does not support stream_cb."
+      ]
+    },
+    {
+      "component": "KVCache",
+      "symbol": "aurel::KVCache",
+      "file_path": "engine/runtime/kv_cache.cpp",
+      "line_range": "14-199",
+      "signature": "class KVCache (ctor, update, get_k, get_v, seq_len, set_seq_len, reset, reset_slot, accessors)",
+      "internal_calls": [
+        "dtype_storage_bytes",
+        "checked_mul_size",
+        "checked_add_size",
+        "Tensor::zeros",
+        "Tensor::contiguous",
+        "Tensor::clone (on K/V alias overlap)",
+        "std::memmove",
+        "Tensor::slice / reshape",
+        "std::memset"
+      ],
+      "data_structures": [
+        "std::vector<Tensor> k_layers_ (each [max_batch_size, max_seq_len, num_kv_heads, head_dim], FP32 CPU)",
+        "std::vector<Tensor> v_layers_ (each [max_batch_size, max_seq_len, num_kv_heads, head_dim], FP32 CPU)",
+        "std::vector<int64_t> seq_lens_ (size max_batch_size)"
+      ],
+      "cache_behavior": "Pre-allocates zeroed contiguous FP32 4D tensors per layer. update() validates 0 <= start_pos <= seq_lens_[batch_idx] (no gaps) and start_pos + new_tokens <= max_seq_len_, then memmoves [new_tokens, num_kv_heads, head_dim] into slot. Does NOT advance seq_lens_ inside update() (caller commits via set_seq_len after all layers succeed). get_k()/get_v() return zero-copy contiguous views [valid_len, num_kv_heads, head_dim]. reset()/reset_slot() zero memory and reset seq_lens_ to 0.",
+      "limitations": [
+        "CPU FP32 only (no FP16/BF16 KV cache compression, no CUDA storage).",
+        "Fixed pre-allocated capacity (no dynamic growth or paged/ring eviction).",
+        "get_k()/get_v() check 0 < valid_len <= max_seq_len_ but do NOT check valid_len <= seq_lens_[batch_idx], permitting raw C++ callers to read beyond committed seq_len.",
+        "Not exposed to Python."
+      ]
+    },
+    {
+      "component": "Architectures",
+      "symbol": "aurel::ArchitectureRegistry::create",
+      "file_path": "engine/architectures/registry.cpp",
+      "line_range": "14-40",
+      "signature": "static std::unique_ptr<ModelArchitecture> ArchitectureRegistry::create(const ModelConfig& config, const TensorRegistry& registry)",
+      "internal_calls": [
+        "ModelConfig::validate",
+        "CharlatanArchitecture",
+        "LlamaArchitecture",
+        "QwenArchitecture"
+      ],
+      "data_structures": [
+        "std::unique_ptr<ModelArchitecture>"
+      ],
+      "cache_behavior": "Stateless factory; selects architecture strictly from config.architecture ('charlatan', 'llama', 'qwen').",
+      "limitations": [
+        "Only supports decoder-only Llama, Qwen (Qwen2/Qwen2.5/Qwen3), and Charlatan families; rejects MoE, sliding-window, RoPE scaling, ALiBi, and unknown architectures."
+      ]
+    },
+    {
+      "component": "Architectures",
+      "symbol": "aurel::LlamaArchitecture / QwenArchitecture / CharlatanArchitecture",
+      "file_path": "engine/architectures/llama.cpp",
+      "line_range": "1-392 (llama.cpp); 1-505 (qwen.cpp); 1-553 (charlatan.cpp)",
+      "signature": "explicit {Llama,Qwen,Charlatan}Architecture(const ModelConfig& config, const TensorRegistry& registry); Tensor forward(...) const override;",
+      "internal_calls": [
+        "ModelConfig::validate",
+        "TensorRegistry::get_tensor / get_tensor_fp32",
+        "compute_decoder_weight_memory",
+        "run_decoder_forward"
+      ],
+      "data_structures": [
+        "ModelConfig",
+        "DecoderModelWeights",
+        "std::vector<WeightMappingEntry>"
+      ],
+      "cache_behavior": "All three architectures delegate forward() directly to run_decoder_forward() with use_tiled_attention=true on every layer. All projection weights stay in native zero-copy mmap dtype (FP32/FP16/BF16/Q8_0/Q4_0); norm weights and token_embeddings are promoted to FP32 owned copies.",
+      "limitations": [
+        "Unconditionally promotes token_embeddings (and therefore tied lm_head) with require_fp32=true even though ops::embedding and ops::linear natively support BF16/FP16/Q8_0/Q4_0 (doubles embedding RAM footprint on BF16/FP16 models).",
+        "Throws UnsupportedArchitecture if config.tie_word_embeddings=true AND checkpoint explicitly serializes lm_head.weight/output.weight.",
+        "Llama rejects any QKV/output/MLP/norm bias or QK-norm; Qwen supports QKV bias and QK-norm (Qwen3) but rejects MLP/output/norm bias; Charlatan supports LayerNorm or RMSNorm, SwiGLU or GeGLU, optional QKV bias and QK-norm."
+      ]
+    },
+    {
+      "component": "Architectures",
+      "symbol": "aurel::run_decoder_forward",
+      "file_path": "engine/architectures/transformer_layers.cpp",
+      "line_range": "285-427",
+      "signature": "Tensor run_decoder_forward(const DecoderModelWeights& weights, const ModelConfig& config, const std::vector<int64_t>& token_ids, KVCache* kv_cache, int64_t start_pos, int64_t batch_idx, BackendType backend, bool last_token_only = false)",
+      "internal_calls": [
+        "ops::embedding",
+        "TransformerDecoderBlock::forward (for layer_idx = 0..num_hidden_layers-1)",
+        "Tensor::slice (when last_token_only && seq_len > 1)",
+        "NormLayer::forward (final_norm)",
+        "LinearLayer::forward (lm_head)",
+        "KVCache::set_seq_len"
+      ],
+      "data_structures": [
+        "KvPrefixRollbackGuard",
+        "Tensor indices / hidden / logits"
+      ],
+      "cache_behavior": "Validates KVCache shape, batch_idx, start_pos <= kv_cache->seq_len(batch_idx), and start_pos + seq_len <= min(config.max_position_embeddings, kv_cache->max_seq_len()). Runs all layers (each writing KV at [start_pos, start_pos + seq_len)), slices to final token row before final_norm + lm_head if last_token_only && seq_len > 1, and commits kv_cache->set_seq_len(batch_idx, start_pos + seq_len) only after logits succeed. KvPrefixRollbackGuard truncates seq_len back to start_pos if an exception occurs during prefix overwrite.",
+      "limitations": [
+        "Single-sequence execution per call (batch_idx selects one KV slot).",
+        "Always returns FP32 logits [out_rows, vocab_size]."
+      ]
+    },
+    {
+      "component": "Architectures",
+      "symbol": "aurel::AttentionLayer::forward",
+      "file_path": "engine/architectures/transformer_layers.cpp",
+      "line_range": "129-233",
+      "signature": "Tensor AttentionLayer::forward(const Tensor& x, int64_t layer_idx, KVCache* kv_cache, int64_t start_pos, int64_t batch_idx, BackendType backend) const",
+      "internal_calls": [
+        "LinearLayer::forward (q_proj, k_proj, v_proj, o_proj)",
+        "NormLayer::forward (optional q_norm, k_norm)",
+        "ops::rope(q, start_pos, rope_theta, rope_interleaved, backend)",
+        "ops::rope(k, start_pos, rope_theta, rope_interleaved, backend)",
+        "KVCache::update(layer_idx, batch_idx, start_pos, k, v)",
+        "KVCache::get_k / get_v(layer_idx, batch_idx, start_pos + seq_len)",
+        "ops::attention_tiled(..., causal=true, scale=nullopt, block_size=64, backend)"
+      ],
+      "data_structures": [
+        "Tensor q [seq_len, num_heads, head_dim]",
+        "Tensor k, v [seq_len, num_kv_heads, head_dim]",
+        "Tensor k_full, v_full [valid_len, num_kv_heads, head_dim]"
+      ],
+      "cache_behavior": "Applies optional QK-norm then RoPE at position_offset=start_pos BEFORE caching K. Writes post-RoPE K and raw V to kv_cache at [start_pos, start_pos + seq_len), then reads zero-copy views [0, start_pos + seq_len) for causal attention.",
+      "limitations": [
+        "Attention block_size is hardcoded to 64.",
+        "No sliding-window attention or attention sink support."
+      ]
+    },
+    {
+      "component": "Operators",
+      "symbol": "aurel::ops::attention_tiled & attention_naive",
+      "file_path": "engine/operators/attention.cpp",
+      "line_range": "31-165 (validate & naive); 167-388 (tiled)",
+      "signature": "Tensor attention_tiled(const Tensor& q, const Tensor& k, const Tensor& v, bool causal = true, std::optional<float> scale_override = std::nullopt, int64_t block_size = 64, std::optional<BackendType> backend = std::nullopt)",
+      "internal_calls": [
+        "validate_attention_inputs",
+        "MemoryPool::global_scratch_pool",
+        "Backend::attention_tile_scores_f32",
+        "Backend::attention_tile_pv_accum_f32"
+      ],
+      "data_structures": [
+        "AttentionDims",
+        "Pool-backed tile buffers (o_acc, m_buf, q_tile, s_tile, p_tile)",
+        "FP64 online softmax accumulators (l_vec, p_row_f64)"
+      ],
+      "cache_behavior": "Stateless operator over provided Q [q_len, H, D] and K/V [kv_len, H_kv, D]. Computes causal_offset = kv_len - q_len so query qi attends strictly to kj <= causal_offset + qi. GQA maps head h -> kv_h = h / (num_heads / num_kv_heads). Partially masked causal tiles restrict PV accumulation to c < row_valid_cols[r].",
+      "limitations": [
+        "CPU only (rejects CUDA backend).",
+        "Single-threaded across all heads and query tiles (does not use CpuThreadPool).",
+        "attention_naive has a NaN/+Inf softmax normalization inconsistency (sets inv_sum=0 when sum_exp is NaN instead of propagating NaN across the row like attention_tiled)."
+      ]
+    },
+    {
+      "component": "Operators",
+      "symbol": "aurel::ops::* & aurel::quant::*",
+      "file_path": "engine/operators/ops.cpp",
+      "line_range": "1-152 (ops.cpp); 1-555 (quantization.cpp)",
+      "signature": "add, sub, mul, div, scale, matmul, linear, transpose_2d, softmax, silu, gelu, rmsnorm, layernorm, rope, embedding, swiglu; quantize/dequantize Q8_0/Q4_0/INT8/INT4 & quantized_linear(_per_row)",
+      "internal_calls": [
+        "BackendRegistry::instance().get(bt)",
+        "Backend::* virtual dispatch",
+        "Backend::matmul_quantized"
+      ],
+      "data_structures": [
+        "Tensor",
+        "BlockQ8_0 (34B/32 elems)",
+        "BlockQ4_0 (18B/32 elems)"
+      ],
+      "cache_behavior": "Stateless tensor operators. linear() routes Q8_0/Q4_0 weights to quant::quantized_linear and FP32/FP16/BF16 weights to Backend::linear.",
+      "limitations": [
+        "Per-row INT8/INT4 quantization requires explicit quantized_linear_per_row(x, w_q, row_scales) and is not wired into LinearLayer/architecture loaders.",
+        "Q8_0/Q4_0 require innermost dimension divisible by 32."
+      ]
+    },
+    {
+      "component": "Backends",
+      "symbol": "aurel::BackendRegistry & dispatch",
+      "file_path": "engine/backends/dispatch.cpp",
+      "line_range": "1-194",
+      "signature": "class BackendRegistry (instance, detect_capabilities, default_backend, set_default_backend, is_backend_available, get)",
+      "internal_calls": [
+        "__cpuid / __cpuidex / _xgetbv (x86 AVX2/FMA/F16C OSXSAVE detection)",
+        "CpuScalarBackend",
+        "CpuAvx2Backend",
+        "CudaBackend"
+      ],
+      "data_structures": [
+        "HardwareCapabilities",
+        "std::atomic<BackendType> default_backend_"
+      ],
+      "cache_behavior": "Process-wide singleton; defaults to CpuAvx2 if AVX2+FMA+OSXSAVE are detected at runtime, else CpuScalar.",
+      "limitations": [
+        "CUDA backend only implements basic ops (add/sub/mul/div/scale/matmul/linear/rmsnorm/softmax/silu/gelu/rope/embedding) when AUREL_ENABLE_CUDA is compiled in; end-to-end model execution rejects CUDA."
+      ]
+    },
+    {
+      "component": "Backends",
+      "symbol": "aurel::CpuAvx2Backend",
+      "file_path": "engine/backends/cpu/avx2_backend.cpp",
+      "line_range": "1-2674",
+      "signature": "class CpuAvx2Backend final : public Backend",
+      "internal_calls": [
+        "CpuThreadPool::parallel_for (matmul, linear, matmul_quantized)",
+        "AVX2/FMA/F16C intrinsics (exp256_ps, fmadd_ps, load_f16x8_as_f32, load_bf16x8_as_f32)",
+        "gemm_f32_avx2_blocked (8x6 micro-kernel, 64B packed tiles)",
+        "linear_fp32_fp16_bf16_avx2 (1x4 / 4x4 micro-kernels, zero-copy BF16/FP16 on-the-fly conversion)"
+      ],
+      "data_structures": [
+        "CpuThreadPool (singleton persistent worker pool)",
+        "Thread-local / stack packing buffers"
+      ],
+      "cache_behavior": "Reads mmap BF16/FP16/Q8_0/Q4_0 weights directly with on-the-fly register conversion during linear() (no full-weight FP32 materialization). Parallelizes matmul/linear/matmul_quantized when workload >= 65536 ops.",
+      "limitations": [
+        "Default thread count hard-capped at 6 (hw >= 12 -> 6) unless AUREL_NUM_THREADS env var is set.",
+        "Only matmul, linear, and matmul_quantized use CpuThreadPool; attention, rmsnorm, layernorm, rope, softmax, silu, gelu, and elementwise ops are single-threaded.",
+        "softmax AVX2 fast path drops NaNs in _mm256_max_ps and sets inv_sum=0 when sum_exp is NaN; exp256_ps clamps +Inf to 88.0f (returns finite ~1.65e38 instead of +Inf).",
+        "Static fp16_to_fp32_avx2 / bf16_to_fp32_avx2 do not guard against direct calls on non-AVX2 CPUs.",
+        "Uses FP32 FMA accumulation in attention_tile_scores_f32 and FP32 cos/sin in rope (vs FP64 in CpuScalarBackend), causing minor ~1e-5..1e-4 numerical differences."
+      ]
+    },
+    {
+      "component": "Backends",
+      "symbol": "aurel::CpuScalarBackend",
+      "file_path": "engine/backends/cpu/scalar_backend.cpp",
+      "line_range": "1-913",
+      "signature": "class CpuScalarBackend final : public Backend",
+      "internal_calls": [
+        "fp16_to_fp32 / bf16_to_fp32",
+        "std::cos / std::sin / std::exp / std::sqrt / std::tanh"
+      ],
+      "data_structures": [
+        "FP64 accumulators for matmul, linear, rmsnorm, layernorm, softmax, rope, attention_tile_scores_f32"
+      ],
+      "cache_behavior": "Reference single-threaded portable C++20 implementation with FP64 accumulation.",
+      "limitations": [
+        "Single-threaded reference kernel; ~10-50x slower than AVX2 on 1.7B models.",
+        "softmax sets inv_sum=0 when sum_exp is NaN (+Inf/NaN inputs produce mixed 0.0 and NaN)."
+      ]
+    },
+    {
+      "component": "Memory",
+      "symbol": "aurel::MemoryPool & allocate_aligned_host",
+      "file_path": "engine/memory/memory_pool.cpp",
+      "line_range": "1-244",
+      "signature": "class MemoryPool (ctor max_bytes=2GiB, acquire, set_max_bytes, max_bytes, stats, clear_free_blocks, global_scratch_pool)",
+      "internal_calls": [
+        "_aligned_malloc / _aligned_free (Windows); std::aligned_alloc / std::free (POSIX)"
+      ],
+      "data_structures": [
+        "ControlBlock (std::shared_ptr<ControlBlock>)",
+        "std::multimap<size_t, void*> free_blocks",
+        "MemoryPoolStats"
+      ],
+      "cache_behavior": "64-byte aligned thread-safe RAII slab/best-fit pool (max_reuse_cap = max(2*bucket, bucket+4096)). Used by attention_tiled for Flash-style tile scratch buffers; regular Tensor::empty/zeros use standalone allocate_aligned_host unless pool != nullptr.",
+      "limitations": [
+        "Only attention_tiled passes MemoryPool::global_scratch_pool() to Tensor::empty; layer intermediate activations (Q, K, V, hidden, gate, up, logits) bypass MemoryPool and allocate/free via _aligned_malloc/_aligned_free every step."
+      ]
+    },
+    {
+      "component": "Memory",
+      "symbol": "aurel::MmapFile",
+      "file_path": "engine/memory/mmap_file.cpp",
+      "line_range": "1-251",
+      "signature": "static std::shared_ptr<MmapFile> MmapFile::open_readonly(const std::string& path, size_t max_file_bytes = 0)",
+      "internal_calls": [
+        "Windows: utf8_to_wide, GetFileAttributesW, CreateFileW(FILE_SHARE_READ), GetFileType, GetFileSizeEx, CreateFileMappingW(PAGE_READONLY), MapViewOfFile(FILE_MAP_READ)",
+        "POSIX: open(O_RDONLY|O_NONBLOCK|O_CLOEXEC), fstat, mmap(PROT_READ, MAP_PRIVATE)"
+      ],
+      "data_structures": [
+        "std::shared_ptr<MmapFile> (shared ownership with TensorStorage via aliasing shared_ptr)"
+      ],
+      "cache_behavior": "Read-only OS page mapping kept alive by shared_ptr ownership from TensorRegistry and every mmap-backed Tensor view; unmapped cleanly when last owner drops.",
+      "limitations": [
+        "Windows utf8_to_wide requires strict UTF-8 (CP_UTF8|MB_ERR_INVALID_CHARS), whereas callers using std::filesystem::path::string() produce Windows ANSI codepage strings on non-UTF-8 locales (breaks non-ASCII paths).",
+        "Windows CreateFileW uses FILE_SHARE_READ without FILE_SHARE_DELETE."
+      ]
+    },
+    {
+      "component": "Core",
+      "symbol": "aurel::Tensor & dtype.hpp & error.hpp",
+      "file_path": "engine/core/tensor.cpp",
+      "line_range": "1-747 (tensor.cpp); 1-261 (dtype.hpp); 1-107 (error.hpp)",
+      "signature": "class Tensor (zeros, empty, from_vector, from_raw_copy, from_external_readonly, view, reshape, slice, transpose_view, contiguous, clone, to_dtype, to_device, to_float_vector, at, data<T>)",
+      "internal_calls": [
+        "allocate_aligned_host",
+        "MemoryPool::acquire",
+        "Profiler::record_tensor_alloc",
+        "dtype_storage_bytes",
+        "checked_numel / checked_mul_size / checked_add_size"
+      ],
+      "data_structures": [
+        "TensorStorage (shared_ptr<void>, nbytes, device, read_only, is_external)",
+        "shape_, strides_, byte_offset_, numel_, nbytes_, dtype_"
+      ],
+      "cache_behavior": "Zero-copy views for view/reshape(when contiguous)/slice/transpose_view and mmap-backed from_external_readonly. Automatically copies to 64B-aligned read-only host buffer if external pointer is unaligned for its dtype.",
+      "limitations": [
+        "checked_numel({}) returns 0 instead of 1, preventing 0-D scalar tensors.",
+        "to_float_vector() throws UnsupportedDType for INT32, INT64, UINT8, and INT4 (breaking Python Tensor.to_list()/to_numpy() on integer tensors)."
+      ]
+    },
+    {
+      "component": "Core",
+      "symbol": "aurel::ProfilerSession & Profiler",
+      "file_path": "engine/core/profiler.cpp",
+      "line_range": "1-721 (profiler.cpp); 1-605 (profiler.hpp)",
+      "signature": "class ProfilerSession / Profiler (thread-local active pointer, ScopedProfiler, ScopedProfilePhase, ScopedLayerContext, ScopedAllocCategory, finalize, query_process_memory)",
+      "internal_calls": [
+        "std::chrono::steady_clock",
+        "GetProcessMemoryInfo (Windows) / /proc/self/status (Linux)",
+        "MemoryPool::global_scratch_pool().stats()"
+      ],
+      "data_structures": [
+        "InferenceProfile",
+        "ForwardPhaseProfile (prefill, decode_forward)",
+        "std::vector<LayerProfile>",
+        "std::vector<DecodeStepProfile>",
+        "MemoryProfile",
+        "LiveAllocTracker (atomic counters)"
+      ],
+      "cache_behavior": "Zero-overhead when disabled (single thread_local pointer check). Separates Prefill vs Decode phases, tracks per-layer kv_cache_update_ms / kv_cache_read_ms / attention_kernel_ms, kv_cache_allocated_bytes, temp tensor allocations, and per-step decode timings and positions.",
+      "limitations": [
+        "Not instrumented in generate_batch().",
+        "In profile_forward_logits, live logits tensor is still in scope at finalize(), inflating temp_tensor_unfreed_bytes by logits.nbytes()."
+      ]
+    },
+    {
+      "component": "Loaders",
+      "symbol": "aurel::loaders::load_safetensors_file & TensorRegistry",
+      "file_path": "engine/loaders/safetensors/safetensors_loader.cpp",
+      "line_range": "1-267 (safetensors_loader.cpp); 1-433 (tensor_registry.cpp)",
+      "signature": "void load_safetensors_file(const std::string& path, TensorRegistry& registry, const ResourceLimits& limits = {}); TensorRegistry TensorRegistry::open(...); Tensor TensorRegistry::get_tensor(const std::string& name) const",
+      "internal_calls": [
+        "MmapFile::open_readonly",
+        "parse_json",
+        "dtype_from_string",
+        "dtype_storage_bytes",
+        "Tensor::from_external_readonly",
+        "Tensor::from_raw_copy (unaligned fallback)"
+      ],
+      "data_structures": [
+        "TensorDescriptor",
+        "ModelInspectionReport",
+        "std::map<std::string, Entry>"
+      ],
+      "cache_behavior": "Zero-copy read-only mmap views when aligned; falls back to fresh heap copy on every get_tensor() call when unaligned.",
+      "limitations": [
+        "Rejects 0-D scalar Safetensors (checked_numel({})==0 mismatch).",
+        "Unaligned Safetensors headers/offsets cause TensorRegistry::get_tensor() to return mutable (is_read_only()==false) brand-new heap copies on every call instead of read-only aligned storage (duplicating Tensor::from_external_readonly's own alignment check with opposite read_only semantics).",
+        "Strictly rejects gaps/padding between tensors in data section.",
+        "Sharded directory loader ignores model.safetensors.index.json and loads all *.safetensors files indiscriminately.",
+        "sniff_model_file only probes 72 bytes (fails if >64 bytes leading whitespace before '{')."
+      ]
+    },
+    {
+      "component": "Loaders",
+      "symbol": "aurel::ModelConfig & aurel::loaders::load_gguf_file",
+      "file_path": "engine/loaders/config.cpp",
+      "line_range": "1-1010 (config.cpp); 1-891 (gguf_loader.cpp)",
+      "signature": "ModelConfig::from_config_file / from_json / validate / estimate_memory; load_gguf_file / finalize_gguf_config_from_registry",
+      "internal_calls": [
+        "parse_json",
+        "resolve_safe_path",
+        "MmapFile::open_readonly"
+      ],
+      "data_structures": [
+        "ModelConfig",
+        "ResourceLimits",
+        "MemoryEstimate"
+      ],
+      "cache_behavior": "Validates architecture hyperparameters, rejects unsupported features (MoE, RoPE scaling, sliding window, ALiBi, untied head dim mismatch), and computes approximate host memory budget.",
+      "limitations": [
+        "kMaxExtraMetadata=256 cap in ModelConfig::from_json can drop MoE indicator keys (num_experts, num_local_experts, etc.) if >256 other JSON keys precede them alphabetically.",
+        "estimate_memory() does not include extra RAM from FP32 embedding promotion."
+      ]
+    },
+    {
+      "component": "Tokenizer & Sampler",
+      "symbol": "aurel::Tokenizer & aurel::Sampler",
+      "file_path": "engine/runtime/tokenizer.cpp",
+      "line_range": "1-1960 (tokenizer.cpp); 1-193 (sampler.cpp)",
+      "signature": "Tokenizer::{from_tokenizer_json, from_vocab, pre_tokenize, encode, decode, decode_token}; Sampler::sample(logits_1d, history_tokens, params)",
+      "internal_calls": [
+        "parse_json",
+        "ByteLevel GPT-2 unicode<->byte maps",
+        "BPE greedy min-rank merge loop",
+        "std::mt19937_64 + repetition penalty + temperature/top-k/top-p sampling"
+      ],
+      "data_structures": [
+        "id_to_token_, token_to_id_, added_tokens_, special_tokens_, bpe_ranks_, pre_tokenizer_steps_",
+        "SamplingParams"
+      ],
+      "cache_behavior": "Stateless tokenizer encode/decode; stateful PRNG in Sampler per request/slot.",
+      "limitations": [
+        "CRITICAL/HIGH zero-means-unlimited bug at tokenizer.cpp:897 (std::min(max_header_bytes, max_file_bytes) becomes 0 if either limit is 0) and L1080 (merges_arr.size() <= max_gguf_array_elements fails if 0).",
+        "from_tokenizer_json guesses bos_id_/eos_id_ from hardcoded token string lists, ignoring config.json (SmolLM2 bos_id_ becomes -1 instead of 0).",
+        "encode() rebuilds and sorts atomic_tokens vector on every call and scans text in O(N * |atomic_tokens|).",
+        "decode() returns raw bytes for partial multi-byte UTF-8 BPE sequences, which crashes pybind11 UTF-8 string conversion during streaming."
+      ]
+    },
+    {
+      "component": "Pybind11 Bindings",
+      "symbol": "_aurel_native",
+      "file_path": "engine/bindings/aurel_pybind.cpp",
+      "line_range": "1-1312",
+      "signature": "PYBIND11_MODULE(_aurel_native, m)",
+      "internal_calls": [
+        "InferenceEngine, Tensor, Tokenizer, ops::*, quant::*, BackendRegistry, MemoryPool, query_process_memory",
+        "SafeStreamBridge"
+      ],
+      "data_structures": [
+        "PyCancelToken",
+        "SafeStreamBridge",
+        "AurelNativeError"
+      ],
+      "cache_behavior": "Releases Python GIL during load, unload, forward_logits, generate, generate_tokens, generate_batch, encode, decode, pre_tokenize, profile_*, matmul, linear, attention_naive, attention_tiled, quantized_linear*. Re-acquires GIL inside SafeStreamBridge.",
+      "limitations": [
+        "Does NOT expose KVCache, ModelArchitecture::forward, TensorRegistry, or cancel_token on generate/generate_tokens (passes nullptr cancel_flag).",
+        "SafeStreamBridge crashes generation with Cancelled if StreamToken::text contains incomplete multi-byte UTF-8 bytes from byte-level BPE.",
+        "Does NOT release GIL for non-matmul ops (rmsnorm, layernorm, rope, softmax, silu, gelu, embedding, swiglu, add/sub/mul/div/scale, transpose_2d) or quantize/dequantize helpers."
+      ]
+    },
+    {
+      "component": "Python SDK",
+      "symbol": "aurel.AurelEngine, Tensor, Tokenizer, ModelManager, profiler",
+      "file_path": "python/aurel/engine.py",
+      "line_range": "1-900 (engine.py); 1-585 (tensor.py); 1-997 (profiler.py); 1-143 (__init__.py); 1-66 (_native_bridge.py)",
+      "signature": "AurelEngine, GenerationConfig, GenerationOutput, StreamChunk, PreToken, Tokenizer, Tensor, ModelManager, ProfileResult, RepeatedProfileResult",
+      "internal_calls": [
+        "_aurel_native.InferenceEngine",
+        "_aurel_native.Tensor",
+        "_aurel_native.ops / quant",
+        "aurel.profiler.profile_to_dict"
+      ],
+      "data_structures": [
+        "Dataclasses (GenerationConfig, GenerationOutput, StreamChunk, PreToken, ProfileResult)",
+        "Bounded queue + daemon thread for stream_generate"
+      ],
+      "cache_behavior": "Thin wrapper over _aurel_native; exposes KV-cache memory & timing telemetry via ProfileResult.report but no direct KVCache handle.",
+      "limitations": [
+        "Tensor.to_list()/to_numpy() fail on INT32/INT64/UINT8/INT4 tensors despite Tensor.from_numpy() constructing INT32/INT64 tensors.",
+        "AurelEngine.generate_batch() lacks str/bytes guard on prompts (bare string splits into per-character prompts).",
+        "AurelEngine.generate()/generate_tokens() do not accept a cancel_token."
+      ]
+    },
+    {
+      "component": "CLI & HTTP Server",
+      "symbol": "cli/main.cpp, cli/aurel_cli.py, server/app.py, server/schemas.py",
+      "file_path": "server/app.py",
+      "line_range": "1-1047 (app.py); 1-314 (schemas.py); 1-525 (cli/main.cpp); 1-699 (cli/aurel_cli.py)",
+      "signature": "FastAPI create_app (/v1/completions, /v1/chat/completions, /v1/models, /api/v1/inspect, /api/v1/profile, /health, /metrics); aurel_cli C++ & Python CLIs",
+      "internal_calls": [
+        "AurelEngine.generate / stream_generate / profile_generate / inspect"
+      ],
+      "data_structures": [
+        "Pydantic request/response schemas",
+        "ServerSecurityConfig",
+        "asyncio.Semaphore concurrency slots"
+      ],
+      "cache_behavior": "Per-request stateless generation through AurelEngine (new ephemeral KVCache per HTTP request; no cross-request prefix caching).",
+      "limitations": [
+        "Server timeout cancellation uses stream_cb callback check, which cannot cancel during prefill (because native cancel_token is not exposed on generate()).",
+        "OpenAI finish_reason mapping is inconsistent between streaming ('stop'/'length') and non-streaming (raw AUREL 'eos'/'stop_token'/'stop_sequence'/'length'/'cancelled').",
+        "chat_completions formats chat prompts with naive 'Role: content\\n' concatenation instead of model chat templates (e.g. ChatML <|im_start|>)."
+      ]
+    }
+  ]
+}

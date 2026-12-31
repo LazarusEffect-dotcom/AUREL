@@ -1,0 +1,958 @@
+{
+  "audit_phase": "Phase V \u2014 Generation Correctness & Empirical Defect Verification",
+  "smollm2_135m": {
+    "varied_lengths": {
+      "prompt_lengths": [
+        {
+          "prompt_len": 1,
+          "generated_tokens": 8,
+          "generated_ids": [
+            30,
+            198,
+            198,
+            504,
+            808,
+            2775,
+            288,
+            536
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 25.127,
+          "decode_ms": 203.3404
+        },
+        {
+          "prompt_len": 5,
+          "generated_tokens": 8,
+          "generated_ids": [
+            253,
+            1230,
+            282,
+            3439,
+            28,
+            1285,
+            260,
+            5496
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 23.7555,
+          "decode_ms": 158.2463
+        },
+        {
+          "prompt_len": 35,
+          "generated_tokens": 8,
+          "generated_ids": [
+            8106,
+            30,
+            198,
+            198,
+            4239,
+            506,
+            1771,
+            354
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 44.0322,
+          "decode_ms": 165.132
+        },
+        {
+          "prompt_len": 128,
+          "generated_tokens": 8,
+          "generated_ids": [
+            4759,
+            30,
+            12316,
+            2433,
+            6388,
+            338,
+            1533,
+            260
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 166.0373,
+          "decode_ms": 168.6182
+        }
+      ],
+      "generation_lengths": [
+        {
+          "max_new_tokens": 16,
+          "generated_tokens": 16,
+          "generated_ids": [
+            260,
+            3575,
+            282,
+            260,
+            1798,
+            30,
+            198,
+            198,
+            504,
+            3575,
+            282,
+            4649,
+            314,
+            260,
+            3575,
+            282
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 967680,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 15
+        },
+        {
+          "max_new_tokens": 8,
+          "generated_tokens": 8,
+          "generated_ids": [
+            260,
+            3575,
+            282,
+            260,
+            1798,
+            30,
+            198,
+            198
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 599040,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 7
+        },
+        {
+          "max_new_tokens": 4,
+          "generated_tokens": 4,
+          "generated_ids": [
+            260,
+            3575,
+            282,
+            260
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 414720,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 3
+        },
+        {
+          "max_new_tokens": 1,
+          "generated_tokens": 1,
+          "generated_ids": [
+            260
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 276480,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 0
+        },
+        {
+          "max_new_tokens": 0,
+          "generated_tokens": 0,
+          "generated_ids": [],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 230400,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 0
+        }
+      ]
+    },
+    "stopping_and_defects": {
+      "stop_token_test": {
+        "stop_token_id": 260,
+        "finish_reason": "stop_token",
+        "generated_tokens": 0,
+        "generated_ids": [],
+        "profile_decode_steps_len": 1,
+        "profile_last_step": {
+          "step_index": 0,
+          "position": 5,
+          "token_id": 260,
+          "total_ms": 0.2258,
+          "logit_extract_ms": 0.0014,
+          "sampling_ms": 0.2237,
+          "detokenize_ms": 0.0,
+          "forward_ms": 0.0,
+          "temp_tensor_alloc_count": 0,
+          "temp_tensor_alloc_bytes": 0
+        },
+        "def010_reproduced": true
+      },
+      "stop_sequence_test": {
+        "stop_sequence": ".",
+        "finish_reason": "stop_sequence",
+        "result_text": " the capital of the country",
+        "decoded_generated_token_ids": " the capital of the country.",
+        "generated_token_ids": [
+          260,
+          3575,
+          282,
+          260,
+          1798,
+          30
+        ],
+        "generated_tokens": 6,
+        "def009_reproduced": true
+      },
+      "eos_step0_stop_test": {
+        "finish_reason": "stop_token",
+        "generated_tokens": 0,
+        "generated_ids": []
+      },
+      "def003_bos_mismatch": {
+        "config_bos_token_id": 0,
+        "tokenizer_bos_id": -1,
+        "encode_add_bos_true": [
+          504,
+          3575,
+          282,
+          4649,
+          314
+        ],
+        "encode_add_bos_false": [
+          504,
+          3575,
+          282,
+          4649,
+          314
+        ],
+        "generate_str_prompt_ids": [
+          504,
+          3575,
+          282,
+          4649,
+          314
+        ],
+        "generate_empty_str_prompt_ids": [
+          0
+        ],
+        "def003_reproduced": true
+      },
+      "def019_max_new_tokens_zero": {
+        "kv_cache_allocated_bytes": 230400,
+        "prefill_forward_calls": 1,
+        "reproduced": true
+      }
+    },
+    "invalid_inputs": [
+      {
+        "case": "generate_empty_string",
+        "status": "SUCCEEDED",
+        "result": "[0]"
+      },
+      {
+        "case": "generate_tokens_empty_list",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must not be empty"
+      },
+      {
+        "case": "generate_tokens_negative_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must contain non-negative integer IDs"
+      },
+      {
+        "case": "generate_tokens_oob_vocab_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[OutOfBounds] Token ID 999999 at position 0 is outside valid vocabulary range [0, 49152)"
+      },
+      {
+        "case": "forward_logits_empty_list",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must not be empty"
+      },
+      {
+        "case": "forward_logits_negative_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must contain non-negative integer IDs"
+      },
+      {
+        "case": "forward_logits_oob_vocab_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[OutOfBounds] Token ID 999999 at position 0 is outside valid vocabulary range [0, 49152)"
+      },
+      {
+        "case": "max_new_tokens_exceeds_ctx",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[ResourceLimitExceeded] Prompt length (5) + max_new_tokens (600) exceeds max_context_length (512)"
+      },
+      {
+        "case": "invalid_negative_temperature",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "temperature must be a finite float >= 0.0"
+      },
+      {
+        "case": "invalid_nan_temperature",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "temperature must be a finite float >= 0.0"
+      },
+      {
+        "case": "invalid_top_p_zero",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "top_p must be a finite float in (0.0, 1.0]"
+      },
+      {
+        "case": "invalid_top_p_gt1",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "top_p must be a finite float in (0.0, 1.0]"
+      }
+    ],
+    "context_boundaries": [
+      {
+        "case": "exact_fit_504_plus_8_eq_512",
+        "status": "SUCCEEDED",
+        "result": "8"
+      },
+      {
+        "case": "overflow_505_plus_8_eq_513",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[ResourceLimitExceeded] Prompt length (505) + max_new_tokens (8) exceeds max_context_length (512)"
+      },
+      {
+        "case": "exact_fit_512_plus_0_eq_512",
+        "status": "SUCCEEDED",
+        "result": "0"
+      },
+      {
+        "case": "overflow_513_plus_0_gt_512",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[ResourceLimitExceeded] Prompt length (513) + max_new_tokens (0) exceeds max_context_length (512)"
+      }
+    ],
+    "def002_streaming_utf8": {
+      "defect_id": "DEF-002",
+      "reproduced": true,
+      "reproduction_detail": {
+        "prompt": "Emoji sequence: \ud83d\ude00 \ud83d\ude02 \ud83c\udf89 \ud83d\ude80 \ud83c\udf1f ",
+        "plain_generated_text": " \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f",
+        "plain_generated_ids": [
+          15107,
+          230,
+          249,
+          15107,
+          230,
+          249,
+          15107,
+          230,
+          249,
+          15107,
+          230,
+          249,
+          15107,
+          230,
+          249,
+          15107,
+          230,
+          249,
+          15107,
+          230,
+          249,
+          15107,
+          230,
+          249
+        ],
+        "chunks_before_crash": 0,
+        "error": "AurelNativeError: [Cancelled] Stream callback raised error: UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 1-2: unexpected end of dataAt:  D:\\FunPlus\\Desktop\\Inference(Attention)\\python\\aurel\\engine.py(480): _wrapped_cb  D:\\FunPlus\\Desktop\\Inference(Attention)\\python\\aurel\\engine.py(490): generate  D:\\FunPlus\\Desktop\\Inference(Attention)\\Complete_1\\tests\\phase4_5_kv_and_generation_audit.py(203): test_def002_streaming_utf8  D:\\FunPlus\\Desktop\\Inference(Attention)\\Complete_1\\tests\\phase4_5_kv_and_generation_audit.py(558): run_python_suite  D:\\FunPlus"
+      },
+      "attempts": [
+        {
+          "prompt": "Emoji sequence: \ud83d\ude00 \ud83d\ude02 \ud83c\udf89 \ud83d\ude80 \ud83c\udf1f ",
+          "plain_text_has_non_ascii": true,
+          "plain_text_preview": " \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f \ud83c\udf1f",
+          "stream_chunks_received": 0,
+          "stream_error": "AurelNativeError: [Cancelled] Stream callback raised error: UnicodeDecodeError: 'utf-8' codec can't decode bytes in position 1-2: unexpected end of dataAt:  D:\\FunPlus\\Desktop\\Inference(Attention)\\python\\aurel\\engine.py(480): _wrapped_cb  D:\\FunPlus\\Desktop\\Inference(Attention)\\python\\aurel\\engine.py(490): generate  D:\\FunPlus\\Desktop\\Inference(Attention)\\Complete_1\\tests\\phase4_5_kv_and_generation_audit.py(203): test_def002_streaming_utf8  D:\\FunPlus\\Desktop\\Inference(Attention)\\Complete_1\\tests\\phase4_5_kv_and_generation_audit.py(558): run_python_suite  D:\\FunPlus"
+        }
+      ]
+    },
+    "def013_int_tensor_roundtrip": {
+      "int32": {
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[UnsupportedDType] to_float_vector() does not support dtype INT32"
+      },
+      "int64": {
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[UnsupportedDType] to_float_vector() does not support dtype INT64"
+      },
+      "float32": {
+        "status": "SUCCEEDED",
+        "dtype_out": "float32",
+        "values": [
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      "reproduced": true
+    },
+    "def022_generate_batch_str": {
+      "defect_id": "DEF-022",
+      "reproduced": true,
+      "returned_batch_size_for_str_Hi": 2,
+      "prompt_ids_per_slot": [
+        [
+          56
+        ],
+        [
+          89
+        ]
+      ]
+    }
+  },
+  "smollm2_1_7b": {
+    "varied_lengths": {
+      "prompt_lengths": [
+        {
+          "prompt_len": 1,
+          "generated_tokens": 8,
+          "generated_ids": [
+            30,
+            216,
+            33,
+            41,
+            41,
+            41,
+            30,
+            378
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 272.9035,
+          "decode_ms": 1795.8221
+        },
+        {
+          "prompt_len": 5,
+          "generated_tokens": 8,
+          "generated_ids": [
+            253,
+            1230,
+            282,
+            3439,
+            28,
+            715,
+            347,
+            253
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 414.5418,
+          "decode_ms": 1751.5476
+        },
+        {
+          "prompt_len": 35,
+          "generated_tokens": 8,
+          "generated_ids": [
+            8106,
+            30,
+            198,
+            198,
+            3757,
+            216,
+            34,
+            30
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 968.5768,
+          "decode_ms": 1768.7678
+        },
+        {
+          "prompt_len": 128,
+          "generated_tokens": 8,
+          "generated_ids": [
+            4759,
+            30,
+            12316,
+            2433,
+            6388,
+            338,
+            1533,
+            260
+          ],
+          "finish_reason": "length",
+          "first_token_matches_forward_logits": true,
+          "prefill_ms": 1977.0239,
+          "decode_ms": 1780.9424
+        }
+      ],
+      "generation_lengths": [
+        {
+          "max_new_tokens": 16,
+          "generated_tokens": 16,
+          "generated_ids": [
+            7042,
+            30,
+            198,
+            198,
+            504,
+            3575,
+            282,
+            260,
+            1797,
+            1918,
+            314,
+            4438,
+            28,
+            422,
+            30,
+            51
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 8257536,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 15
+        },
+        {
+          "max_new_tokens": 8,
+          "generated_tokens": 8,
+          "generated_ids": [
+            7042,
+            30,
+            198,
+            198,
+            504,
+            3575,
+            282,
+            260
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 5111808,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 7
+        },
+        {
+          "max_new_tokens": 4,
+          "generated_tokens": 4,
+          "generated_ids": [
+            7042,
+            30,
+            198,
+            198
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 3538944,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 3
+        },
+        {
+          "max_new_tokens": 1,
+          "generated_tokens": 1,
+          "generated_ids": [
+            7042
+          ],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 2359296,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 0
+        },
+        {
+          "max_new_tokens": 0,
+          "generated_tokens": 0,
+          "generated_ids": [],
+          "finish_reason": "length",
+          "prefix_consistent_with_16": true,
+          "kv_cache_allocated_bytes": 1966080,
+          "prefill_forward_calls": 1,
+          "decode_forward_calls": 0
+        }
+      ]
+    },
+    "stopping_and_defects": {
+      "stop_token_test": {
+        "stop_token_id": 198,
+        "finish_reason": "stop_token",
+        "generated_tokens": 2,
+        "generated_ids": [
+          7042,
+          30
+        ],
+        "profile_decode_steps_len": 3,
+        "profile_last_step": {
+          "step_index": 2,
+          "position": 7,
+          "token_id": 198,
+          "total_ms": 0.1071,
+          "logit_extract_ms": 0.0021,
+          "sampling_ms": 0.1043,
+          "detokenize_ms": 0.0,
+          "forward_ms": 0.0,
+          "temp_tensor_alloc_count": 0,
+          "temp_tensor_alloc_bytes": 0
+        },
+        "def010_reproduced": true
+      },
+      "stop_sequence_test": {
+        "stop_sequence": ".",
+        "finish_reason": "stop_sequence",
+        "result_text": " Paris",
+        "decoded_generated_token_ids": " Paris.",
+        "generated_token_ids": [
+          7042,
+          30
+        ],
+        "generated_tokens": 2,
+        "def009_reproduced": true
+      },
+      "eos_step0_stop_test": {
+        "finish_reason": "stop_token",
+        "generated_tokens": 0,
+        "generated_ids": []
+      },
+      "def003_bos_mismatch": {
+        "config_bos_token_id": 0,
+        "tokenizer_bos_id": -1,
+        "encode_add_bos_true": [
+          504,
+          3575,
+          282,
+          4649,
+          314
+        ],
+        "encode_add_bos_false": [
+          504,
+          3575,
+          282,
+          4649,
+          314
+        ],
+        "generate_str_prompt_ids": [
+          504,
+          3575,
+          282,
+          4649,
+          314
+        ],
+        "generate_empty_str_prompt_ids": [
+          0
+        ],
+        "def003_reproduced": true
+      },
+      "def019_max_new_tokens_zero": {
+        "kv_cache_allocated_bytes": 1966080,
+        "prefill_forward_calls": 1,
+        "reproduced": true
+      }
+    },
+    "invalid_inputs": [
+      {
+        "case": "generate_empty_string",
+        "status": "SUCCEEDED",
+        "result": "[0]"
+      },
+      {
+        "case": "generate_tokens_empty_list",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must not be empty"
+      },
+      {
+        "case": "generate_tokens_negative_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must contain non-negative integer IDs"
+      },
+      {
+        "case": "generate_tokens_oob_vocab_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[OutOfBounds] Token ID 999999 at position 0 is outside valid vocabulary range [0, 49152)"
+      },
+      {
+        "case": "forward_logits_empty_list",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must not be empty"
+      },
+      {
+        "case": "forward_logits_negative_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[InvalidArgument] token_ids must contain non-negative integer IDs"
+      },
+      {
+        "case": "forward_logits_oob_vocab_id",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[OutOfBounds] Token ID 999999 at position 0 is outside valid vocabulary range [0, 49152)"
+      },
+      {
+        "case": "max_new_tokens_exceeds_ctx",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[ResourceLimitExceeded] Prompt length (5) + max_new_tokens (600) exceeds max_context_length (512)"
+      },
+      {
+        "case": "invalid_negative_temperature",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "temperature must be a finite float >= 0.0"
+      },
+      {
+        "case": "invalid_nan_temperature",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "temperature must be a finite float >= 0.0"
+      },
+      {
+        "case": "invalid_top_p_zero",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "top_p must be a finite float in (0.0, 1.0]"
+      },
+      {
+        "case": "invalid_top_p_gt1",
+        "status": "RAISED",
+        "exception_type": "ValueError",
+        "message": "top_p must be a finite float in (0.0, 1.0]"
+      }
+    ],
+    "context_boundaries": [
+      {
+        "case": "overflow_505_plus_8_eq_513",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[ResourceLimitExceeded] Prompt length (505) + max_new_tokens (8) exceeds max_context_length (512)"
+      },
+      {
+        "case": "overflow_513_plus_0_gt_512",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[ResourceLimitExceeded] Prompt length (513) + max_new_tokens (0) exceeds max_context_length (512)"
+      },
+      {
+        "case": "exact_fit_24_plus_8_eq_32_on_1_7b",
+        "status": "SUCCEEDED",
+        "generated_tokens": 8,
+        "finish_reason": "length"
+      },
+      {
+        "case": "overflow_24_plus_9_eq_33_on_1_7b",
+        "status": "RAISED",
+        "exception_type": "AurelNativeError",
+        "message": "[ResourceLimitExceeded] Prompt length (24) + max_new_tokens (9) exceeds max_context_length (32)"
+      }
+    ]
+  },
+  "five_category_parity_breakdown": {
+    "1_tokenizer_parity": {
+      "status": "PASS_WITH_CAVEAT_DEF003",
+      "evidence": {
+        "explicit_add_bos_false_matches_hf_5_of_5_prompts": true,
+        "existing_tokenizer_parity_1_7b_verified": true,
+        "caveat_def003": "SmolLM2 tokenizer.bos_id == -1 disagrees with config.bos_token_id == 0; encode(text, add_bos=True) matches HF add_special_tokens=False on non-empty text, while generate('') falls back to [config.bos_token_id=0]."
+      }
+    },
+    "2_logit_parity": {
+      "status": "PASS",
+      "evidence": {
+        "test_a_15_prompts_aurel_fp32_vs_hf_fp32": {
+          "top1_matches": 15,
+          "max_abs_error_max": 4.673004150390625e-05,
+          "mean_abs_error_mean": 3.933536774841035e-06,
+          "cosine_similarity_min": 0.9999999999982757
+        },
+        "phase3_40_steps_A_vs_C1": {
+          "count": 40,
+          "max_abs_error": {
+            "min": 1.8268823623657227e-05,
+            "median": 3.0994415283203125e-05,
+            "mean": 3.2559782266616824e-05,
+            "max": 5.7220458984375e-05
+          },
+          "mean_abs_error": {
+            "min": 2.6207653718302026e-06,
+            "median": 3.672972231546131e-06,
+            "mean": 4.285845102221704e-06,
+            "max": 9.438385101627015e-06
+          },
+          "rmse": {
+            "min": 3.334713319020101e-06,
+            "median": 4.768867543884837e-06,
+            "mean": 5.358400504516394e-06,
+            "max": 1.1229706050815582e-05
+          },
+          "cosine_similarity": {
+            "min": 0.9999999999932423,
+            "median": 0.9999999999993436,
+            "mean": 0.9999999999990697,
+            "max": 0.9999999999999235
+          },
+          "top1_matches": 40,
+          "top1_agreement": 1.0,
+          "top5_overlap_mean": 5.0,
+          "top5_overlap_min": 5,
+          "bit_exact_count": 0,
+          "any_non_finite": false
+        },
+        "phase3_40_steps_B_vs_C1": {
+          "count": 40,
+          "max_abs_error": {
+            "min": 2.193450927734375e-05,
+            "median": 3.2901763916015625e-05,
+            "mean": 3.312826156616211e-05,
+            "max": 5.53131103515625e-05
+          },
+          "mean_abs_error": {
+            "min": 2.344916993024526e-06,
+            "median": 3.6820715649810154e-06,
+            "mean": 4.054659996436764e-06,
+            "max": 7.110537656747813e-06
+          },
+          "rmse": {
+            "min": 3.0630505473414096e-06,
+            "median": 4.707045339890342e-06,
+            "mean": 5.132592191039546e-06,
+            "max": 8.977253595706204e-06
+          },
+          "cosine_similarity": {
+            "min": 0.9999999999974585,
+            "median": 0.9999999999993944,
+            "mean": 0.9999999999992555,
+            "max": 0.999999999999908
+          },
+          "top1_matches": 40,
+          "top1_agreement": 1.0,
+          "top5_overlap_mean": 5.0,
+          "top5_overlap_min": 5,
+          "bit_exact_count": 0,
+          "any_non_finite": false
+        }
+      }
+    },
+    "3_greedy_generation_parity": {
+      "status": "PASS",
+      "evidence": {
+        "existing_test_c_16tok_5prompts": "80/80 exact token match (5/5 sequences)",
+        "existing_test_d_kv_16tok_5prompts": "80/80 exact token match (5/5 sequences)",
+        "phase3_controlled_3path_8tok_5prompts": {
+          "total_positions": 40,
+          "all_5_paths_exact_sequence_matches": 5,
+          "A_vs_B_matching_tokens": 40,
+          "A_vs_C1_matching_tokens": 40,
+          "B_vs_C1_matching_tokens": 40,
+          "C1_vs_C2_matching_tokens": 40,
+          "C1_vs_C3_matching_tokens": 40,
+          "all_prompts_kv_immutability_bit_exact": true,
+          "all_prompts_c2_kv_execution_proved": true
+        }
+      }
+    },
+    "4_cache_parity": {
+      "status": "PASS",
+      "evidence": {
+        "phase3_40_steps_C1_vs_C3_aurel_cached_vs_uncached": {
+          "count": 40,
+          "max_abs_error": {
+            "min": 0.0,
+            "median": 1.52587890625e-05,
+            "mean": 1.5521049499511717e-05,
+            "max": 4.673004150390625e-05
+          },
+          "mean_abs_error": {
+            "min": 0.0,
+            "median": 1.9174461461564834e-06,
+            "mean": 2.241855634110834e-06,
+            "max": 6.369510174408788e-06
+          },
+          "rmse": {
+            "min": 0.0,
+            "median": 2.4556421228031655e-06,
+            "mean": 2.7801683079158302e-06,
+            "max": 7.600791733248796e-06
+          },
+          "cosine_similarity": {
+            "min": 0.9999999999975782,
+            "median": 0.9999999999999291,
+            "mean": 0.9999999999996373,
+            "max": 1.0000000000000002
+          },
+          "top1_matches": 40,
+          "top1_agreement": 1.0,
+          "top5_overlap_mean": 5.0,
+          "top5_overlap_min": 5,
+          "bit_exact_count": 10,
+          "any_non_finite": false
+        },
+        "phase3_40_steps_A_vs_B_hf_uncached_vs_cached": {
+          "count": 40,
+          "max_abs_error": {
+            "min": 0.0,
+            "median": 3.230571746826172e-05,
+            "mean": 3.172755241394043e-05,
+            "max": 5.435943603515625e-05
+          },
+          "mean_abs_error": {
+            "min": 0.0,
+            "median": 3.3910133367953676e-06,
+            "mean": 3.877637387006416e-06,
+            "max": 1.0360527388305249e-05
+          },
+          "rmse": {
+            "min": 0.0,
+            "median": 4.424730648497246e-06,
+            "mean": 4.917878431298206e-06,
+            "max": 1.2072566120657469e-05
+          },
+          "cosine_similarity": {
+            "min": 0.9999999999921749,
+            "median": 0.9999999999995226,
+            "mean": 0.9999999999990503,
+            "max": 1.0000000000000002
+          },
+          "top1_matches": 40,
+          "top1_agreement": 1.0,
+          "top5_overlap_mean": 5.0,
+          "top5_overlap_min": 5,
+          "bit_exact_count": 5,
+          "any_non_finite": false
+        },
+        "phase4_1_7b_regimes_max_abs_diff": {
+          "short_5tok": 4.67300415039e-05,
+          "medium_35tok": 2.28881835938e-05,
+          "long_128tok": 2.00271606445e-05
+        },
+        "phase4_135m_scalar_regimes_max_abs_diff": {
+          "short_5tok": 0,
+          "medium_35tok": 0,
+          "long_128tok": 0
+        },
+        "kv_immutability_and_causal_masking_bit_exact": true
+      }
+    },
+    "5_api_behavior_parity": {
+      "status": "PARTIAL_CONFIRMED_DEFECTS",
+      "empirically_reproduced_defects": {
+        "DEF-002_streaming_utf8_split_crash": true,
+        "DEF-003_bos_mismatch_and_forced_add_bos": true,
+        "DEF-009_stop_sequences_untrimmed_token_ids": true,
+        "DEF-010_profiler_extra_decode_step_on_stop_token": true,
+        "DEF-013_int_tensor_to_numpy_unsupported_dtype": true,
+        "DEF-018_kv_cache_get_k_uncommitted_read": true,
+        "DEF-019_max_new_tokens_zero_allocs_kv_and_prefills": true,
+        "DEF-022_generate_batch_accepts_bare_str": true
+      }
+    }
+  }
+}

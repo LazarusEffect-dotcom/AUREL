@@ -1,0 +1,1420 @@
+{
+  "audit_phase": "Phase I \u2014 Environment & Checkpoint Verification",
+  "generated_at_utc": "2026-12-31T03:50:28.664823+00:00",
+  "workspace_root": "D:\\FunPlus\\Desktop\\Inference(Attention)",
+  "elapsed_seconds": 26.052,
+  "os": {
+    "system": "Windows",
+    "release": "11",
+    "version": "10.0.22621",
+    "platform": "Windows-11-10.0.22621-SP0",
+    "machine": "AMD64",
+    "architecture": [
+      "64bit",
+      "WindowsPE"
+    ],
+    "processor_env": "Intel64 Family 6 Model 165 Stepping 5, GenuineIntel",
+    "windows_version_tuple": {
+      "major": 10,
+      "minor": 0,
+      "build": 22621,
+      "platform": 2,
+      "service_pack": "",
+      "product_type": 1
+    },
+    "windows_registry": {
+      "ProductName": "Windows 10 Pro",
+      "DisplayVersion": "22H2",
+      "ReleaseId": "2009",
+      "CurrentBuild": "22621",
+      "CurrentBuildNumber": "22621",
+      "UBR": 6199,
+      "EditionID": "Professional"
+    },
+    "win32_operating_system": {
+      "Caption": "Microsoft Windows 11 Pro",
+      "Version": "10.0.22621",
+      "BuildNumber": "22621",
+      "OSArchitecture": "64-bit"
+    }
+  },
+  "cpu": {
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "freq_mhz": {
+      "current": 2904.0,
+      "min": 0.0,
+      "max": 2904.0
+    },
+    "registry_processor_name": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+    "registry_identifier": "Intel64 Family 6 Model 165 Stepping 5",
+    "registry_mhz": 2904,
+    "win32_processor": {
+      "Name": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+      "Manufacturer": "GenuineIntel",
+      "NumberOfCores": 6,
+      "NumberOfLogicalProcessors": 12,
+      "MaxClockSpeed": 2904,
+      "L2CacheSize": 1536,
+      "L3CacheSize": 12288
+    },
+    "win32_is_processor_feature_present": {
+      "PF_XMMI_INSTRUCTIONS_AVAILABLE_SSE": true,
+      "PF_XMMI64_INSTRUCTIONS_AVAILABLE_SSE2": true,
+      "PF_SSE3_INSTRUCTIONS_AVAILABLE": true,
+      "PF_SSSE3_INSTRUCTIONS_AVAILABLE": true,
+      "PF_SSE4_1_INSTRUCTIONS_AVAILABLE": true,
+      "PF_SSE4_2_INSTRUCTIONS_AVAILABLE": true,
+      "PF_AVX_INSTRUCTIONS_AVAILABLE": true,
+      "PF_AVX2_INSTRUCTIONS_AVAILABLE": true,
+      "PF_AVX512F_INSTRUCTIONS_AVAILABLE": false
+    },
+    "instruction_set_verified": {
+      "sse4_2": {
+        "supported": true,
+        "source": "Win32 kernel32.IsProcessorFeaturePresent(PF_SSE4_2_INSTRUCTIONS_AVAILABLE=38)"
+      },
+      "avx": {
+        "supported": true,
+        "source": "Win32 kernel32.IsProcessorFeaturePresent(PF_AVX_INSTRUCTIONS_AVAILABLE=39)"
+      },
+      "avx2": {
+        "supported": true,
+        "win32_supported": true,
+        "source": "AUREL native CPUID+XCR0 (aurel.detect_capabilities().cpu_avx2) + Win32 IsProcessorFeaturePresent(40)"
+      },
+      "fma": {
+        "supported": true,
+        "source": "AUREL native CPUID+XCR0 (aurel.detect_capabilities().cpu_fma)"
+      },
+      "f16c": {
+        "supported": true,
+        "source": "AUREL native CPUID+XCR0 (aurel.detect_capabilities().cpu_f16c)"
+      },
+      "avx512f": {
+        "supported": false,
+        "source": "Win32 kernel32.IsProcessorFeaturePresent(PF_AVX512F_INSTRUCTIONS_AVAILABLE=41)"
+      }
+    }
+  },
+  "memory": {
+    "psutil_virtual_memory": {
+      "total_bytes": 8449048576,
+      "total_gib": 7.8688,
+      "total_gb_decimal": 8.449,
+      "available_bytes": 1345069056,
+      "available_gib": 1.2527,
+      "used_bytes": 7103979520,
+      "used_gib": 6.6161,
+      "percent_used": 84.1
+    },
+    "psutil_swap_memory": {
+      "total_bytes": 8694792192,
+      "total_gib": 8.0977,
+      "used_bytes": 1328156672,
+      "used_gib": 1.2369,
+      "free_bytes": 7366635520,
+      "free_gib": 6.8607,
+      "percent_used": 15.3
+    },
+    "win32_global_memory_status": {
+      "memory_load_pct": 83,
+      "total_phys_bytes": 8449048576,
+      "total_phys_gib": 7.8688,
+      "avail_phys_bytes": 1361965056,
+      "avail_phys_gib": 1.2684,
+      "total_pagefile_bytes": 17143840768,
+      "avail_pagefile_bytes": 2470461440
+    }
+  },
+  "python": {
+    "python_version": "3.13.2 (tags/v3.13.2:4f8bb39, Feb  4 2025, 15:23:48) [MSC v.1942 64 bit (AMD64)]",
+    "python_version_info": [
+      3,
+      13,
+      2,
+      "final",
+      0
+    ],
+    "python_executable": "E:\\js.bsic\\python.exe",
+    "python_prefix": "E:\\js.bsic",
+    "packages": {
+      "torch": "2.12.1",
+      "transformers": "5.12.1",
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0",
+      "psutil": "7.2.2",
+      "pytest": "9.2.0",
+      "accelerate": "1.16.0",
+      "tokenizers": "0.22.2",
+      "pybind11": "3.1.0",
+      "fastapi": "0.139.0",
+      "uvicorn": "0.49.0",
+      "pydantic": "2.13.4",
+      "httpx": "0.28.1",
+      "cmake": "4.5.1",
+      "ninja": "1.13.2"
+    },
+    "torch_details": {
+      "version": "2.12.1+cpu",
+      "cuda_available": false,
+      "cuda_version_compiled": null,
+      "cpu_capability": "AVX2",
+      "mkldnn_available": true,
+      "num_threads_default": 6,
+      "num_interop_threads_default": 6
+    }
+  },
+  "build_and_toolchain": {
+    "cmake_cache_path": "D:\\FunPlus\\Desktop\\Inference(Attention)\\build\\CMakeCache.txt",
+    "cmake_cache_exists": true,
+    "cmake_config": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_GENERATOR": "Ninja",
+      "CMAKE_COMMAND": "E:/js.bsic/Lib/site-packages/cmake/data/bin/cmake.exe",
+      "CMAKE_CTEST_COMMAND": "E:/js.bsic/Lib/site-packages/cmake/data/bin/ctest.exe",
+      "CMAKE_MAKE_PROGRAM": "E:/js.bsic/Scripts/ninja.exe",
+      "CMAKE_CXX_COMPILER": "E:/C++/ucrt64/bin/g++.exe",
+      "CMAKE_C_COMPILER": "E:/C++/ucrt64/bin/cc.exe",
+      "CMAKE_CXX_FLAGS": "",
+      "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+      "CMAKE_CXX_FLAGS_DEBUG": "-g",
+      "CMAKE_EXE_LINKER_FLAGS": "",
+      "CMAKE_EXE_LINKER_FLAGS_RELEASE": "",
+      "CMAKE_PROJECT_VERSION": "0.1.0",
+      "AUREL_BUILD_TESTS": "ON",
+      "AUREL_BUILD_PYTHON": "ON",
+      "AUREL_BUILD_CLI": "ON",
+      "AUREL_BUILD_BENCHMARKS": "ON",
+      "AUREL_ENABLE_CUDA": "OFF",
+      "AUREL_ENABLE_PROFILING": "ON",
+      "AUREL_ENABLE_SANITIZERS": "OFF",
+      "AUREL_PYTHON_DLL": "E:/js.bsic/python313.dll",
+      "AUREL_WINPTHREAD_STATIC": "AUREL_WINPTHREAD_STATIC-NOTFOUND",
+      "BUILD_TESTING": "ON",
+      "Python3_EXECUTABLE": "E:/js.bsic/python.exe",
+      "PYTHON_MODULE_EXTENSION": ".cp313-win_amd64.pyd",
+      "pybind11_DIR": "E:/js.bsic/Lib/site-packages/pybind11/share/cmake/pybind11"
+    },
+    "cmakelists_highlights": {
+      "cxx_standard": "C++20 (CMAKE_CXX_STANDARD 20, extensions OFF)",
+      "avx2_source_flags": "-mavx2 -mfma -mf16c (MinGW/GCC) on engine/backends/cpu/avx2_backend.cpp only",
+      "warning_flags": "-Wall -Wextra -Wpedantic -Wconversion -Wno-sign-conversion"
+    },
+    "tool_versions": {
+      "cmake": {
+        "command": [
+          "E:/js.bsic/Lib/site-packages/cmake/data/bin/cmake.exe",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "cmake version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+        "stderr": ""
+      },
+      "ctest": {
+        "command": [
+          "E:/js.bsic/Lib/site-packages/cmake/data/bin/ctest.exe",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "ctest version 4.5.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+        "stderr": ""
+      },
+      "ninja": {
+        "command": [
+          "E:/js.bsic/Scripts/ninja.exe",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "1.13.2.git.kitware.jobserver-pipe-1",
+        "stderr": ""
+      },
+      "cxx_compiler": {
+        "command": [
+          "E:/C++/ucrt64/bin/g++.exe",
+          "--version"
+        ],
+        "returncode": 0,
+        "stdout": "g++.exe (Rev8, Built by MSYS2 project) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+        "stderr": ""
+      }
+    },
+    "built_binaries": [
+      {
+        "path": "build\\aurel_bench.exe",
+        "size_bytes": 1888392,
+        "mtime_utc": "2026-12-29T12:30:58.667515+00:00"
+      },
+      {
+        "path": "build\\aurel_cli.exe",
+        "size_bytes": 1923529,
+        "mtime_utc": "2026-12-29T12:30:58.510952+00:00"
+      },
+      {
+        "path": "build\\aurel_test_architectures.exe",
+        "size_bytes": 2987159,
+        "mtime_utc": "2026-12-29T12:31:00.994682+00:00"
+      },
+      {
+        "path": "build\\aurel_test_backends_quant.exe",
+        "size_bytes": 1679944,
+        "mtime_utc": "2026-12-29T12:30:59.811104+00:00"
+      },
+      {
+        "path": "build\\aurel_test_loaders_security.exe",
+        "size_bytes": 2000079,
+        "mtime_utc": "2026-12-29T12:31:00.776721+00:00"
+      },
+      {
+        "path": "build\\aurel_test_profiler.exe",
+        "size_bytes": 2541518,
+        "mtime_utc": "2026-12-29T12:31:01.616619+00:00"
+      },
+      {
+        "path": "build\\aurel_test_tensor_core.exe",
+        "size_bytes": 1643315,
+        "mtime_utc": "2026-12-29T12:30:59.494851+00:00"
+      },
+      {
+        "path": "build\\aurel_test_tokenizer.exe",
+        "size_bytes": 1405725,
+        "mtime_utc": "2026-12-29T12:31:01.263587+00:00"
+      },
+      {
+        "path": "python\\aurel\\_aurel_native.cp313-win_amd64.pyd",
+        "size_bytes": 3330048,
+        "mtime_utc": "2026-12-29T12:30:59.657299+00:00"
+      }
+    ]
+  },
+  "aurel_runtime": {
+    "aurel_version": "0.1.0",
+    "aurel_module_file": "D:\\FunPlus\\Desktop\\Inference(Attention)\\python\\aurel\\__init__.py",
+    "native_extension_file": "D:\\FunPlus\\Desktop\\Inference(Attention)\\python\\aurel\\_aurel_native.cp313-win_amd64.pyd",
+    "default_backend": "BackendType.CpuAvx2",
+    "backends_available": {
+      "cpu_scalar": true,
+      "cpu_avx2": true,
+      "cuda": false
+    },
+    "capabilities": {
+      "cpu_scalar": true,
+      "cpu_avx2": true,
+      "cpu_fma": true,
+      "cpu_f16c": true,
+      "cpu_brand": "Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz",
+      "cuda_compiled": false,
+      "cuda_runtime_available": false,
+      "cuda_device_count": 0,
+      "cuda_status_message": "CUDA backend not compiled (AUREL_ENABLE_CUDA=OFF or nvcc unavailable)"
+    },
+    "initial_memory_pool_stats": {
+      "cached_free_bytes": 0,
+      "current_in_use_bytes": 0,
+      "peak_in_use_bytes": 0,
+      "pool_hits": 0,
+      "pool_misses": 0,
+      "total_allocated_bytes": 0
+    }
+  },
+  "checkpoints": {
+    "smollm2_1_7b": {
+      "model_dir": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-1.7B",
+      "files": [
+        {
+          "name": "config.json",
+          "size_bytes": 635,
+          "mtime_utc": "2026-12-29T13:33:12.042833+00:00"
+        },
+        {
+          "name": "merges.txt",
+          "size_bytes": 466391,
+          "mtime_utc": "2026-12-29T13:33:56.708819+00:00"
+        },
+        {
+          "name": "model.safetensors",
+          "size_bytes": 3422777952,
+          "mtime_utc": "2026-12-29T13:34:38.671740+00:00"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "size_bytes": 831,
+          "mtime_utc": "2026-12-29T13:33:44.511455+00:00"
+        },
+        {
+          "name": "tokenizer.json",
+          "size_bytes": 2104556,
+          "mtime_utc": "2026-12-29T13:33:18.996751+00:00"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size_bytes": 3658,
+          "mtime_utc": "2026-12-29T13:33:31.259038+00:00"
+        },
+        {
+          "name": "vocab.json",
+          "size_bytes": 800662,
+          "mtime_utc": "2026-12-29T13:33:51.198434+00:00"
+        }
+      ],
+      "config": {
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 0,
+        "eos_token_id": 0,
+        "hidden_act": "silu",
+        "hidden_size": 2048,
+        "initializer_range": 0.02,
+        "intermediate_size": 8192,
+        "max_position_embeddings": 8192,
+        "model_type": "llama",
+        "num_attention_heads": 32,
+        "num_hidden_layers": 24,
+        "num_key_value_heads": 32,
+        "pretraining_tp": 1,
+        "rms_norm_eps": 1e-05,
+        "rope_scaling": null,
+        "rope_theta": 130000,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.40.1",
+        "use_cache": true,
+        "vocab_size": 49152
+      },
+      "config_checks": {
+        "architectures": {
+          "expected": [
+            "LlamaForCausalLM"
+          ],
+          "actual": [
+            "LlamaForCausalLM"
+          ],
+          "match": true
+        },
+        "model_type": {
+          "expected": "llama",
+          "actual": "llama",
+          "match": true
+        },
+        "hidden_size": {
+          "expected": 2048,
+          "actual": 2048,
+          "match": true
+        },
+        "intermediate_size": {
+          "expected": 8192,
+          "actual": 8192,
+          "match": true
+        },
+        "num_hidden_layers": {
+          "expected": 24,
+          "actual": 24,
+          "match": true
+        },
+        "num_attention_heads": {
+          "expected": 32,
+          "actual": 32,
+          "match": true
+        },
+        "num_key_value_heads": {
+          "expected": 32,
+          "actual": 32,
+          "match": true
+        },
+        "vocab_size": {
+          "expected": 49152,
+          "actual": 49152,
+          "match": true
+        },
+        "max_position_embeddings": {
+          "expected": 8192,
+          "actual": 8192,
+          "match": true
+        },
+        "rope_theta": {
+          "expected": 130000,
+          "actual": 130000,
+          "match": true
+        },
+        "rms_norm_eps": {
+          "expected": 1e-05,
+          "actual": 1e-05,
+          "match": true
+        },
+        "tie_word_embeddings": {
+          "expected": true,
+          "actual": true,
+          "match": true
+        },
+        "torch_dtype": {
+          "expected": "bfloat16",
+          "actual": "bfloat16",
+          "match": true
+        },
+        "hidden_act": {
+          "expected": "silu",
+          "actual": "silu",
+          "match": true
+        },
+        "attention_bias": {
+          "expected": false,
+          "actual": false,
+          "match": true
+        },
+        "bos_token_id": {
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        },
+        "eos_token_id": {
+          "expected": 0,
+          "actual": 0,
+          "match": true
+        }
+      },
+      "all_expected_config_fields_match": true,
+      "tokenizer_metadata": {
+        "tokenizer_json": {
+          "version": "1.0",
+          "model_type": "BPE",
+          "vocab_entries": 49152,
+          "merges_entries": 48900,
+          "added_tokens_count": 17,
+          "normalizer": null,
+          "pre_tokenizer_type": "Sequence",
+          "decoder_type": "ByteLevel",
+          "post_processor": null
+        },
+        "tokenizer_config": {
+          "tokenizer_class": "GPT2Tokenizer",
+          "bos_token": "<|endoftext|>",
+          "eos_token": "<|endoftext|>",
+          "unk_token": "<|endoftext|>",
+          "add_prefix_space": false,
+          "clean_up_tokenization_spaces": false,
+          "model_max_length": 8192,
+          "vocab_size": 49152,
+          "added_tokens_decoder_count": 17
+        },
+        "special_tokens_map": {
+          "additional_special_tokens": [
+            "<|endoftext|>",
+            "<|im_start|>",
+            "<|im_end|>",
+            "<repo_name>",
+            "<reponame>",
+            "<file_sep>",
+            "<filename>",
+            "<gh_stars>",
+            "<issue_start>",
+            "<issue_comment>",
+            "<issue_closed>",
+            "<jupyter_start>",
+            "<jupyter_text>",
+            "<jupyter_code>",
+            "<jupyter_output>",
+            "<jupyter_script>",
+            "<empty_output>"
+          ],
+          "bos_token": {
+            "content": "<|endoftext|>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false
+          },
+          "eos_token": {
+            "content": "<|endoftext|>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false
+          },
+          "unk_token": {
+            "content": "<|endoftext|>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false
+          }
+        },
+        "vocab_json_count": 49152,
+        "merges_txt_total_lines": 48901,
+        "merges_txt_header": "#version: 0.2"
+      },
+      "safetensors_metadata": {
+        "file_path": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-1.7B\\model.safetensors",
+        "file_size_bytes": 3422777952,
+        "header_length_bytes": 25176,
+        "header_sha256": "1170537db4e288234d31b97e1fcf49cfb9ef48ea376fe308b2ab768777e50114",
+        "data_section_bytes": 3422752768,
+        "max_data_end_offset": 3422752768,
+        "exact_size_accounting": true,
+        "total_expected_tensor_bytes": 3422752768,
+        "gap_bytes_between_tensors": 0,
+        "overlap_count": 0,
+        "offset_validation_errors": [],
+        "metadata": {
+          "format": "pt"
+        },
+        "tensor_count": 218,
+        "total_parameter_count": 1711376384,
+        "dtype_tensor_counts": {
+          "BF16": 218
+        },
+        "dtype_parameter_counts": {
+          "BF16": 1711376384
+        },
+        "lm_head_weight_present": false,
+        "embed_tokens_weight": {
+          "dtype": "BF16",
+          "shape": [
+            49152,
+            2048
+          ],
+          "numel": 100663296,
+          "bytes": 201326592
+        },
+        "layer_count_from_tensors": 24,
+        "layer_indices_contiguous_from_zero": true,
+        "per_layer_structure_uniform": true,
+        "per_layer_tensor_suffixes": [
+          "input_layernorm.weight",
+          "mlp.down_proj.weight",
+          "mlp.gate_proj.weight",
+          "mlp.up_proj.weight",
+          "post_attention_layernorm.weight",
+          "self_attn.k_proj.weight",
+          "self_attn.o_proj.weight",
+          "self_attn.q_proj.weight",
+          "self_attn.v_proj.weight"
+        ],
+        "non_layer_tensors": [
+          {
+            "name": "model.embed_tokens.weight",
+            "dtype": "BF16",
+            "shape": [
+              49152,
+              2048
+            ],
+            "numel": 100663296,
+            "bytes": 201326592
+          },
+          {
+            "name": "model.norm.weight",
+            "dtype": "BF16",
+            "shape": [
+              2048
+            ],
+            "numel": 2048,
+            "bytes": 4096
+          }
+        ],
+        "tensor_categories": {
+          "model.embed_tokens.weight": {
+            "count": 1,
+            "dtype": "BF16",
+            "shape": [
+              49152,
+              2048
+            ],
+            "numel_each": 100663296,
+            "total_numel": 100663296,
+            "total_bytes": 201326592
+          },
+          "model.layers.*.input_layernorm.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              2048
+            ],
+            "numel_each": 2048,
+            "total_numel": 49152,
+            "total_bytes": 98304
+          },
+          "model.layers.*.mlp.down_proj.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              8192
+            ],
+            "numel_each": 16777216,
+            "total_numel": 402653184,
+            "total_bytes": 805306368
+          },
+          "model.layers.*.mlp.gate_proj.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              8192,
+              2048
+            ],
+            "numel_each": 16777216,
+            "total_numel": 402653184,
+            "total_bytes": 805306368
+          },
+          "model.layers.*.mlp.up_proj.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              8192,
+              2048
+            ],
+            "numel_each": 16777216,
+            "total_numel": 402653184,
+            "total_bytes": 805306368
+          },
+          "model.layers.*.post_attention_layernorm.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              2048
+            ],
+            "numel_each": 2048,
+            "total_numel": 49152,
+            "total_bytes": 98304
+          },
+          "model.layers.*.self_attn.k_proj.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "numel_each": 4194304,
+            "total_numel": 100663296,
+            "total_bytes": 201326592
+          },
+          "model.layers.*.self_attn.o_proj.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "numel_each": 4194304,
+            "total_numel": 100663296,
+            "total_bytes": 201326592
+          },
+          "model.layers.*.self_attn.q_proj.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "numel_each": 4194304,
+            "total_numel": 100663296,
+            "total_bytes": 201326592
+          },
+          "model.layers.*.self_attn.v_proj.weight": {
+            "count": 24,
+            "dtype": "BF16",
+            "shape": [
+              2048,
+              2048
+            ],
+            "numel_each": 4194304,
+            "total_numel": 100663296,
+            "total_bytes": 201326592
+          },
+          "model.norm.weight": {
+            "count": 1,
+            "dtype": "BF16",
+            "shape": [
+              2048
+            ],
+            "numel_each": 2048,
+            "total_numel": 2048,
+            "total_bytes": 4096
+          }
+        },
+        "shape_group_counts": {
+          "BF16:[2048, 2048]": 96,
+          "BF16:[2048, 8192]": 24,
+          "BF16:[2048]": 49,
+          "BF16:[49152, 2048]": 1,
+          "BF16:[8192, 2048]": 48
+        }
+      },
+      "checkpoint_expectations": {
+        "file_size_bytes": {
+          "expected": 3422777952,
+          "actual": 3422777952,
+          "match": true
+        },
+        "total_parameter_count": {
+          "expected": 1711376384,
+          "actual": 1711376384,
+          "match": true
+        }
+      }
+    },
+    "smollm2_135m": {
+      "model_dir": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-135M",
+      "files": [
+        {
+          "name": "config.json",
+          "size_bytes": 704,
+          "mtime_utc": "2026-12-26T13:06:07.627210+00:00"
+        },
+        {
+          "name": "generation_config.json",
+          "size_bytes": 111,
+          "mtime_utc": "2026-12-26T13:06:08.178267+00:00"
+        },
+        {
+          "name": "merges.txt",
+          "size_bytes": 466391,
+          "mtime_utc": "2026-12-26T13:06:09.231672+00:00"
+        },
+        {
+          "name": "model.safetensors",
+          "size_bytes": 269060552,
+          "mtime_utc": "2026-12-26T13:06:37.741817+00:00"
+        },
+        {
+          "name": "special_tokens_map.json",
+          "size_bytes": 831,
+          "mtime_utc": "2026-12-26T13:06:10.315885+00:00"
+        },
+        {
+          "name": "tokenizer.json",
+          "size_bytes": 2104556,
+          "mtime_utc": "2026-12-26T13:06:11.071388+00:00"
+        },
+        {
+          "name": "tokenizer_config.json",
+          "size_bytes": 3658,
+          "mtime_utc": "2026-12-26T13:06:11.634395+00:00"
+        },
+        {
+          "name": "vocab.json",
+          "size_bytes": 800662,
+          "mtime_utc": "2026-12-26T13:06:12.255144+00:00"
+        }
+      ],
+      "config": {
+        "architectures": [
+          "LlamaForCausalLM"
+        ],
+        "attention_bias": false,
+        "attention_dropout": 0.0,
+        "bos_token_id": 0,
+        "eos_token_id": 0,
+        "hidden_act": "silu",
+        "hidden_size": 576,
+        "initializer_range": 0.041666666666666664,
+        "intermediate_size": 1536,
+        "is_llama_config": true,
+        "max_position_embeddings": 8192,
+        "model_type": "llama",
+        "num_attention_heads": 9,
+        "num_hidden_layers": 30,
+        "num_key_value_heads": 3,
+        "pretraining_tp": 1,
+        "rms_norm_eps": 1e-05,
+        "rope_interleaved": false,
+        "rope_scaling": null,
+        "rope_theta": 100000,
+        "tie_word_embeddings": true,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.40.1",
+        "use_cache": true,
+        "vocab_size": 49152
+      },
+      "config_checks": {},
+      "all_expected_config_fields_match": null,
+      "tokenizer_metadata": {
+        "tokenizer_json": {
+          "version": "1.0",
+          "model_type": "BPE",
+          "vocab_entries": 49152,
+          "merges_entries": 48900,
+          "added_tokens_count": 17,
+          "normalizer": null,
+          "pre_tokenizer_type": "Sequence",
+          "decoder_type": "ByteLevel",
+          "post_processor": null
+        },
+        "tokenizer_config": {
+          "tokenizer_class": "GPT2Tokenizer",
+          "bos_token": "<|endoftext|>",
+          "eos_token": "<|endoftext|>",
+          "unk_token": "<|endoftext|>",
+          "add_prefix_space": false,
+          "clean_up_tokenization_spaces": false,
+          "model_max_length": 8192,
+          "vocab_size": 49152,
+          "added_tokens_decoder_count": 17
+        },
+        "special_tokens_map": {
+          "additional_special_tokens": [
+            "<|endoftext|>",
+            "<|im_start|>",
+            "<|im_end|>",
+            "<repo_name>",
+            "<reponame>",
+            "<file_sep>",
+            "<filename>",
+            "<gh_stars>",
+            "<issue_start>",
+            "<issue_comment>",
+            "<issue_closed>",
+            "<jupyter_start>",
+            "<jupyter_text>",
+            "<jupyter_code>",
+            "<jupyter_output>",
+            "<jupyter_script>",
+            "<empty_output>"
+          ],
+          "bos_token": {
+            "content": "<|endoftext|>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false
+          },
+          "eos_token": {
+            "content": "<|endoftext|>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false
+          },
+          "unk_token": {
+            "content": "<|endoftext|>",
+            "lstrip": false,
+            "normalized": false,
+            "rstrip": false,
+            "single_word": false
+          }
+        },
+        "vocab_json_count": 49152,
+        "merges_txt_total_lines": 48901,
+        "merges_txt_header": "#version: 0.2"
+      },
+      "safetensors_metadata": {
+        "file_path": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-135M\\model.safetensors",
+        "file_size_bytes": 269060552,
+        "header_length_bytes": 30528,
+        "header_sha256": "05594b15679d772617048271ce61f74473539658d1b161c687e5c69ec8ab2b22",
+        "data_section_bytes": 269030016,
+        "max_data_end_offset": 269030016,
+        "exact_size_accounting": true,
+        "total_expected_tensor_bytes": 269030016,
+        "gap_bytes_between_tensors": 0,
+        "overlap_count": 0,
+        "offset_validation_errors": [],
+        "metadata": {
+          "format": "pt"
+        },
+        "tensor_count": 272,
+        "total_parameter_count": 134515008,
+        "dtype_tensor_counts": {
+          "BF16": 272
+        },
+        "dtype_parameter_counts": {
+          "BF16": 134515008
+        },
+        "lm_head_weight_present": false,
+        "embed_tokens_weight": {
+          "dtype": "BF16",
+          "shape": [
+            49152,
+            576
+          ],
+          "numel": 28311552,
+          "bytes": 56623104
+        },
+        "layer_count_from_tensors": 30,
+        "layer_indices_contiguous_from_zero": true,
+        "per_layer_structure_uniform": true,
+        "per_layer_tensor_suffixes": [
+          "input_layernorm.weight",
+          "mlp.down_proj.weight",
+          "mlp.gate_proj.weight",
+          "mlp.up_proj.weight",
+          "post_attention_layernorm.weight",
+          "self_attn.k_proj.weight",
+          "self_attn.o_proj.weight",
+          "self_attn.q_proj.weight",
+          "self_attn.v_proj.weight"
+        ],
+        "non_layer_tensors": [
+          {
+            "name": "model.embed_tokens.weight",
+            "dtype": "BF16",
+            "shape": [
+              49152,
+              576
+            ],
+            "numel": 28311552,
+            "bytes": 56623104
+          },
+          {
+            "name": "model.norm.weight",
+            "dtype": "BF16",
+            "shape": [
+              576
+            ],
+            "numel": 576,
+            "bytes": 1152
+          }
+        ],
+        "tensor_categories": {
+          "model.embed_tokens.weight": {
+            "count": 1,
+            "dtype": "BF16",
+            "shape": [
+              49152,
+              576
+            ],
+            "numel_each": 28311552,
+            "total_numel": 28311552,
+            "total_bytes": 56623104
+          },
+          "model.layers.*.input_layernorm.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              576
+            ],
+            "numel_each": 576,
+            "total_numel": 17280,
+            "total_bytes": 34560
+          },
+          "model.layers.*.mlp.down_proj.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              576,
+              1536
+            ],
+            "numel_each": 884736,
+            "total_numel": 26542080,
+            "total_bytes": 53084160
+          },
+          "model.layers.*.mlp.gate_proj.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              1536,
+              576
+            ],
+            "numel_each": 884736,
+            "total_numel": 26542080,
+            "total_bytes": 53084160
+          },
+          "model.layers.*.mlp.up_proj.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              1536,
+              576
+            ],
+            "numel_each": 884736,
+            "total_numel": 26542080,
+            "total_bytes": 53084160
+          },
+          "model.layers.*.post_attention_layernorm.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              576
+            ],
+            "numel_each": 576,
+            "total_numel": 17280,
+            "total_bytes": 34560
+          },
+          "model.layers.*.self_attn.k_proj.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              192,
+              576
+            ],
+            "numel_each": 110592,
+            "total_numel": 3317760,
+            "total_bytes": 6635520
+          },
+          "model.layers.*.self_attn.o_proj.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              576,
+              576
+            ],
+            "numel_each": 331776,
+            "total_numel": 9953280,
+            "total_bytes": 19906560
+          },
+          "model.layers.*.self_attn.q_proj.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              576,
+              576
+            ],
+            "numel_each": 331776,
+            "total_numel": 9953280,
+            "total_bytes": 19906560
+          },
+          "model.layers.*.self_attn.v_proj.weight": {
+            "count": 30,
+            "dtype": "BF16",
+            "shape": [
+              192,
+              576
+            ],
+            "numel_each": 110592,
+            "total_numel": 3317760,
+            "total_bytes": 6635520
+          },
+          "model.norm.weight": {
+            "count": 1,
+            "dtype": "BF16",
+            "shape": [
+              576
+            ],
+            "numel_each": 576,
+            "total_numel": 576,
+            "total_bytes": 1152
+          }
+        },
+        "shape_group_counts": {
+          "BF16:[1536, 576]": 60,
+          "BF16:[192, 576]": 60,
+          "BF16:[49152, 576]": 1,
+          "BF16:[576, 1536]": 30,
+          "BF16:[576, 576]": 60,
+          "BF16:[576]": 61
+        }
+      },
+      "checkpoint_expectations": {}
+    }
+  },
+  "model_directory_and_hf_reference_forensics": {
+    "script_model_references": [
+      {
+        "script": "audit\\extract_aurel_logits.py",
+        "references_models_smollm2_1_7b": true,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L6: MODEL = Path(\"./Models/SmolLM2-1.7B\")"
+        ]
+      },
+      {
+        "script": "audit\\hf_reference_smollm2_1_7b.py",
+        "references_models_smollm2_1_7b": true,
+        "references_audit_hf_reference_1_7b": true,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L11: MODEL = Path(r\".\\Models\\SmolLM2-1.7B\").resolve()",
+          "L12: STAGE = Path(r\".\\audit\\hf_reference_smollm2_1_7b\").resolve()",
+          "L17: print(\"HUGGING FACE REFERENCE \u2014 SmolLM2-1.7B\")"
+        ]
+      },
+      {
+        "script": "audit\\multi_prompt_parity_1_7b.py",
+        "references_models_smollm2_1_7b": true,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L9: MODEL = ROOT / \"Models/SmolLM2-1.7B\"",
+          "L175: \"model\": \"SmolLM2-1.7B\","
+        ]
+      },
+      {
+        "script": "audit\\save_aurel_full_logits.py",
+        "references_models_smollm2_1_7b": true,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L6: MODEL = Path(\"Models/SmolLM2-1.7B\")"
+        ]
+      },
+      {
+        "script": "audit\\save_hf_full_logits.py",
+        "references_models_smollm2_1_7b": false,
+        "references_audit_hf_reference_1_7b": true,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L13: MODEL = Path(\"audit/hf_reference_smollm2_1_7b\")"
+        ]
+      },
+      {
+        "script": "audit\\tokenizer_parity.py",
+        "references_models_smollm2_1_7b": true,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L7: MODEL = Path(r\".\\Models\\SmolLM2-1.7B\")"
+        ]
+      },
+      {
+        "script": "tests\\compare_smollm2_generation.py",
+        "references_models_smollm2_1_7b": false,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": true,
+        "matching_lines": [
+          "L21: MODEL_PATH = ROOT / \"Models\" / \"SmolLM2-135M\""
+        ]
+      },
+      {
+        "script": "tests\\compare_smollm2_logits.py",
+        "references_models_smollm2_1_7b": false,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": true,
+        "matching_lines": [
+          "L8: MODEL = \"./Models/SmolLM2-135M\""
+        ]
+      },
+      {
+        "script": "tests\\compatibility\\test_smollm2_generation_parity.py",
+        "references_models_smollm2_1_7b": false,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": true,
+        "matching_lines": [
+          "L1: \"\"\"Regression tests for SmolLM2-135M autoregressive generation parity and BF16 GQA Llama.",
+          "L7: 2. Real SmolLM2-135M checkpoint (skipped cleanly if Models/SmolLM2-135M is absent):",
+          "L38: SMOLLM2_DIR = ROOT / \"Models\" / \"SmolLM2-135M\"",
+          "L131: \"\"\"Extract HF SmolLM2-135M FP32 reference in an isolated subprocess.",
+          "L139: pytest.skip(f\"SmolLM2-135M checkpoint not found at {SMOLLM2_DIR}\")",
+          "L239: \"\"\"Regression test for SmolLM2-135M 5-prompt greedy parity, logits, and request isolation.\"\"\""
+        ]
+      },
+      {
+        "script": "tests\\diagnose_smollm2_generation_parity.py",
+        "references_models_smollm2_1_7b": false,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": true,
+        "matching_lines": [
+          "L1: \"\"\"Reusable diagnostic tool for SmolLM2-135M autoregressive generation parity.",
+          "L34: DEFAULT_MODEL_PATH = ROOT / \"Models\" / \"SmolLM2-135M\"",
+          "L360: parser = argparse.ArgumentParser(description=\"Diagnose SmolLM2-135M generation parity.\")"
+        ]
+      },
+      {
+        "script": "tests\\extended_smollm2_regression.py",
+        "references_models_smollm2_1_7b": false,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": true,
+        "matching_lines": [
+          "L3: AUREL Extended SmolLM2-135M Regression Suite",
+          "L7: SmolLM2-135M checkpoint.",
+          "L53: DEFAULT_MODEL_PATH = PROJECT_ROOT / \"Models\" / \"SmolLM2-135M\""
+        ]
+      },
+      {
+        "script": "tests\\test_generation_parity_1_7b.py",
+        "references_models_smollm2_1_7b": true,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L11: MODEL = ROOT / \"Models\" / \"SmolLM2-1.7B\"",
+          "L64: print(\"Loading AUREL SmolLM2-1.7B...\")",
+          "L130: \"model\": \"SmolLM2-1.7B\",",
+          "L317: \"model\": \"SmolLM2-1.7B\",",
+          "L343: description=\"AUREL SmolLM2-1.7B generation parity test\""
+        ]
+      },
+      {
+        "script": "tests\\test_kv_cache_parity_1_7b.py",
+        "references_models_smollm2_1_7b": true,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": false,
+        "matching_lines": [
+          "L14: MODEL = ROOT / \"Models\" / \"SmolLM2-1.7B\"",
+          "L86: print(\"Verified model: SmolLM2-1.7B\")",
+          "L98: print(\"\\nLoading AUREL SmolLM2-1.7B...\")",
+          "L341: \"model\": \"SmolLM2-1.7B\",",
+          "L371: description=\"AUREL SmolLM2-1.7B KV-cache parity test\""
+        ]
+      },
+      {
+        "script": "tests\\unit\\test_tokenizer_hf_reference.py",
+        "references_models_smollm2_1_7b": false,
+        "references_audit_hf_reference_1_7b": false,
+        "references_models_smollm2_135m": true,
+        "matching_lines": [
+          "L31: SMOLLM2_TOKENIZER_PATH = REPO_ROOT / \"models\" / \"SmolLM2-135M\" / \"tokenizer.json\"",
+          "L452: pytest.skip(f\"SmolLM2-135M tokenizer not found at {SMOLLM2_TOKENIZER_PATH}\")",
+          "L465: f\"SmolLM2-135M encode mismatch on {prompt!r}:\\n\"",
+          "L473: f\"SmolLM2-135M decode mismatch on {prompt!r}: \"",
+          "L484: f\"SmolLM2-135M pre_tokenize mismatch on {prompt!r}:\\n\""
+        ]
+      }
+    ],
+    "hf_reference_directory_forensics": {
+      "primary_dir": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-1.7B",
+      "hf_reference_dir": "D:\\FunPlus\\Desktop\\Inference(Attention)\\audit\\hf_reference_smollm2_1_7b",
+      "hf_reference_dir_exists": true,
+      "file_comparisons": [
+        {
+          "filename": "config.json",
+          "hf_ref_meta": {
+            "size_bytes": 635,
+            "mtime_utc": "2026-12-29T13:33:12.042833+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1688849860611862,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "primary_meta": {
+            "size_bytes": 635,
+            "mtime_utc": "2026-12-29T13:33:12.042833+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1125899907190506,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "os_path_samefile": false,
+          "same_size": true,
+          "same_mtime": true,
+          "primary_sha256": "33397f6af8090f7290f27ce6fb1cd23a95fd0915a5c648dfd10b6002aaf7fc48",
+          "hf_ref_sha256": "33397f6af8090f7290f27ce6fb1cd23a95fd0915a5c648dfd10b6002aaf7fc48",
+          "byte_for_byte_identical": true
+        },
+        {
+          "filename": "model.safetensors",
+          "hf_ref_meta": {
+            "size_bytes": 3422777952,
+            "mtime_utc": "2026-12-29T13:34:38.671740+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1407374883901216,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "primary_meta": {
+            "size_bytes": 3422777952,
+            "mtime_utc": "2026-12-29T13:34:38.671740+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 2814749767454424,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "os_path_samefile": false,
+          "same_size": true,
+          "same_mtime": true,
+          "safetensors_header_sha256_match": true,
+          "primary_sha256": "1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0",
+          "hf_ref_sha256": "1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0",
+          "byte_for_byte_identical": true,
+          "sha256_elapsed_sec": 16.984,
+          "fsutil_hardlink_primary": [
+            "\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-1.7B\\model.safetensors"
+          ],
+          "fsutil_hardlink_hf_ref": [
+            "\\FunPlus\\Desktop\\Inference(Attention)\\audit\\hf_reference_smollm2_1_7b\\model.safetensors"
+          ]
+        },
+        {
+          "filename": "special_tokens_map.json",
+          "hf_ref_meta": {
+            "size_bytes": 831,
+            "mtime_utc": "2026-12-29T13:33:44.511455+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1688849860611869,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "primary_meta": {
+            "size_bytes": 831,
+            "mtime_utc": "2026-12-29T13:33:44.511455+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1970324837322465,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "os_path_samefile": false,
+          "same_size": true,
+          "same_mtime": true,
+          "primary_sha256": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+          "hf_ref_sha256": "e786b595b9a23148bf1630df78d9037a048ea671e48bfd3549a1e3c233742bb3",
+          "byte_for_byte_identical": true
+        },
+        {
+          "filename": "tokenizer.json",
+          "hf_ref_meta": {
+            "size_bytes": 2104556,
+            "mtime_utc": "2026-12-29T13:33:18.996751+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1688849860611863,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "primary_meta": {
+            "size_bytes": 2104556,
+            "mtime_utc": "2026-12-29T13:33:18.996751+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1125899907190501,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "os_path_samefile": false,
+          "same_size": true,
+          "same_mtime": true,
+          "primary_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "hf_ref_sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+          "byte_for_byte_identical": true
+        },
+        {
+          "filename": "tokenizer_config.json",
+          "hf_ref_meta": {
+            "size_bytes": 3658,
+            "mtime_utc": "2026-12-29T13:33:31.259038+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1688849860611867,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "primary_meta": {
+            "size_bytes": 3658,
+            "mtime_utc": "2026-12-29T13:33:31.259038+00:00",
+            "st_dev": 133087675297140000,
+            "st_ino": 1970324837322468,
+            "st_nlink": 1,
+            "is_symlink": false,
+            "win32_attributes": 32,
+            "is_reparse_point": false
+          },
+          "os_path_samefile": false,
+          "same_size": true,
+          "same_mtime": true,
+          "primary_sha256": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+          "hf_ref_sha256": "4bb9af56a342753d39374f4016a16574cab299fe088e896f425ce3c433f61424",
+          "byte_for_byte_identical": true
+        }
+      ],
+      "files_only_in_primary": [
+        "merges.txt",
+        "vocab.json"
+      ],
+      "files_only_in_hf_ref": []
+    }
+  }
+}

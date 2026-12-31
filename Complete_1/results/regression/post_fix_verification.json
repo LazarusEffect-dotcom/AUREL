@@ -1,0 +1,251 @@
+{
+  "audit_phase": "Post-Audit Remediation Verification (Agent 5 + CodeRabbit)",
+  "generated_at_utc": "2026-12-31T05:19:00+00:00",
+  "workspace_root": "D:\\FunPlus\\Desktop\\Inference(Attention)",
+  "build": {
+    "command": "E:\\js.bsic\\Lib\\site-packages\\cmake\\data\\bin\\cmake.exe --build build",
+    "exit_code": 0,
+    "targets_built": 45,
+    "compiler_errors": 0,
+    "compiler_warnings_on_modified_files": 0,
+    "native_extension_updated": "python\\aurel\\_aurel_native.cp313-win_amd64.pyd",
+    "log_path": "Complete_1\\results\\logs\\post_fix_build.log"
+  },
+  "overall_summary": {
+    "existing_cpp_ctest_passed": 89,
+    "existing_cpp_ctest_total": 89,
+    "existing_pytest_passed": 121,
+    "existing_pytest_total": 121,
+    "existing_standalone_smollm2_135m_passed": 1,
+    "existing_standalone_smollm2_135m_total": 1,
+    "existing_cli_smoke_passed": 7,
+    "existing_cli_smoke_total": 7,
+    "existing_regression_passed": 218,
+    "existing_regression_total": 218,
+    "new_cpp_targeted_passed": 3,
+    "new_cpp_targeted_total": 3,
+    "new_python_targeted_passed": 15,
+    "new_python_targeted_total": 15,
+    "grand_total_passed": 236,
+    "grand_total_executed": 236,
+    "grand_total_failed": 0,
+    "grand_total_skipped": 0,
+    "all_passed": true
+  },
+  "suites": [
+    {
+      "id": "post_fix_ctest",
+      "command": "E:\\js.bsic\\Lib\\site-packages\\cmake\\data\\bin\\ctest.exe --test-dir build --output-on-failure",
+      "exit_code": 0,
+      "passed": 89,
+      "total": 89,
+      "failed": 0,
+      "skipped": 0,
+      "log_path": "Complete_1\\results\\logs\\post_fix_ctest.log"
+    },
+    {
+      "id": "post_fix_pytest",
+      "command": "E:\\js.bsic\\python.exe -m pytest tests/unit tests/integration tests/compatibility -v -ra",
+      "exit_code": 0,
+      "passed": 121,
+      "total": 121,
+      "failed": 0,
+      "skipped": 0,
+      "duration_sec": 80.71,
+      "log_path": "Complete_1\\results\\logs\\post_fix_pytest.log"
+    },
+    {
+      "id": "post_fix_smollm2_135m_logits",
+      "command": "E:\\js.bsic\\python.exe tests\\compare_smollm2_logits.py",
+      "exit_code": 0,
+      "passed": 1,
+      "total": 1,
+      "metrics": {
+        "max_abs_error": 0.0003383159637451172,
+        "mean_abs_error": 4.0003917092690244e-05,
+        "top5_ids": [260, 7042, 3807, 1217, 253],
+        "top5_exact_match": true
+      },
+      "log_path": "Complete_1\\results\\logs\\post_fix_smollm2_135m_logits.log"
+    },
+    {
+      "id": "post_fix_cli_smoke",
+      "exit_code": 0,
+      "passed": 7,
+      "total": 7,
+      "failed": 0,
+      "log_path": "Complete_1\\results\\logs\\post_fix_cli_smoke.log"
+    },
+    {
+      "id": "post_fix_cpp_targeted",
+      "command": "g++ -std=c++20 -O2 -I. Complete_1\\tests\\verify_cpp_fixes.cpp build\\libaurel_runtime.a build\\libaurel_loaders.a build\\libaurel_core.a -lpsapi -o build\\verify_cpp_fixes.exe; .\\build\\verify_cpp_fixes.exe",
+      "exit_code": 0,
+      "passed": 3,
+      "total": 3,
+      "failed": 0,
+      "checks": [
+        "CPP DEF-005 0-D scalar Safetensors get_tensor & quantized 0-D rejection",
+        "CPP DEF-001 unlimited limits & DEF-002 raw vs finalized UTF-8 decode",
+        "CPP CR-MAJ-002 path containment"
+      ],
+      "log_path": "Complete_1\\results\\logs\\post_fix_cpp_targeted.log"
+    },
+    {
+      "id": "post_fix_python_targeted",
+      "command": "E:\\js.bsic\\python.exe Complete_1\\tests\\verify_post_audit_fixes.py",
+      "exit_code": 0,
+      "passed": 15,
+      "total": 15,
+      "failed": 0,
+      "detailed_results_json": "Complete_1\\results\\regression\\post_fix_targeted_tests.json",
+      "log_path": "Complete_1\\results\\logs\\post_fix_targeted_tests.log"
+    }
+  ],
+  "remediated_defects": [
+    {
+      "id": "DEF-001",
+      "severity": "HIGH",
+      "source": "Audit Phase II + CodeRabbit Pre-Fix",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/tokenizer.cpp"]
+    },
+    {
+      "id": "DEF-002",
+      "severity": "HIGH",
+      "source": "Audit Phase II/V + CodeRabbit Pre-Fix",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/tokenizer.hpp", "engine/runtime/tokenizer.cpp", "engine/runtime/inference_engine.cpp", "engine/bindings/aurel_pybind.cpp"]
+    },
+    {
+      "id": "DEF-005",
+      "severity": "MEDIUM",
+      "source": "Audit Phase II",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/core/error.hpp", "engine/core/dtype.hpp", "engine/loaders/tensor_registry.cpp"]
+    },
+    {
+      "id": "DEF-010",
+      "severity": "MEDIUM",
+      "source": "Audit Phase II/V",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/inference_engine.cpp"]
+    },
+    {
+      "id": "DEF-011",
+      "severity": "MEDIUM",
+      "source": "Audit Phase II + CodeRabbit Pre-Fix",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/inference_engine.cpp"]
+    },
+    {
+      "id": "DEF-013",
+      "severity": "MEDIUM",
+      "source": "Audit Phase II/V",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/bindings/aurel_pybind.cpp", "python/aurel/tensor.py"]
+    },
+    {
+      "id": "DEF-022",
+      "severity": "LOW",
+      "source": "Audit Phase II/V",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["python/aurel/engine.py"]
+    },
+    {
+      "id": "DEF-024",
+      "severity": "LOW",
+      "source": "Audit Phase II + CodeRabbit Pre-Fix",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/loaders/config.cpp"]
+    },
+    {
+      "id": "CR-MAJ-001",
+      "severity": "MAJOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (engine/loaders/gguf/gguf_loader.cpp:761-763)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/loaders/gguf/gguf_loader.cpp", "engine/loaders/config.cpp"]
+    },
+    {
+      "id": "CR-MAJ-002",
+      "severity": "MAJOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (engine/loaders/config.cpp:267-268)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/loaders/config.cpp"]
+    },
+    {
+      "id": "CR-MAJ-003",
+      "severity": "MAJOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (python/aurel/importers/pytorch_importer.py:695)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["python/aurel/importers/pytorch_importer.py"]
+    },
+    {
+      "id": "CR-MIN-001",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (engine/runtime/inference_engine.cpp:1074-1075)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/inference_engine.cpp"]
+    },
+    {
+      "id": "CR-MIN-002",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (python/aurel/profiler.py:820-822)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["python/aurel/profiler.py"]
+    },
+    {
+      "id": "CR-MIN-003",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (python/aurel/profiler.py:849-850)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["python/aurel/profiler.py"]
+    },
+    {
+      "id": "CR-MIN-004",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (python/aurel/engine.py:790,813)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["python/aurel/engine.py"]
+    },
+    {
+      "id": "CR-MIN-005",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (engine/runtime/tokenizer.cpp:338)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/tokenizer.cpp"]
+    },
+    {
+      "id": "CR-MIN-006",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (engine/runtime/tokenizer.cpp:1520-1522)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/tokenizer.cpp"]
+    },
+    {
+      "id": "CR-MIN-007",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (engine/runtime/tokenizer.cpp:1873-1874,1937-1939)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/runtime/tokenizer.cpp"]
+    },
+    {
+      "id": "CR-MIN-008",
+      "severity": "MINOR (CodeRabbit)",
+      "source": "CodeRabbit Pre-Fix (engine/loaders/tensor_registry.cpp:165-169)",
+      "status": "FIXED_AND_VERIFIED",
+      "files": ["engine/loaders/gguf/gguf_loader.hpp", "engine/loaders/gguf/gguf_loader.cpp", "engine/loaders/tensor_registry.cpp"]
+    }
+  ],
+  "explicitly_deferred_items": [
+    {
+      "id": "DEF-003",
+      "severity": "HIGH",
+      "reason": "SmolLM2 tokenizer_config.json uses GPT2Tokenizer (no BOS prepending) and existing tests/compatibility/test_smollm2_generation_parity.py:254 explicitly asserts eng.encode(prompt, add_bos=True) omits BOS to match HF 80/80 parity. Deferred for explicit API design review (add_bos_token config + opt-in parameter) to preserve 100% SmolLM2 parity."
+    },
+    {
+      "id": "DEF-006",
+      "severity": "MEDIUM",
+      "reason": "Existing GTest tests/unit/test_loaders_security.cpp:993 explicitly asserts EXPECT_FALSE(vec_t.is_read_only()) for unaligned fallback copies. Per audit Rule 16 (preserve existing test scripts unmodified), marking unaligned fallback copies read-only is deferred until the test contract is updated in tandem."
+    }
+  ]
+}

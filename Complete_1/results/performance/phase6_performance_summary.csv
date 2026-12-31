@@ -1,0 +1,13 @@
+stage,model,engine,backend,disk_offloaded,case,prompt_tokens,generated_tokens,num_runs,load_ms,prefill_ms_median,prefill_tok_s_median,ttft_ms_median,decode_ms_median,decode_ms_per_tok_median,decode_tok_s_median,total_ms_median,overall_tok_s_median,current_rss_mb_median,peak_rss_mb_median,kv_cache_allocated_bytes
+aurel_1_7b_avx2,SmolLM2-1.7B,AUREL,cpu_avx2,False,short_5_gen16,5,16,3,468.3716,566.2746,8.8296,566.4476,5031.7755,314.486,3.1798,5658.733,2.8275,3503.309,3693.395,8257536
+aurel_1_7b_avx2,SmolLM2-1.7B,AUREL,cpu_avx2,False,medium_34_gen16,34,16,3,468.3716,765.8634,44.3943,766.0246,3557.5408,222.3463,4.4975,4319.4264,3.7042,3484.586,3693.395,19660800
+aurel_1_7b_scalar,SmolLM2-1.7B,AUREL,cpu_scalar,False,short_5_gen4,5,4,1,1213.8425,25156.5038,0.1988,25156.9213,21334.2453,5333.5613,0.1875,46491.4145,0.086,3459.09,3462.867,3538944
+hf_1_7b_fp32_offload,SmolLM2-1.7B,HuggingFace-Transformers,pytorch_cpu_fp32_eager_threads6,True,short_5_gen8,5,8,1,16026.6503,11997.5742,0.4168,11997.5742,74039.382,9254.9227,0.1081,86036.9756,0.093,2320.629,3623.23,4718592
+aurel_135m_avx2,SmolLM2-135M,AUREL,cpu_avx2,False,short_5_gen16,5,16,3,366.5513,30.7019,162.8564,30.9921,380.9081,23.8068,42.0049,411.6271,38.8701,401.559,403.219,967680
+aurel_135m_avx2,SmolLM2-135M,AUREL,cpu_avx2,False,medium_34_gen16,34,16,3,366.5513,53.3681,637.0847,53.4719,372.3268,23.2704,42.973,423.9828,37.7374,402.133,405.383,2304000
+aurel_135m_scalar,SmolLM2-135M,AUREL,cpu_scalar,False,short_5_gen16,5,16,3,195.922,546.2492,9.1533,546.4572,2015.706,125.9816,7.9377,2563.6367,6.2411,401.363,402.836,967680
+aurel_135m_scalar,SmolLM2-135M,AUREL,cpu_scalar,False,medium_34_gen16,34,16,3,195.922,3527.7236,9.6379,3527.9349,2033.9133,127.1196,7.8666,5562.5781,2.8764,401.703,404.824,2304000
+hf_135m_fp32,SmolLM2-135M,HuggingFace-Transformers,pytorch_cpu_fp32_eager_threads6,False,short_5_gen16,5,16,3,506.1009,77.7643,64.2969,77.7643,895.4296,55.9644,17.8685,975.5252,16.4014,965.441,1215.129,921600
+hf_135m_fp32,SmolLM2-135M,HuggingFace-Transformers,pytorch_cpu_fp32_eager_threads6,False,medium_34_gen16,34,16,3,506.1009,90.4707,375.8123,90.4707,917.7594,57.36,17.4338,1007.5254,15.8805,975.004,1215.129,2257920
+hf_135m_bf16,SmolLM2-135M,HuggingFace-Transformers,pytorch_cpu_bf16_eager_threads6,False,short_5_gen16,5,16,3,337.3535,86.423,57.855,86.423,691.6352,43.2272,23.1336,779.7237,20.5201,705.012,705.727,460800
+hf_135m_bf16,SmolLM2-135M,HuggingFace-Transformers,pytorch_cpu_bf16_eager_threads6,False,medium_34_gen16,34,16,3,337.3535,468.7154,72.5387,468.7154,723.7515,45.2345,22.107,1197.2149,13.3644,705.762,709.52,1128960

@@ -1,0 +1,40 @@
+﻿=== PYTEST INTEGRATION SUITE ===
+Timestamp: 2026-12-31T09:22:55.7647561+05:30
+Command: E:\js.bsic\python.exe -m pytest tests/integration -v -ra
+DurationSec: 4.619
+ExitCode: 0
+=== OUTPUT ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- E:\js.bsic\python.exe
+cachedir: .pytest_cache
+rootdir: D:\FunPlus\Desktop\Inference(Attention)
+configfile: pyproject.toml
+plugins: anyio-4.14.0
+collecting ... collected 15 items
+
+tests/integration/test_cli_sdk_http.py::test_python_cli_end_to_end PASSED [  6%]
+tests/integration/test_cli_sdk_http.py::test_native_cli_binary_if_built PASSED [ 13%]
+tests/integration/test_cli_sdk_http.py::test_python_sdk_and_model_manager PASSED [ 20%]
+tests/integration/test_cli_sdk_http.py::test_http_api_endpoints_and_sse_streaming PASSED [ 26%]
+tests/integration/test_cli_sdk_http.py::test_http_api_security_controls PASSED [ 33%]
+tests/integration/test_cli_sdk_http.py::test_http_chat_completions_empty_eos_returns_empty_string PASSED [ 40%]
+tests/integration/test_cli_sdk_http.py::test_python_concurrent_unload_and_reentrant_callback_safety PASSED [ 46%]
+tests/integration/test_cli_sdk_http.py::test_setup_py_marks_distribution_non_pure_when_native_ext_present PASSED [ 53%]
+tests/integration/test_cli_sdk_http.py::test_http_streaming_finish_reason_model_id_and_batch_cancel PASSED [ 60%]
+tests/integration/test_cli_sdk_http.py::test_pybind_params_snapshot_during_stream_cb_mutation_and_bounded_stream_queue PASSED [ 66%]
+tests/integration/test_cli_sdk_http.py::test_cli_sanitization_and_seed_validation_regressions PASSED [ 73%]
+tests/integration/test_cli_sdk_http.py::test_benchmark_runner_failure_notice_and_nonzero_exit PASSED [ 80%]
+tests/integration/test_cli_sdk_http.py::test_stream_generate_unload_mid_stream_full_queue_no_deadlock PASSED [ 86%]
+tests/integration/test_cli_sdk_http.py::test_stateful_streaming_ansi_sanitizer_python_and_native_cli PASSED [ 93%]
+tests/integration/test_cli_sdk_http.py::test_benchmark_runner_timeout_handling PASSED [100%]
+
+============================== warnings summary ===============================
+E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14
+  E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 15 passed, 1 warning in 3.68s ========================

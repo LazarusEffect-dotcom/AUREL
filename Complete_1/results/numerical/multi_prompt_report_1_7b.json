@@ -1,0 +1,146 @@
+{
+  "model": "SmolLM2-1.7B",
+  "comparison": "AUREL FP32 output vs Hugging Face BF16",
+  "prompt_count": 15,
+  "top1_matches": 14,
+  "average_top10_overlap": 9.866666666666667,
+  "average_cosine_similarity": 0.9999305306102055,
+  "average_mean_absolute_error": 0.041898040858116777,
+  "results": [
+    {
+      "prompt": "The capital of France is",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.21755123138427734,
+      "mean_abs_error": 0.027315577004931885,
+      "rmse": 0.03471351924537038,
+      "cosine_similarity": 0.9999392585920936
+    },
+    {
+      "prompt": "Water boils at 100 degrees Celsius because",
+      "top1_match": true,
+      "top10_overlap": 9,
+      "max_abs_error": 0.2415447235107422,
+      "mean_abs_error": 0.03525464386378493,
+      "rmse": 0.04374646641119593,
+      "cosine_similarity": 0.9999575751828489
+    },
+    {
+      "prompt": "If x = 12 and y = 8, then x + y equals",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.16437149047851562,
+      "mean_abs_error": 0.027229840440365177,
+      "rmse": 0.034001575491281875,
+      "cosine_similarity": 0.999936323385177
+    },
+    {
+      "prompt": "In Python, a function is defined using",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.2229156494140625,
+      "mean_abs_error": 0.03523016703214429,
+      "rmse": 0.044535121664647535,
+      "cosine_similarity": 0.999938888419885
+    },
+    {
+      "prompt": "A binary search algorithm works by",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.2556495666503906,
+      "mean_abs_error": 0.029022571803276758,
+      "rmse": 0.036638752869530625,
+      "cosine_similarity": 0.9999603996534149
+    },
+    {
+      "prompt": "All roses are flowers. Some flowers fade quickly. Therefore",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.17917919158935547,
+      "mean_abs_error": 0.030581453773568985,
+      "rmse": 0.03849058550625304,
+      "cosine_similarity": 0.9999719562243221
+    },
+    {
+      "prompt": "The Industrial Revolution began in",
+      "top1_match": true,
+      "top10_overlap": 9,
+      "max_abs_error": 0.22629547119140625,
+      "mean_abs_error": 0.029463199915577814,
+      "rmse": 0.03860731226749034,
+      "cosine_similarity": 0.9999269464627415
+    },
+    {
+      "prompt": "The longest river in Africa is",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.34084320068359375,
+      "mean_abs_error": 0.10068609564662741,
+      "rmse": 0.10875329807680796,
+      "cosine_similarity": 0.9996055271491974
+    },
+    {
+      "prompt": "Artificial intelligence is transforming the world because",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.28054237365722656,
+      "mean_abs_error": 0.037248724947858136,
+      "rmse": 0.047572739975912555,
+      "cosine_similarity": 0.999981700220682
+    },
+    {
+      "prompt": "Photosynthesis is the process by which",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.18573689460754395,
+      "mean_abs_error": 0.028861501662656035,
+      "rmse": 0.03682724289890736,
+      "cosine_similarity": 0.9999468014556163
+    },
+    {
+      "prompt": "I would like to learn computer science because",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.13321876525878906,
+      "mean_abs_error": 0.02353775743661875,
+      "rmse": 0.029254649256041376,
+      "cosine_similarity": 0.999991557533916
+    },
+    {
+      "prompt": "If every A is B and every B is C, then",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.24446392059326172,
+      "mean_abs_error": 0.04796931740747823,
+      "rmse": 0.057764823419124055,
+      "cosine_similarity": 0.9999336589596937
+    },
+    {
+      "prompt": "A computer system consists of hardware and software. Hardware includes the processor, memory, and storage. Software provides instructions that control the hardware. Together, these components",
+      "top1_match": false,
+      "top10_overlap": 10,
+      "max_abs_error": 0.2745342254638672,
+      "mean_abs_error": 0.06037964510081414,
+      "rmse": 0.069034644597604,
+      "cosine_similarity": 0.999969791347415
+    },
+    {
+      "prompt": "Machine learning is a branch of artificial intelligence. It uses data to identify patterns and improve predictions. A model is trained using examples and then evaluated on unseen data. This approach",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.2133159637451172,
+      "mean_abs_error": 0.051847560125073265,
+      "rmse": 0.06018520046100241,
+      "cosine_similarity": 0.9999850920706345
+    },
+    {
+      "prompt": "An operating system manages the resources of a computer. It coordinates processes, memory, files, and devices. Applications rely on the operating system to access these resources safely.",
+      "top1_match": true,
+      "top10_overlap": 10,
+      "max_abs_error": 0.32543087005615234,
+      "mean_abs_error": 0.06384255671097587,
+      "rmse": 0.07685218718537214,
+      "cosine_similarity": 0.9999124824954466
+    }
+  ]
+}

@@ -1,0 +1,383 @@
+================================================================================
+1. REPORT TITLE
+================================================================================
+
+AUREL (Autonomous Universal Runtime & Execution Layer)
+POST-OPTIMIZATION VERIFICATION, BENCHMARK & TECHNICAL AUDIT REPORT
+
+Project Root : D:\FunPlus\Desktop\Inference(Attention)
+Baseline Ref : D:\FunPlus\Desktop\Inference(Attention)\audit\AUREL_COMPREHENSIVE_TEST_REPORT.txt
+Campaign     : 4-Agent Optimization & Post-Optimization Audit Campaign:
+               - Opt Agent 1: Last-Token Prefill Engineer
+               - Opt Agent 2: AVX2 Blocked MT GEMM Engineer
+               - Opt Agent 3: Tiled Attention Alloc Engineer
+               - Opt Agent 4: Post-Opt Verifier & CodeRabbit Auditor
+Engine Rule  : Pure C++20 / Python independent inference runtime — ZERO
+               third-party inference engines, BLAS, OpenMP, Eigen, or oneDNN.
+
+================================================================================
+2. DATE AND TIME
+================================================================================
+
+Report Generated      : 2026-12-29 18:36:00 +05:30
+Optimization Campaign : 2026-12-29 17:48:00 +05:30 to 18:34:00 +05:30
+Baseline Matrix Ref   : benchmarks\results\smollm2_profile_matrix_cpu_{scalar,avx2}.json
+Post-Opt Matrix Ref   : benchmarks\results\smollm2_post_opt_matrix_cpu_{scalar,avx2}.json
+
+================================================================================
+3. SUMMARY OF IMPLEMENTED OPTIMIZATIONS (3 PARALLEL AGENTS, DISJOINT FILES)
+================================================================================
+
+Optimization #1 — Last-Token-Only lm_head Projection During Autoregressive Prefill
+  Owner : Optimization Agent 1 ("Last-Token Prefill Engineer")
+  Files : engine/architectures/architecture.hpp
+          engine/architectures/transformer_layers.{hpp,cpp}
+          engine/architectures/{llama,qwen,charlatan}.{hpp,cpp}
+          engine/runtime/inference_engine.cpp
+          tests/unit/test_profiler.cpp
+  Change: Added optional trailing `bool last_token_only = false` to
+          ModelArchitecture::forward(...) and run_decoder_forward(...).
+          When `last_token_only && seq_len > 1`, slices `hidden` to its final
+          row (`hidden.slice(0, seq_len - 1, seq_len)`) before final_norm and
+          lm_head, validating `[1, vocab_size]` logits while still committing
+          `start_pos + seq_len` into KVCache and profiling all `seq_len`
+          tokens. Enabled during autoregressive prefill in
+          generate_tokens_with_state and generate_batch; preserved default
+          `false` for forward_logits() and profile_forward_logits() so full
+          `[seq_len, vocab_size]` outputs remain bit-for-bit intact.
+          Added unit test: ProfilerTest.LastTokenOnlyPrefillMatchesFullLogitsAndReducesTempMemory.
+
+Optimization #2 — Blocked Multi-Threaded AVX2+FMA GEMM + SIMD Default Backend
+  Owner : Optimization Agent 2 ("AVX2 Blocked MT GEMM Engineer")
+  Files : engine/backends/backend.hpp
+          engine/backends/dispatch.cpp
+          engine/backends/cpu/avx2_backend.{hpp,cpp}
+          tests/unit/test_backends_quant.cpp
+  Change:
+    - Added Windows-DLL-safe persistent C++20 std::thread CpuThreadPool
+      (process-lifetime singleton avoiding DllMain loader-lock deadlock on
+      Python exit; defaults to 6 threads on 6C/12T CPUs or AUREL_NUM_THREADS;
+      inline fallback on recursion or concurrent external callers).
+    - Implemented MT=32 cache-tiled, MB=4 x NB=2 register-blocked prefill and
+      MB=1 x NB=4 decode AVX2+FMA linear kernels across FP32, FP16, BF16, and
+      INT8, plus blocked multi-threaded Q8_0/Q4_0 matmul_quantized and 2D/3D
+      matmul (gated at >= 131,072 MACs so small ops incur zero thread overhead).
+    - Added two non-allocating virtual FP32 attention tile micro-kernels on
+      Backend (attention_tile_scores_f32 and attention_tile_pv_accum_f32) with
+      scalar defaults and AVX2+FMA overrides (including an 8-YMM single-pass
+      head_dim==64 decode PV path).
+    - Updated BackendRegistry::BackendRegistry() to default to CpuAvx2 when
+      AVX2+FMA+F16C are verified via CPUID+XCR0 (preserving CpuScalar as the
+      exact scalar numerical reference).
+    - Added unit test: BackendEquivalenceTest.Avx2BlockedMultiThreadedLinearAndAttentionMicrokernels.
+
+Optimization #3 — Zero-Heap-Churn Hoisted Scratch Reuse in attention_tiled
+  Owner : Optimization Agent 3 ("Tiled Attention Alloc Engineer")
+  Files : engine/operators/attention.cpp
+  Change: Left attention_naive untouched as reference. Hoisted o_acc_buf,
+          m_buf, q_tile_buf, s_tile_buf, and p_tile_buf once before the
+          (h, q_start, kv_start) loops from MemoryPool::global_scratch_pool().
+          Eliminated all per-tile k_tile/v_tile allocations, K/V std::memcpy
+          packing loops, and per-tile raw-heap s_tile/pv_prod allocations,
+          dispatching strided K/V directly to be.attention_tile_scores_f32 and
+          be.attention_tile_pv_accum_f32 (preserving exact causal valid_cols
+          future-V NaN/Inf isolation and double-precision online softmax).
+
+================================================================================
+4. POST-OPTIMIZATION BUILD & DLL VERIFICATION
+================================================================================
+
+Command   : cmake --build .\build --parallel 2
+Exit Code : 0  |  Duration: 1m 1s  |  Targets: 32/32 compiled & linked
+Warnings  : 0 compiler warnings, 0 errors
+            (under -Wall -Wextra -Wpedantic -Wconversion -Wno-sign-conversion)
+Status    : PASS
+
+Native Extension DLL Check (`objdump -p python\aurel\_aurel_native.cp313-win_amd64.pyd`):
+  Exit Code : 0
+  Imports   : KERNEL32.dll, 12x api-ms-win-crt-*-l1-1-0.dll, python313.dll,
+              libwinpthread-1.dll (unchanged from baseline; static libgcc /
+              libstdc++ intact; baseline [M-4] dynamic libwinpthread-1.dll
+              packaging warning still applies as out-of-scope for Opt 1-3).
+  DLL Unload: Verified clean immediate Python process exit across pytest, CLI,
+              regression, and isolated subprocess runs (zero DllMain hang).
+
+================================================================================
+5. POST-OPTIMIZATION C++ & PYTHON AUTOMATED TEST RESULTS
+================================================================================
+
+A. C++ Automated Tests (CTest / GTest)
+   Discovery : ctest --test-dir .\build -N -> Exit Code 0 -> 89 tests (87 + 2 new)
+   Execution : ctest --test-dir .\build --output-on-failure
+   Exit Code : 0  |  Result: 89/89 PASSED (100%)  |  Duration: 34.88 s (vs 38.26 s baseline)
+   Status    : PASS
+   Key Tests :
+     - #15 BackendEquivalenceTest.Avx2BlockedMultiThreadedLinearAndAttentionMicrokernels : 0.24 s (PASS)
+     - #74 RuntimeHardeningRegressionTest.RealSmolLM2PhaseCFullVsCachedMultiTileEquivalence : 31.64 s (PASS)
+     - #89 ProfilerTest.LastTokenOnlyPrefillMatchesFullLogitsAndReducesTempMemory : 0.02 s (PASS)
+
+B. Python SDK Automated Tests (pytest)
+   Command   : $env:PYTHONPATH = "$PWD\python;$PWD"; & "E:/js.bsic/python.exe" -m pytest -v
+   Exit Code : 0  |  Result: 121 passed, 0 failed, 0 skipped, 1 third-party warning
+   Duration  : 74.91 s (vs 108.87 s baseline — 1.45x faster pytest suite!)
+   Status    : PASS (1 third-party anyio-4.14.0 PytestRemovedIn10Warning)
+   Breakdown : test_arch_pytorch_ref (30), test_smollm2_generation_parity (4),
+               test_cli_sdk_http (15), test_profiler (5), test_python_reference (29),
+               test_pytorch_importer (15), test_tokenizer_hf_reference (23).
+
+================================================================================
+6. NUMERICAL & GENERATION PARITY VERIFICATION (Models\SmolLM2-135M)
+================================================================================
+
+A. Extended SmolLM2-135M Regression (`tests\extended_smollm2_regression.py`, cpu_scalar vs HF float32)
+   Exit Code : 0  |  Duration: 5m 31s  |  Result: 12/12 PASSED (PASS)
+   - Generation length parity (P=5; G=32, 64, 128, 256): 4/4 EXACT token sequence match
+   - Long-context generation parity (G=16; exact token match on all 3):
+       P=128 : 14,899.07 ms (vs 18,423.41 ms baseline -> -19.1%) — PASS
+       P=256 : 27,970.14 ms (vs 35,065.17 ms baseline -> -20.2%) — PASS
+       P=480 : 51,599.35 ms (vs 64,705.51 ms baseline -> -20.3%) — PASS
+   - Full-sequence logit parity (last token, tol <= 0.005):
+       P=5   : max_abs=4.005e-5, mean_abs=6.73e-6,  argmax 260==260   — PASS
+       P=128 : max_abs=4.721e-5, mean_abs=7.46e-6,  argmax 30==30     — PASS
+       P=256 : max_abs=9.298e-5, mean_abs=3.541e-5, argmax 1096==1096 — PASS
+       P=480 : max_abs=8.583e-5, mean_abs=3.720e-5, argmax 1096==1096 — PASS
+   - Deterministic reproducibility (G=32): EXACT match — PASS.
+
+B. Sequential Dual-Backend Parity vs HF torch.float32 (`cpu_scalar` AND `cpu_avx2`)
+   Exit Code : 0  |  Overall: PASS (100% EXACT token & top-5 parity)
+
+   Full-Sequence forward_logits ([seq_len, 49152]):
+   Prompt  Pair                   max_abs    mean_abs   l2_rel     cosine_sim      All-Pos Argmax  Last Top-5
+   ----------------------------------------------------------------------------------------------------------
+   P=5     HF vs cpu_scalar       3.383e-4   4.000e-5   1.068e-5   0.999999999951  EXACT           EXACT
+   P=5     HF vs cpu_avx2         1.354e-4   9.524e-6   2.442e-6   0.999999999997  EXACT           EXACT
+   P=5     cpu_scalar vs cpu_avx2 3.734e-4   4.598e-5   1.262e-5   0.999999999932  EXACT           EXACT
+   P=128   HF vs cpu_scalar       3.684e-4   1.710e-5   3.407e-6   0.999999999994  EXACT           EXACT
+   P=128   HF vs cpu_avx2         2.298e-4   7.446e-6   1.543e-6   0.999999999999  EXACT           EXACT
+   P=128   cpu_scalar vs cpu_avx2 3.510e-4   1.664e-5   3.023e-6   0.999999999996  EXACT           EXACT
+   (Last-token slice [49152]: HF vs cpu_avx2 max_abs=2.193e-5 at P=5, 2.766e-5 at P=128.)
+
+   Greedy Autoregressive Token-ID Parity vs HF torch.float32:
+   Case         HF float32 (ms)  AUREL scalar (ms / t/s)    AUREL avx2 (ms / t/s)   AVX2 vs HF    Token Parity
+   ------------------------------------------------------------------------------------------------------------
+   P=5,  G=32   1,708.28         4,667.24 (7.74 tok/s)        785.17 (42.20 tok/s)  2.18x faster  100% EXACT
+   P=128,G=16     978.86        15,321.95 (7.80 tok/s)        573.15 (41.83 tok/s)  1.71x faster  100% EXACT
+   P=480,G=16   1,438.77        53,609.21 (7.42 tok/s)      1,359.41 (38.03 tok/s)  1.06x faster  100% EXACT
+
+================================================================================
+7. BEFORE-VS-AFTER PERFORMANCE BENCHMARK RESULTS
+================================================================================
+
+A. Native C++ Microbenchmarks (`.\build\aurel_bench.exe --json`, EC=0 -> PASS)
+   Benchmark              Baseline AVX2        Post-Opt AVX2         Delta / Speedup
+   ---------------------------------------------------------------------------------
+   Matmul 256x256         0.9873 ms (33.98 GF) 0.1644 ms (204.10 GF) 6.01x faster (15.07x vs scalar)
+   Matmul 512x512         7.8784 ms (34.07 GF) 1.3079 ms (205.24 GF) 6.02x faster (15.25x vs scalar)
+   Attention seq=128      0.5822 ms (1.97x)    0.3847 ms (3.02x)     1.51x faster
+   Attention seq=256      1.9709 ms (2.29x)    1.3735 ms (3.29x)     1.43x faster
+   Synth Transformer      2.2866 ms (11457t/s) 1.7836 ms (17359 t/s) 1.52x tok/s
+   (Note: Tiny M=64x512x128 single-shot linear microbench incurs thread wake
+    latency on FP32/FP16 [0.047->0.200ms] while full-model SmolLM2 linear ops
+    achieve 9.4x-12.3x speedup due to larger dimensions & hot thread pool.)
+
+B. Full SmolLM2-135M Matrix — Same-Backend `cpu_avx2` (Baseline vs Post-Opt)
+   Source: benchmarks\results\smollm2_profile_matrix_cpu_avx2.json vs
+           benchmarks\results\smollm2_post_opt_matrix_cpu_avx2.json
+   Conditions: context=512, ignore_eos=True, seed=42, exact schema parity (True)
+
+   Cell      Base Total  Post Total  Tot Spd  Base Pre   Post Pre  Pre Spd  Base Dec  Post Dec  Dec Spd  Dec tok/s
+   --------------------------------------------------------------------------------------------------------------------
+   P5/G16      637.51 ms   449.05 ms   1.42x   180.35 ms  54.59 ms   3.30x   457.15 ms 394.45 ms  1.16x  35.00 -> 40.56
+   P5/G32    1,017.50 ms   786.22 ms   1.29x   107.96 ms  25.78 ms   4.19x   909.54 ms 760.42 ms  1.20x  35.18 -> 42.08
+   P128/G16  2,987.15 ms   545.17 ms   5.48x 2,461.63 ms 175.32 ms  14.04x   525.49 ms 369.84 ms  1.42x  30.45 -> 43.26
+   P128/G32  3,385.28 ms 1,007.36 ms   3.36x 2,372.65 ms 176.25 ms  13.46x 1,012.61 ms 831.09 ms  1.22x  31.60 -> 38.50
+   P256/G16  5,437.42 ms   810.68 ms   6.71x 4,814.11 ms 413.59 ms  11.64x   623.30 ms 397.08 ms  1.57x  25.67 -> 40.29
+   P256/G32  6,035.66 ms 1,272.87 ms   4.74x 4,843.23 ms 433.39 ms  11.18x 1,192.42 ms 839.47 ms  1.42x  26.84 -> 38.12
+   P480/G16  9,891.53 ms 1,399.01 ms   7.07x 9,226.38 ms 961.76 ms   9.59x   665.14 ms 437.24 ms  1.52x  24.05 -> 36.59
+   P480/G32 10,756.65 ms 1,782.58 ms   6.03x 9,369.77 ms 915.81 ms  10.23x 1,386.87 ms 866.75 ms  1.60x  23.07 -> 36.92
+
+C. Full SmolLM2-135M Matrix — Same-Backend `cpu_scalar` (Baseline vs Post-Opt)
+   Source: benchmarks\results\smollm2_profile_matrix_cpu_scalar.json vs
+           benchmarks\results\smollm2_post_opt_matrix_cpu_scalar.json
+
+   Cell      Base Total   Post Total   Tot Spd  Base Pre    Post Pre    Pre Spd  Base Dec   Post Dec   Dec Spd
+   -------------------------------------------------------------------------------------------------------------
+   P5/G16     2,826.82 ms  2,640.07 ms   1.07x    719.81 ms   607.24 ms   1.19x  2,106.99ms 2,032.81ms   1.04x
+   P5/G32     5,234.80 ms  4,861.63 ms   1.08x    679.40 ms   541.06 ms   1.26x  4,555.38ms 4,320.56ms   1.05x
+   P128/G16  19,677.01 ms 15,485.96 ms   1.27x 17,484.59 ms 13,447.99ms   1.30x  2,192.41ms 2,037.96ms   1.08x
+   P128/G32  21,647.16 ms 17,438.59 ms   1.24x 17,197.40 ms 13,223.89ms   1.30x  4,449.75ms 4,214.69ms   1.06x
+   P256/G16  36,795.54 ms 28,934.33 ms   1.27x 34,593.50 ms 26,870.89ms   1.29x  2,202.01ms 2,063.43ms   1.07x
+   P256/G32  38,761.15 ms 31,005.15 ms   1.25x 34,277.34 ms 26,692.64ms   1.28x  4,483.79ms 4,312.49ms   1.04x
+   P480/G16  68,583.76 ms 53,238.55 ms   1.29x 66,244.82 ms 51,073.71ms   1.30x  2,338.91ms 2,164.83ms   1.08x
+   P480/G32  70,369.41 ms 55,041.73 ms   1.28x 65,437.70 ms 50,577.98ms   1.29x  4,931.70ms 4,463.75ms   1.10x
+
+D. End-to-End Default Backend Shift (`baseline default cpu_scalar` -> `post-opt default cpu_avx2`)
+   Cell      Baseline Default  Post-Opt Default  Total Speedup  Prefill Speedup  Decode Speedup
+   --------------------------------------------------------------------------------------------
+   P5/G16     2,826.82 ms         449.05 ms         6.30x          13.19x           5.34x
+   P5/G32     5,234.80 ms         786.22 ms         6.66x          26.35x           5.99x
+   P128/G16  19,677.01 ms         545.17 ms        36.09x          99.73x           5.93x
+   P128/G32  21,647.16 ms       1,007.36 ms        21.49x          97.57x           5.35x
+   P256/G16  36,795.54 ms         810.68 ms        45.39x          83.64x           5.55x
+   P256/G32  38,761.15 ms       1,272.87 ms        30.45x          79.09x           5.34x
+   P480/G16  68,583.76 ms       1,399.01 ms        49.02x          68.88x           5.35x
+   P480/G32  70,369.41 ms       1,782.58 ms        39.48x          71.45x           5.69x
+
+E. Operator-Level Attribution (`cpu_avx2` Baseline -> Post-Opt)
+   - P=128, G=16 prefill:
+       lm_head      : 1,137.37 ms ->   6.72 ms  (169.2x faster)
+       mlp          :   945.22 ms ->  89.60 ms  ( 10.55x faster)
+       attn_qkv     :   187.29 ms ->  15.19 ms  ( 12.33x faster)
+       attn_o_proj  :   112.29 ms ->   9.80 ms  ( 11.46x faster)
+       attn_kernel  :    54.03 ms ->  30.90 ms  (  1.75x faster)
+     decode:
+       attn_kernel  :    80.57 ms ->  17.46 ms  (  4.62x faster)
+   - P=480, G=16 prefill:
+       lm_head      : 4,026.18 ms ->   6.91 ms  (582.8x faster)
+       mlp          : 3,423.73 ms -> 365.46 ms  (  9.37x faster)
+       attn_qkv     :   685.99 ms ->  64.38 ms  ( 10.66x faster)
+       attn_o_proj  :   413.41 ms ->  35.29 ms  ( 11.71x faster)
+       attn_kernel  :   549.95 ms -> 365.83 ms  (  1.50x faster)
+     decode:
+       attn_kernel  :   232.30 ms ->  65.84 ms  (  3.53x faster)
+
+   Honest Nuance (Trade-Off Documented):
+     On cpu_scalar prefill at P=128..480, attention_kernel is 5-11% slower
+     (185.31 -> 199.16 ms at P128; 2,065.44 -> 2,167.91 ms at P480) because
+     direct strided scalar dot loops lack dense packed cache blocking, while
+     cpu_scalar decode attention_kernel is 1.80x-3.36x faster (303.42 ->
+     168.69 ms at P480/G16) and cpu_avx2 attention_kernel is faster on BOTH
+     prefill (1.50x-4.01x) and decode (3.53x-5.08x).
+
+F. Fresh Controlled Isolated-Subprocess Statistics (1 warmup + 3 measured runs, EC=0)
+   Case             Total ms (mean / med / min / max / sd)      Prefill ms (sd)  Decode ms (sd)  Decode tok/s (sd)  Peak RSS
+   --------------------------------------------------------------------------------------------------------------------------
+   cpu_avx2 P5/G16    382.47 / 383.83 / 372.83 / 390.75 ( 9.04)  52.49 ( 1.05)    329.96 ( 8.10)  48.51 (1.20)      396.28 MiB
+   cpu_avx2 P128/G16  545.21 / 546.22 / 541.40 / 548.01 ( 3.42) 206.39 ( 4.33)    338.81 ( 0.94)  47.22 (0.13)      405.97 MiB
+   cpu_avx2 P480/G16 1270.67 /1261.64 /1251.74 /1298.62 (24.71) 876.98 (10.72)    393.67 (14.32)  40.68 (1.46)      432.68 MiB
+   cpu_scalar P5/G16 2572.43 /2571.02 /2564.90 /2581.36 ( 8.32) 585.30 ( 7.11)   1987.11 ( 1.42)   8.05 (0.01)      396.16 MiB
+   (All 4 isolated cases: 7,744 temp allocs, 0 B max unfreed.)
+
+================================================================================
+8. BEFORE-VS-AFTER MEMORY & ALLOCATION DIAGNOSTICS
+================================================================================
+
+Highlight Cell: P=480, G=32 (`cpu_avx2`, context=512):
+  Metric                        Baseline        Post-Opt        Reduction
+  ---------------------------------------------------------------------------
+  Peak Live Temp Tensor Bytes    91.06 MiB       16.53 MiB      -81.8%
+  Peak Process RSS              512.92 MiB      437.89 MiB      -75.03 MiB
+  Total Temp Tensor Allocs      166,689          15,488         -90.7%
+    - Prefill Temp Allocs        17,764             484         -97.3%
+    - Decode Temp Allocs        148,925          15,004         -89.9%
+  Total Temp Tensor Bytes     1,063.88 MiB      703.33 MiB      -33.9%
+  Scratch Pool Allocs           242,490           4,800         -98.0%
+  Scratch Pool Hit Rate         100.0%          100.0%          (4800/0 misses)
+  Unfreed Temporary Bytes           0 B             0 B         Zero leak
+
+5-Repeat Memory Growth Stability (P=128, G=16):
+  - cpu_avx2   : Mean latency 2,919.72 -> 578.27 ms (5.05x); Peak RSS 512.92 ->
+                 437.89 MiB; total RSS growth 1.01 MiB; steady-state RSS growth
+                 1.04 MiB; max unfreed = 0 B.
+  - cpu_scalar : Mean latency 19,301.63 -> 15,294.33 ms (1.26x); Peak RSS
+                 512.80 -> 437.61 MiB; total RSS growth 0.83 MiB; steady-state
+                 RSS growth 1.07 MiB; max unfreed = 0 B.
+
+================================================================================
+9. POST-OPTIMIZATION CLI & LIVE LOCAL HTTP SERVER VERIFICATION
+================================================================================
+
+  - Python CLI `capabilities` (EC=0) : default_backend = CpuAvx2 -> PASS
+  - Native CLI `capabilities` (EC=0) : Default Backend = cpu_avx2 -> PASS
+  - Python CLI `run ... --backend auto` (EC=0) : prefill 50.64 ms, decode 319.20 ms (50.13 tok/s), exact text -> PASS
+  - Native CLI `run ... --backend auto` (EC=0) : prefill 51.16 ms, decode 319.09 ms (50.14 tok/s), exact text -> PASS
+  - Python CLI `profile ... --backend auto --json` (EC=0) : backend=cpu_avx2, total 379.35 ms, 48.77 tok/s, unfreed=0 -> PASS
+  - Live Local HTTP Server (`127.0.0.1:18767`, `--backend auto --max-context 256 --max-concurrent 4`, EC=0):
+      * GET /health          -> HTTP 200, backend="CpuAvx2" -> PASS
+      * POST /v1/completions -> HTTP 200, 401.71 ms, exact text -> PASS
+      * POST /v1/completions (SSE stream) -> HTTP 200, 394.19 ms, 16 chunks + [DONE], exact text -> PASS
+      * 2 Concurrent POST /v1/completions -> HTTP 200 & 200 (702.67 ms & 714.52 ms, exact text, CpuThreadPool concurrent-caller safety confirmed!) -> PASS
+      * GET /metrics         -> HTTP 200, requests_total=4, failed=0, active=0, memory_pool.current_in_use_bytes=0, 9588 hits / 12 misses (99.88%) -> PASS
+      * Clean Shutdown       -> port_listening_after_shutdown=false -> PASS
+
+================================================================================
+10. POST-OPTIMIZATION CODERABBIT CLI AUDIT (`engine/`, v0.9.8)
+================================================================================
+
+Command   : & 'C:\Users\maina\AppData\Local\Programs\coderabbit\coderabbit.exe'
+            review --agent --uncommitted --include-untracked --fresh --dir engine
+Exit Code : 0  |  Duration: 8m 14s  |  Files Reviewed: 56
+Findings  : 16 verified (4 major, 12 minor) + 16 unverified
+
+A. Findings Affecting New Optimization Code (Independently Cross-Checked):
+   1. [MAJOR — NEW OPTIMIZATION CODE — CONFIRMED]
+      `F01`: engine/backends/cpu/avx2_backend.cpp:898, 1131
+      Issue: `linear_dense_avx2(...) noexcept` and `matmul_quant_avx2(...) noexcept`
+      call `global_thread_pool()`, which performs first-time `new CpuThreadPool()`
+      and `workers_.reserve(target - 1)`. While `std::thread` construction failure
+      is caught inside `CpuThreadPool()`, a `std::bad_alloc` on first initialization
+      would cross a `noexcept` boundary and call `std::terminate()`.
+      Impact: Non-blocking under normal operation; genuine C++ exception-safety
+      defect under extreme OOM during first parallel call.
+      Recommended Fix: Remove `noexcept` from `linear_dense_avx2` and
+      `matmul_quant_avx2` (keeping worker micro-kernels `noexcept`) or wrap
+      `global_thread_pool()` initialization in a `try/catch` that falls back to
+      serial execution.
+
+   2. [MINOR — PRE-EXISTING LOGIC CARRIED OVER IN OPT #3 — CONFIRMED]
+      `F06`: engine/operators/attention.cpp:242
+      Issue: FP32 `q_src[dim] * d.scale` pre-scale can overflow on adversarial
+      `scale_override > 1` with extreme `q=1e38, k=1e-38` (same as baseline [L-8];
+      does not affect standard `1/sqrt(head_dim)` transformer attention).
+
+   3. [UNVERIFIED FINDINGS TOUCHING OPT CODE — ALL REFUTED]:
+      - `U03` (backend.hpp:71-112 / transformer_layers.cpp:215-216): REFUTED
+        (validate_attention_inputs enforces DeviceType::CPU before tile calls).
+      - `U04` (transformer_layers.cpp:379): REFUTED (KVCache::update never
+        mutates seq_lens_; commit happens atomically after forward succeeds).
+      - `U01` (llama/qwen/charlatan tied lm_head rejection): REFUTED / DESIGN-INTENTIONAL.
+
+B. Remaining CodeRabbit Findings (All Pre-Existing Outside Optimization Scope):
+   - Major (3): `F02` cuda_backend.cpp:289-290 (quantized bias), `F03`
+     profiler.cpp:161 (macOS ::task_info shadow), `F16` unicode_tables.hpp:299.
+   - Minor (11): `F04`, `F05`, `F07`, `F08`, `F09`, `F10`, `F11`, `F12`, `F13`,
+     `F14`, `F15` (all pre-existing in gguf_loader, mmap_file, inference_engine
+     cancellation/streaming, and tokenizer).
+
+================================================================================
+11. POST-OPTIMIZATION HEALTH & READINESS ASSESSMENT
+================================================================================
+
+  Total Automated Checks Executed : 240+ (89 C++ CTest + 121 Python pytest +
+                                    12 extended SmolLM2 regression + 6 dual-backend
+                                    parity/generation checks + 5 CLI checks +
+                                    6 live HTTP server checks + 1 native bench +
+                                    2 full 8-cell profiling matrices + 4 controlled
+                                    isolated statistical benchmarks)
+  Total Passed                    : 100% (0 test failures, 0 compiler warnings)
+  Total Failed                    : 0
+  New Actionable Defect Found     : 1 (CodeRabbit `F01` [major] OOM `noexcept`
+                                    in avx2_backend.cpp:898,1131 — trivial 2-line fix)
+
+  Remaining Top Bottlenecks After Optimizations 1–3 (At P=480, G=16 on cpu_avx2):
+    1. Prefill attention_kernel (365.83 ms, 38.0% of prefill) and MLP linear
+       (365.46 ms, 38.0% of prefill): parallelizing attention_tiled across heads
+       during long-context prefill (q_len >= 32) is now the highest-ROI next
+       prefill optimization (expected ~3-4x reduction in prefill attention).
+    2. Decode MLP + lm_head memory bandwidth (338-394 ms for 16 tokens, 40-48 tok/s):
+       weight quantization (Q8_0/Q4_0) and keeping token_embeddings/lm_head in
+       native BF16 instead of promoting 108 MiB to FP32 will reduce decode DRAM
+       traffic by ~2x.
+
+  Overall Post-Optimization Verdict:
+    PERFORMANCE & NUMERICAL TARGETS ACHIEVED — All three recommended optimizations
+    delivered massive verified speedups (up to 49.02x default end-to-end, 14.04x
+    same-backend AVX2 prefill, 1.06x-2.18x faster than HF PyTorch float32) and
+    81.8% peak temporary memory reduction with 100% exact SmolLM2-135M token
+    parity and zero test regressions. Broad production readiness still depends on
+    fixing the trivial `F01` noexcept boundary and the pre-existing baseline High
+    audit items ([H-1]..[H-5]) documented in AUREL_COMPREHENSIVE_TEST_REPORT.txt.
+
+================================================================================
+END OF POST-OPTIMIZATION AUDIT REPORT
+================================================================================

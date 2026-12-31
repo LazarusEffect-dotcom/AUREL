@@ -1,0 +1,82 @@
+{
+  "total_checks": 15,
+  "passed": 15,
+  "failed": 0,
+  "all_passed": true,
+  "checks": {
+    "DEF-001_tokenizer_zero_means_unlimited": {
+      "status": "PASS",
+      "vocab_size": 49152,
+      "positive_limits_still_enforced": true
+    },
+    "DEF-005_zero_d_scalar_safetensors": {
+      "status": "PASS",
+      "total_tensor_count": 3,
+      "total_parameter_count": 4,
+      "total_weight_bytes": 14
+    },
+    "DEF-013_integer_tensor_roundtrip": {
+      "status": "PASS",
+      "dtypes_verified": [
+        "INT32",
+        "INT64",
+        "UINT8",
+        "FP32"
+      ]
+    },
+    "CR-MAJ-001_DEF-024_moe_rejection": {
+      "status": "PASS"
+    },
+    "CR-MAJ-002_path_containment": {
+      "status": "PASS"
+    },
+    "CR-MAJ-003_importer_atomic_rollback": {
+      "status": "PASS",
+      "rollback_verified": true
+    },
+    "CR-MIN-004_symlink_loop_runtime_error": {
+      "status": "PASS"
+    },
+    "CR-MIN-005_006_007_tokenizer_semantics": {
+      "status": "PASS",
+      "bpe_priority_ids": [
+        3,
+        1
+      ]
+    },
+    "CR-MIN-008_gguf_split_completeness": {
+      "status": "PASS",
+      "complete_split_tensors": 2
+    },
+    "DEF-002_streaming_utf8_and_fastapi_sse": {
+      "status": "PASS",
+      "plain_text": " 🌟 🌟 🌟 🌟 🌟 🌟 🌟 🌟",
+      "stream_cb_chunks": 24,
+      "stream_generate_chunks": 24,
+      "mid_emoji_truncated_text": " �",
+      "http_nonstream_and_sse_matched": true
+    },
+    "DEF-010_profiler_no_extra_step_on_stop_token": {
+      "status": "PASS",
+      "step0_stop_decode_steps": 0,
+      "step1_stop_decode_steps": 1
+    },
+    "DEF-011_generate_batch_per_slot_timing": {
+      "status": "PASS",
+      "slot0_tokens": 6,
+      "slot0_decode_ms": 278.913,
+      "slot1_tokens": 16,
+      "slot1_decode_ms": 551.641
+    },
+    "DEF-022_generate_batch_str_guard": {
+      "status": "PASS"
+    },
+    "CR-MIN-001_final_step_callback_finish_reason": {
+      "status": "PASS"
+    },
+    "CR-MIN-002_003_profiler_guards": {
+      "status": "PASS",
+      "effective_ctx": 17
+    }
+  }
+}

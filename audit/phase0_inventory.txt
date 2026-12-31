@@ -1,0 +1,448 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261228140031
+Username: DESKTOP-Q87F3V1\MAINANK GHOSH
+RunAs User: DESKTOP-Q87F3V1\MAINANK GHOSH
+Configuration Name: 
+Machine: DESKTOP-Q87F3V1 (Microsoft Windows NT 10.0.22621.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 6140
+PSVersion: 5.1.22621.6133
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.6133
+BuildVersion: 10.0.22621.6133
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\audit\phase0_inventory.txt
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== REPOSITORY FILES =====" -ForegroundColor Cyan
+
+===== REPOSITORY FILES =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git ls-files
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== ROOT DIRECTORY =====" -ForegroundColor Cyan
+
+===== ROOT DIRECTORY =====
+PS D:\FunPlus\Desktop\Inference(Attention)> Get-ChildItem -Force |
+    Select-Object Mode, Length, LastWriteTime, Name |
+    Format-Table -AutoSize
+
+Mode   Length LastWriteTime         Name
+----   ------ -------------         ----
+d--h--        12/28/2026 2:00:03 PM .git
+d-----        12/26/2026 8:46:00 AM .pytest_cache
+d-----        12/26/2026 8:52:20 PM .qodo
+d-----        12/28/2026 2:00:30 PM audit
+d-----        12/26/2026 8:54:54 AM benchmarks
+d-----        12/28/2026 9:04:30 AM build
+d-----        12/26/2026 8:50:32 AM cli
+d-----        12/26/2026 8:50:06 AM docs
+d-----        12/26/2026 8:41:13 AM engine
+d-----        12/26/2026 6:38:42 PM Models
+d-----        12/26/2026 8:43:38 AM python
+d-----        12/26/2026 8:50:32 AM server
+d-----        12/28/2026 8:00:01 AM tests
+d-----        12/26/2026 4:39:01 PM __pycache__
+-a---- 485    12/26/2026 8:33:00 AM .gitignore
+-a---- 10629  12/28/2026 9:04:14 AM CMakeLists.txt
+-a---- 6154   12/26/2026 8:16:13 AM constraint.md
+-a---- 9063   12/26/2026 8:16:10 AM engineer.md
+-a---- 1075   12/26/2026 8:49:37 AM LICENSE
+-a---- 6497   12/26/2026 8:16:11 AM prompt.md
+-a---- 2305   12/26/2026 3:46:11 PM pyproject.toml
+-a---- 8343   12/26/2026 8:49:37 AM README.md
+-a---- 7337   12/26/2026 8:16:13 AM security.md
+-a---- 5653   12/26/2026 4:38:44 PM setup.py
+
+
+PS D:\FunPlus\Desktop\Inference(Attention)> tree /A /F
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Get-ChildItem -Directory -Recurse -Force |
+    Where-Object {
+        $_.FullName -notmatch '\\(\.git|__pycache__|\.pytest_cache|build|dist|\.venv|venv|node_modules)\\'
+    } |
+    Select-Object FullName
+
+FullName
+--------
+D:\FunPlus\Desktop\Inference(Attention)\.git
+D:\FunPlus\Desktop\Inference(Attention)\.pytest_cache
+D:\FunPlus\Desktop\Inference(Attention)\.qodo
+D:\FunPlus\Desktop\Inference(Attention)\audit
+D:\FunPlus\Desktop\Inference(Attention)\benchmarks
+D:\FunPlus\Desktop\Inference(Attention)\build
+D:\FunPlus\Desktop\Inference(Attention)\cli
+D:\FunPlus\Desktop\Inference(Attention)\docs
+D:\FunPlus\Desktop\Inference(Attention)\engine
+D:\FunPlus\Desktop\Inference(Attention)\Models
+D:\FunPlus\Desktop\Inference(Attention)\python
+D:\FunPlus\Desktop\Inference(Attention)\server
+D:\FunPlus\Desktop\Inference(Attention)\tests
+D:\FunPlus\Desktop\Inference(Attention)\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\.qodo\agents
+D:\FunPlus\Desktop\Inference(Attention)\.qodo\workflows
+D:\FunPlus\Desktop\Inference(Attention)\benchmarks\results
+D:\FunPlus\Desktop\Inference(Attention)\benchmarks\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\cli\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\docs\decisions
+D:\FunPlus\Desktop\Inference(Attention)\engine\architectures
+D:\FunPlus\Desktop\Inference(Attention)\engine\backends
+D:\FunPlus\Desktop\Inference(Attention)\engine\bindings
+D:\FunPlus\Desktop\Inference(Attention)\engine\core
+D:\FunPlus\Desktop\Inference(Attention)\engine\loaders
+D:\FunPlus\Desktop\Inference(Attention)\engine\memory
+D:\FunPlus\Desktop\Inference(Attention)\engine\operators
+D:\FunPlus\Desktop\Inference(Attention)\engine\runtime
+D:\FunPlus\Desktop\Inference(Attention)\engine\backends\cpu
+D:\FunPlus\Desktop\Inference(Attention)\engine\backends\cuda
+D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\gguf
+D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\safetensors
+D:\FunPlus\Desktop\Inference(Attention)\Models\SmolLM2-135M
+D:\FunPlus\Desktop\Inference(Attention)\python\aurel
+D:\FunPlus\Desktop\Inference(Attention)\python\aurel\importers
+D:\FunPlus\Desktop\Inference(Attention)\python\aurel\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\python\aurel\importers\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\server\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\tests\.qodo
+D:\FunPlus\Desktop\Inference(Attention)\tests\compatibility
+D:\FunPlus\Desktop\Inference(Attention)\tests\integration
+D:\FunPlus\Desktop\Inference(Attention)\tests\tests
+D:\FunPlus\Desktop\Inference(Attention)\tests\unit
+D:\FunPlus\Desktop\Inference(Attention)\tests\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\tests\.qodo\agents
+D:\FunPlus\Desktop\Inference(Attention)\tests\.qodo\workflows
+D:\FunPlus\Desktop\Inference(Attention)\tests\compatibility\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\tests\integration\__pycache__
+D:\FunPlus\Desktop\Inference(Attention)\tests\unit\__pycache__
+
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== FILE TYPE INVENTORY =====" -ForegroundColor Cyan
+
+===== FILE TYPE INVENTORY =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git ls-files |
+    ForEach-Object {
+        [System.IO.Path]::GetExtension($_).ToLowerInvariant()
+    } |
+    Group-Object |
+    Sort-Object Count -Descending |
+    Format-Table Name, Count -AutoSize
+
+Name Count
+---- -----
+.md      4
+
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== BUILD CONFIGURATION =====" -ForegroundColor Cyan
+
+===== BUILD CONFIGURATION =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git ls-files |
+    Where-Object {
+        $_ -match '(^|/)(CMakeLists\.txt|CMakePresets\.json|CMakeUserPresets\.json|Makefile|pyproject\.toml|setup\.py|setup\.cfg|requirements.*\.txt|\.gitmodules)$'
+    }
+PS D:\FunPlus\Desktop\Inference(Attention)> cmake --version
+
+PS D:\FunPlus\Desktop\Inference(Attention)> ninja --version
+
+PS D:\FunPlus\Desktop\Inference(Attention)> cl
+cl : The term 'cl' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ cl
++ ~~
+    + CategoryInfo          : ObjectNotFound: (cl:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+cl : The term 'cl' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ cl
++ ~~
+    + CategoryInfo          : ObjectNotFound: (cl:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\FunPlus\Desktop\Inference(Attention)> python --version
+
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m pip --version
+
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m pip list --format=freeze |
+    Out-File .\audit\python_dependencies.txt -Encoding utf8
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m pip show torch transformers safetensors numpy pytest fastapi uvicorn pybind11
+
+PS D:\FunPlus\Desktop\Inference(Attention)> git ls-files |
+    Where-Object {
+        $_ -match 'requirements|pyproject\.toml|setup\.py|setup\.cfg|environment\.yml|Pipfile'
+    }
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== CPU INFORMATION =====" -ForegroundColor Cyan
+
+===== CPU INFORMATION =====
+PS D:\FunPlus\Desktop\Inference(Attention)> Get-CimInstance Win32_Processor |
+    Select-Object Name, Manufacturer, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed |
+    Format-List
+
+
+Name                      : Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+Manufacturer              : GenuineIntel
+NumberOfCores             : 6
+NumberOfLogicalProcessors : 12
+MaxClockSpeed             : 2904
+
+
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Get-ComputerInfo |
+    Select-Object WindowsProductName, WindowsVersion, OsArchitecture, CsTotalPhysicalMemory |
+    Format-List
+
+
+WindowsProductName    : Windows 10 Pro
+WindowsVersion        : 2009
+OsArchitecture        : 64-bit
+CsTotalPhysicalMemory : 8449048576
+
+
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Get-Command nvcc -ErrorAction SilentlyContinue
+PS D:\FunPlus\Desktop\Inference(Attention)> Get-Command nvidia-smi -ErrorAction SilentlyContinue
+
+CommandType     Name                                               Version    Source
+-----------     ----                                               -------    ------
+Application     nvidia-smi.exe                                     6.3.960... C:\Windows\system32\nvidia-smi.exe
+
+
+PS D:\FunPlus\Desktop\Inference(Attention)> nvidia-smi
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== TEST FILE INVENTORY =====" -ForegroundColor Cyan
+
+===== TEST FILE INVENTORY =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git ls-files |
+    Where-Object {
+        $_ -match '(^|/)(tests?|testing)(/|$)|(^|/)test_[^/]+\.py$|_test\.cpp$|Test\.cpp$'
+    }
+PS D:\FunPlus\Desktop\Inference(Attention)> ctest --test-dir . --show-only
+
+PS D:\FunPlus\Desktop\Inference(Attention)> git ls-files |
+    Where-Object {
+        $_ -match 'pytest\.ini|tox\.ini|conftest\.py|pyproject\.toml'
+    }
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== BACKEND IMPLEMENTATIONS =====" -ForegroundColor Cyan
+
+===== BACKEND IMPLEMENTATIONS =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "cpu_scalar|cpu_avx2|AVX2|FMA|F16C|CUDA|cuda|BackendRegistry|Backend" -- "*.cpp" "*.hpp" "*.h" "*.cu" "*.cuh" "*.py"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== MODEL FORMAT IMPLEMENTATIONS =====" -ForegroundColor Cyan
+
+===== MODEL FORMAT IMPLEMENTATIONS =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "safetensors|GGUF|gguf|PyTorch|checkpoint|mmap|tensor_loader|ModelLoader" -- "*.cpp" "*.hpp" "*.h" "*.py"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== TOKENIZER IMPLEMENTATIONS =====" -ForegroundColor Cyan
+
+===== TOKENIZER IMPLEMENTATIONS =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "Tokenizer|BPE|ByteLevel|WordLevel|vocab.json|merges.txt|tokenizer.json|encode|decode|special_tokens" -- "*.cpp" "*.hpp" "*.h" "*.py"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== MODEL ARCHITECTURES =====" -ForegroundColor Cyan
+
+===== MODEL ARCHITECTURES =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "Llama|LlamaForCausalLM|Qwen|Charlatan|RMSNorm|RoPE|Rotary|GQA|GroupedQuery|SwiGLU|Attention" -- "*.cpp" "*.hpp" "*.h" "*.py" "*.json"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== TRANSFORMER OPERATIONS =====" -ForegroundColor Cyan
+
+===== TRANSFORMER OPERATIONS =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "Embedding|RMSNorm|LayerNorm|RoPE|rotary|Attention|softmax|causal|mask|KVCache|KV.Cache|key_cache|value_cache|SwiGLU|residual" -- "*.cpp" "*.hpp" "*.h" "*.py"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== GENERATION FEATURES =====" -ForegroundColor Cyan
+
+===== GENERATION FEATURES =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "GenerationConfig|generate_tokens|generate\\(|temperature|top_k|top_p|repetition_penalty|stop_sequences|stop_token_ids|EOS|greedy|sampling" -- "*.cpp" "*.hpp" "*.h" "*.py"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== PYTHON SDK AND API =====" -ForegroundColor Cyan
+
+===== PYTHON SDK AND API =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "class AurelEngine|GenerationOutput|FastAPI|APIRouter|uvicorn|argparse|Typer|click|pybind11|PYBIND11_MODULE|StreamingResponse|OpenAI" -- "*.cpp" "*.hpp" "*.h" "*.py"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== MEMORY AND CONCURRENCY =====" -ForegroundColor Cyan
+
+===== MEMORY AND CONCURRENCY =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git grep -n -I -E "ScratchPool|Scratch|Allocator|MemoryPool|mmap|munmap|shared_ptr|unique_ptr|mutex|shared_mutex|atomic|thread|ThreadPool|parallel|exception|overflow" -- "*.cpp" "*.hpp" "*.h" "*.py"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n===== DOCUMENTATION INVENTORY =====" -ForegroundColor Cyan
+
+===== DOCUMENTATION INVENTORY =====
+PS D:\FunPlus\Desktop\Inference(Attention)> git ls-files |
+    Where-Object {
+        $_ -match '\.(md|rst|txt)$|(^|/)(docs|documentation)(/|$)'
+    }
+constraint.md
+engineer.md
+prompt.md
+security.md
+PS D:\FunPlus\Desktop\Inference(Attention)> Get-Content .\README.md
+# AUREL â€” Autonomous Universal Runtime & Execution Layer
+
+**AUREL** is an independent, security-hardened C++20 and Python inference engine built from first principles. AUREL owns its entire production execution stack â€” tensor storage, memory mapping, operators, quantization kernels, model loaders, tokenizer, KV cache, sampling, and autoregressive decoding â€” without delegating production inference to Ollama, `llama.cpp`, Hugging Face Transformers, or ONNX Runtime.
+
+## Key Capabilities
+
+- **Core Tensor & Memory Engine (`aurel_core`)**:
+  - Contiguous and strided zero-copy views (`view`, `reshape`, `slice`, `transpose_view`), checked indexing, overflow-checked dimension/byte arithmetic, RAII ownership.
+  - DTypes: `FP32`, `FP16`, `BF16`, `INT8`, `INT4`, `Q8_0`, `Q4_0`, `INT32`, `INT64`, `UINT8`.
+  - Thread-safe 64-byte aligned `MemoryPool` scratch allocator and cross-platform read-only `MmapFile`.
+- **Compute Backends**:
+  - `CpuScalar`: Always-available numerical reference backend.
+  - `CpuAvx2`: Runtime CPUID-gated AVX2/FMA/F16C SIMD backend (`avx2_backend.cpp` compiled cleanly in isolation).
+  - `Cuda`: Optional CUDA backend (`-DAUREL_ENABLE_CUDA=ON`) with explicit device transfers and capability-stub fallback when `nvcc` or a GPU is unavailable.
+- **Model Formats (`aurel_loaders` & offline converter)**:
+  - **Safetensors**: Defensive read-only mmap loader validating header bounds, JSON structure, dtypes, shapes, exact byte counts, and non-overlapping offsets.
+  - **GGUF (v2 / v3)**: Bounds-checked binary parser supporting `F32`, `F16`, `BF16`, `Q8_0`, and `Q4_0`; unsupported GGML types fail explicitly and are never reinterpreted as FP32.
+  - **PyTorch (`.pt` / `.pth` / `.bin`)**: Offline safe importer (`python/aurel/importers/pytorch_importer.py`) strictly enforcing `torch.load(..., map_location="cpu", weights_only=True)` to convert validated checkpoints to Safetensors without modifying source files.
+- **Validated Architectures (`aurel_runtime`)**:
+  - **Charlatan** (`charlatan-v1` MHA untied, `charlatan-v2` GQA + QK-norm + tied; RMSNorm or LayerNorm, SwiGLU or GeGLU).
+  - **Llama** (`llama-2` MHA, `llama-3` GQA + custom `rope_theta`, tied/untied; rejects unsupported deviations explicitly).
+  - **Qwen** (`qwen2` / `qwen2.5` GQA with required Q/K/V biases and no O bias; `qwen3`-style QK-norm; rejects MoE and sliding-window variants explicitly).
+- **Three Production Interfaces**:
+  1. **CLI**: Native C++20 `aurel_cli` and Python `aurel` (`cli/aurel_cli.py`).
+  2. **Python 3.11+ SDK**: `AurelEngine`, `ModelManager`, `Tensor`, `ops`, `quant` over hardened `pybind11` (`_aurel_native`).
+  3. **HTTP API**: Hardened FastAPI server (`server/app.py`) with OpenAI-compatible (`/v1/models`, `/v1/completions`, `/v1/chat/completions` + SSE) and native AUREL/P.A.A.T. (`/api/v1/generate`, `/api/v1/generate/stream`, `/api/v1/batch`, `/api/v1/inspect`, `/health`, `/metrics`) endpoints.
+
+---
+
+## Build Instructions
+
+### Windows (MinGW / Ninja â€” GCC 12+ / C++20)
+
+```powershell
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release `
+  -DAUREL_BUILD_TESTS=ON -DAUREL_BUILD_PYTHON=ON `
+  -DAUREL_BUILD_CLI=ON -DAUREL_BUILD_BENCHMARKS=ON
+cmake --build build
+```
+
+### Windows (MSVC / Visual Studio 2022)
+
+```powershell
+cmake -S . -B build -A x64 `
+  -DAUREL_BUILD_TESTS=ON -DAUREL_BUILD_PYTHON=ON `
+  -DAUREL_BUILD_CLI=ON -DAUREL_BUILD_BENCHMARKS=ON
+cmake --build build --config Release
+```
+
+### Linux / macOS
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DAUREL_BUILD_TESTS=ON -DAUREL_BUILD_PYTHON=ON \
+  -DAUREL_BUILD_CLI=ON -DAUREL_BUILD_BENCHMARKS=ON
+cmake --build build -j
+```
+
+### Optional CUDA Backend & Sanitizers
+
+- Enable CUDA kernels (requires CUDA Toolkit / `nvcc`): add `-DAUREL_ENABLE_CUDA=ON`.
+- Enable ASan + UBSan (Linux/macOS GCC/Clang): add `-DAUREL_ENABLE_SANITIZERS=ON`.
+
+> GoogleTest v1.15.2 is fetched reproducibly via CMake `FetchContent` when `-DAUREL_BUILD_TESTS=ON`.
+
+---
+
+## Running Tests
+
+### C++ GoogleTest Suite (CTest)
+
+```powershell
+# Ninja / single-config generators
+ctest --test-dir build --output-on-failure
+
+# Visual Studio / multi-config generators
+ctest --test-dir build -C Release --output-on-failure
+```
+
+### Python Reference, Compatibility & Integration Tests (pytest)
+
+```powershell
+pytest -v
+```
+
+Targeted suites:
+- `pytest tests/unit/test_python_reference.py` â€” Every operator & quantization dtype (`CpuScalar` & `CpuAvx2`) vs NumPy/PyTorch.
+- `pytest tests/compatibility/test_arch_pytorch_ref.py` â€” 6 Charlatan/Llama/Qwen variants across Safetensors, PyTorch-imported, and GGUF (F32/F16/Q8_0) vs PyTorch reference.
+- `pytest tests/integration/test_cli_sdk_http.py` â€” End-to-end CLI, SDK, HTTP API, SSE streaming, and security controls.
+
+---
+
+## Quickstart Usage
+
+### 1. CLI
+
+```powershell
+# Native C++ CLI
+.\build\aurel_cli.exe capabilities
+.\build\aurel_cli.exe inspect path\to\model_dir --context 2048
+.\build\aurel_cli.exe run path\to\model_dir --prompt "Hello" --max-tokens 32 --stream
+
+# Python CLI (after `pip install -e .[server]` or setting PYTHONPATH=python;.)
+python -m cli.aurel_cli capabilities
+python -m cli.aurel_cli inspect path\to\model_dir --json
+python -m cli.aurel_cli run path\to\model_dir --prompt "Hello" --max-tokens 32 --backend auto --stream
+python -m cli.aurel_cli convert model.pt --output converted_model --config config.json
+python -m cli.aurel_cli models list .\models
+python -m cli.aurel_cli models verify .\models charlatan_v1
+python -m cli.aurel_cli serve path\to\model_dir --host 127.0.0.1 --port 8000
+```
+
+> Security note: binding `--host` outside loopback (`127.0.0.1`, `::1`, `localhost`) is refused unless `--allow-remote` is explicitly passed.
+
+### 2. Python SDK
+
+```python
+from aurel import AurelEngine, GenerationConfig, inspect_model
+
+report = inspect_model("path/to/model_dir", context_length=1024)
+print(report.format_name, report.config.architecture, report.total_parameter_count)
+
+cfg = GenerationConfig(max_new_tokens=64, temperature=0.0, seed=42)
+with AurelEngine("path/to/model_dir", backend="auto") as engine:
+    result = engine.generate("hello world", cfg)
+    print(result.text, f"({result.tokens_per_second:.1f} tok/s)")
+
+    for chunk in engine.stream_generate("hello world", cfg):
+        print(chunk.text, end="", flush=True)
+```
+
+### 3. HTTP API (OpenAI-compatible & P.A.A.T.-ready)
+
+```powershell
+# Health check
+curl http://127.0.0.1:8000/health
+
+# OpenAI-compatible chat completion
+curl -X POST http://127.0.0.1:8000/v1/chat/completions `
+  -H "Content-Type: application/json" `
+  -d '{"messages":[{"role":"user","content":"Hello"}],"max_tokens":32,"stream":false}'
+```
+
+---
+
+## Current Capabilities & Limitations
+
+- **Supported architectures**: Validated dense decoder-only variants of Charlatan (`v1`, `v2`), Llama (`llama-2`, `llama-3`), and Qwen (`qwen2`, `qwen2.5`, `qwen3`-style QK-norm). MoE (`qwen2_moe`, Mixtral), multimodal VL models, and sliding-window attention are explicitly rejected rather than silently approximated.
+- **Supported quantization types**: `FP16`, `BF16`, `Q8_0`, `Q4_0`, per-row `INT8`, and per-row `INT4`. K-quants (`Q4_K_M`, `Q5_K`, `Q6_K`, etc.) in GGUF are not yet implemented and fail cleanly with `UnsupportedDType`.
+- **CUDA backend**: Optional and requires CUDA Toolkit (`nvcc`) + compatible GPU; builds cleanly without CUDA using the runtime capability stub.
+- **Memory estimates**: `estimate_memory` reports approximate weight + FP32 KV cache + activation scratch usage; actual host RSS includes allocator metadata, fragmentation, and temporary dequantization buffers.
+- **Dependencies**: See [`pyproject.toml`](pyproject.toml) and [`docs/architecture.md`](docs/architecture.md) for full dependency policy and isolation rules.
+
+---
+
+## Documentation
+
+- [Architecture Overview](docs/architecture.md)
+- [Numerical Tolerances](docs/tolerances.md)
+- [Benchmark Methodology & Commands](docs/benchmarks.md)
+- Engineering Decision Records:
+  - [ADR-001: Core Tensor & Build System](docs/decisions/ADR-001-core-tensor-and-build.md)
+  - [ADR-002: Model Formats & Security Controls](docs/decisions/ADR-002-model-formats-and-security.md)
+  - [ADR-003: Backend Dispatch & Optional CUDA](docs/decisions/ADR-003-backend-dispatch-and-cuda.md)
+  - [ADR-004: Quantization & Application Interfaces](docs/decisions/ADR-004-quantization-and-interfaces.md)
+PS D:\FunPlus\Desktop\Inference(Attention)> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261228140949
+**********************

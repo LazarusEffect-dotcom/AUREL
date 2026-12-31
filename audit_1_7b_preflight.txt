@@ -1,0 +1,994 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261229193041
+Username: DESKTOP-Q87F3V1\MAINANK GHOSH
+RunAs User: DESKTOP-Q87F3V1\MAINANK GHOSH
+Configuration Name: 
+Machine: DESKTOP-Q87F3V1 (Microsoft Windows NT 10.0.22621.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 5072
+PSVersion: 5.1.22621.6133
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.22621.6133
+BuildVersion: 10.0.22621.6133
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is D:\FunPlus\Desktop\Inference(Attention)\audit_1_7b_preflight.txt
+PS D:\FunPlus\Desktop\Inference(Attention)> function Show-Section {
+    param([string]$Title)
+
+    Write-Host "`n"
+    Write-Host ("=" * 90) -ForegroundColor Cyan
+    Write-Host $Title -ForegroundColor Cyan
+    Write-Host ("=" * 90) -ForegroundColor Cyan
+}
+PS D:\FunPlus\Desktop\Inference(Attention)> function Show-SourceMatches {
+    param(
+        [string[]]$Paths,
+        [string[]]$Patterns,
+        [int]$Before = 4,
+        [int]$After = 18
+    )
+
+    Select-String -Path $Paths -Pattern $Patterns `
+        -Context $Before, $After -ErrorAction SilentlyContinue |
+        Format-List Path, LineNumber, Line, Context
+}
+PS D:\FunPlus\Desktop\Inference(Attention)> try {
+
+    Show-Section "AUREL 1.7B MODEL PREFLIGHT AUDIT"
+    Write-Host "Date: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+    Write-Host "Project: $Root"
+    Write-Host "Model: $Model"
+
+    # ---------------------------------------------------------
+    # 1. SYSTEM INFORMATION
+    # ---------------------------------------------------------
+
+    Show-Section "1. SYSTEM AND MEMORY"
+
+    Get-CimInstance Win32_OperatingSystem |
+        Select-Object Caption, Version,
+            @{N="TotalRAM_GB";E={[math]::Round($_.TotalVisibleMemorySize / 1MB, 2)}},
+            @{N="FreeRAM_GB";E={[math]::Round($_.FreePhysicalMemory / 1MB, 2)}} |
+        Format-List
+
+    Get-CimInstance Win32_Processor |
+        Select-Object Name, NumberOfCores,
+            NumberOfLogicalProcessors |
+        Format-List
+
+    # ---------------------------------------------------------
+    # 2. MODEL FILES
+    # ---------------------------------------------------------
+
+    Show-Section "2. MODEL CHECKPOINT FILES"
+
+    if (Test-Path $Model) {
+        Get-ChildItem $Model -File |
+            Select-Object Name, Length,
+                @{N="Size_GB";E={[math]::Round($_.Length / 1GB, 3)}} |
+            Format-Table -AutoSize
+    }
+    else {
+        Write-Host "MODEL DIRECTORY NOT FOUND" -ForegroundColor Red
+    }
+
+    # ---------------------------------------------------------
+    # 3. TENSOR REGISTRY IMPLEMENTATION
+    # ---------------------------------------------------------
+
+    Show-Section "3. TENSOR REGISTRY: ZERO-COPY AND CONVERSION"
+
+    Show-SourceMatches `
+        -Paths ".\engine\loaders\tensor_registry.cpp" `
+        -Patterns @(
+            "TensorRegistry::get_tensor\(",
+            "TensorRegistry::get_tensor_fp32",
+            "TensorRegistry::add_mmap_tensor"
+        ) -Before 4 -After 24
+
+    # ---------------------------------------------------------
+    # 4. TENSOR STORAGE AND OWNERSHIP
+    # ---------------------------------------------------------
+
+    Show-Section "4. TENSOR STORAGE STRUCTURE"
+
+    Show-SourceMatches `
+        -Paths ".\engine\core\tensor.hpp" `
+        -Patterns @(
+            "struct TensorStorage",
+            "class Tensor",
+            "from_raw_view",
+            "read_only",
+            "shared_ptr"
+        ) -Before 5 -After 20
+
+    # ---------------------------------------------------------
+    # 5. TENSOR VIEW AND CONVERSION IMPLEMENTATION
+    # ---------------------------------------------------------
+
+    Show-Section "5. TENSOR VIEW AND DTYPE CONVERSION"
+
+    Show-SourceMatches `
+        -Paths ".\engine\core\tensor.cpp" `
+        -Patterns @(
+            "Tensor::from_raw_view",
+            "Tensor::from_raw_copy",
+            "Tensor::to_dtype",
+            "Tensor::Tensor"
+        ) -Before 5 -After 30
+
+    # ---------------------------------------------------------
+    # 6. MEMORY MAPPING IMPLEMENTATION
+    # ---------------------------------------------------------
+
+    Show-Section "6. MEMORY MAPPING IMPLEMENTATION"
+
+    Show-SourceMatches `
+        -Paths ".\engine\memory\mmap_file.cpp" `
+        -Patterns @(
+            "CreateFileMappingW",
+            "MapViewOfFile",
+            "::mmap",
+            "MmapFile::~MmapFile"
+        ) -Before 5 -After 18
+
+    # ---------------------------------------------------------
+    # 7. MODEL MEMORY ESTIMATION
+    # ---------------------------------------------------------
+
+    Show-Section "7. MEMORY ESTIMATION IMPLEMENTATION"
+
+    $MemoryFiles = @(
+        ".\engine\loaders\*.cpp",
+        ".\engine\loaders\*.hpp"
+    )
+
+    Show-SourceMatches `
+        -Paths $MemoryFiles `
+        -Patterns @(
+            "MemoryEstimate",
+            "memory_estimate",
+            "kv_cache_bytes",
+            "peak_memory",
+            "estimate_memory"
+        ) -Before 4 -After 18
+
+    # ---------------------------------------------------------
+    # 8. MODEL CONFIGURATION
+    # ---------------------------------------------------------
+
+    Show-Section "8. SMOLLM2-1.7B CONFIGURATION"
+
+    $ConfigPath = Join-Path $Model "config (1).json"
+
+    if (!(Test-Path $ConfigPath)) {
+        $ConfigPath = Join-Path $Model "config.json"
+    }
+
+    if (Test-Path $ConfigPath) {
+        Get-Content $ConfigPath | ConvertFrom-Json |
+            Format-List
+    }
+    else {
+        Write-Host "Config file not found."
+    }
+
+    # ---------------------------------------------------------
+    # 9. BUILD CONFIGURATION
+    # ---------------------------------------------------------
+
+    Show-Section "9. EXISTING BUILD CONFIGURATION"
+
+    if (Test-Path ".\build\CMakeCache.txt") {
+        Select-String -Path ".\build\CMakeCache.txt" `
+            -Pattern "CMAKE_BUILD_TYPE:|CMAKE_CXX_COMPILER:|CMAKE_GENERATOR:|AUREL_"
+    }
+    else {
+        Write-Host "CMake cache not found."
+    }
+
+    # ---------------------------------------------------------
+    # 10. PYTHON ENVIRONMENT
+    # ---------------------------------------------------------
+
+    Show-Section "10. PYTHON ENVIRONMENT"
+
+    python --version
+
+    python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available())" 2>&1
+
+    # ---------------------------------------------------------
+    # 11. EXISTING MODEL INSPECTION COMMANDS
+    # ---------------------------------------------------------
+
+    Show-Section "11. AUREL CLI PROFILE HELP"
+
+    python -m cli.aurel_cli profile --help 2>&1
+
+    Show-Section "12. AUREL CLI INSPECT HELP"
+
+    python -m cli.aurel_cli inspect --help 2>&1
+
+    # ---------------------------------------------------------
+    # 13. FINAL STATUS
+    # ---------------------------------------------------------
+
+    Show-Section "13. PREFLIGHT COMPLETE"
+
+    Write-Host "No source files were modified."
+    Write-Host "No model inference was launched."
+    Write-Host "No rebuild was performed."
+    Write-Host "Report saved to: $Report"
+
+}
+catch {
+    Write-Host "`nAUDIT ERROR:" -ForegroundColor Red
+    Write-Host $_
+}
+
+==========================================================================================
+AUREL 1.7B MODEL PREFLIGHT AUDIT
+==========================================================================================
+Date: 2026-12-29 19:30:41
+Project: D:\FunPlus\Desktop\Inference(Attention)
+Model: D:\FunPlus\Desktop\Inference(Attention)\Models\SmolLM2-1.7B
+
+==========================================================================================
+1. SYSTEM AND MEMORY
+==========================================================================================
+
+
+Caption     : Microsoft Windows 11 Pro
+Version     : 10.0.22621
+TotalRAM_GB : 7.87
+FreeRAM_GB  : 2.86
+
+
+
+
+
+Name                      : Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+NumberOfCores             : 6
+NumberOfLogicalProcessors : 12
+
+
+
+
+==========================================================================================
+2. MODEL CHECKPOINT FILES
+==========================================================================================
+
+Name                            Length Size_GB
+----                            ------ -------
+config (1).json                    635       0
+merges (1).txt                  466391       0
+model (1).safetensors       3422777952   3.188
+special_tokens_map (1).json        831       0
+tokenizer (1).json             2104556   0.002
+tokenizer_config (1).json         3658       0
+vocab (1).json                  800662   0.001
+
+
+
+==========================================================================================
+3. TENSOR REGISTRY: ZERO-COPY AND CONVERSION
+==========================================================================================
+
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 252
+Line       : Tensor TensorRegistry::get_tensor(const std::string& name) const {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 295
+Line       : Tensor TensorRegistry::get_tensor_fp32(const std::string& name) const {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 322
+Line       : void TensorRegistry::add_mmap_tensor(TensorDescriptor desc, std::shared_ptr<MmapFile> mmap_file) {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+
+
+
+==========================================================================================
+4. TENSOR STORAGE STRUCTURE
+==========================================================================================
+
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 17
+Line       : struct TensorStorage {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 18
+Line       :     std::shared_ptr<void> buffer; // RAII-managed memory (host aligned, mmap-backed, pool-backed, or CUDA)
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 21
+Line       :     bool read_only = false;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 25
+Line       : class Tensor {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 53
+Line       :                                          std::shared_ptr<const void> owner,
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 67
+Line       :     bool is_read_only() const noexcept { return storage_ ? storage_->read_only : false; }
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 118
+Line       :     Tensor(std::shared_ptr<TensorStorage> storage,
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.hpp
+LineNumber : 152
+Line       :     std::shared_ptr<TensorStorage> storage_;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+
+
+
+==========================================================================================
+5. TENSOR VIEW AND DTYPE CONVERSION
+==========================================================================================
+
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.cpp
+LineNumber : 77
+Line       : Tensor::Tensor(std::shared_ptr<TensorStorage> storage,
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.cpp
+LineNumber : 176
+Line       : Tensor Tensor::from_raw_copy(const std::vector<int64_t>& shape,
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.cpp
+LineNumber : 181
+Line       :     validate_shape_nonempty(shape, "Tensor::from_raw_copy");
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\core\tensor.cpp
+LineNumber : 638
+Line       : Tensor Tensor::to_dtype(DType target_dtype) const {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+
+
+
+==========================================================================================
+6. MEMORY MAPPING IMPLEMENTATION
+==========================================================================================
+
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\memory\mmap_file.cpp
+LineNumber : 145
+Line       :     HANDLE h_map = CreateFileMappingW(h_file, nullptr, PAGE_READONLY, 0, 0, nullptr);
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\memory\mmap_file.cpp
+LineNumber : 149
+Line       :                          "CreateFileMappingW failed for '" + path + "': " + format_win32_error(err));
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\memory\mmap_file.cpp
+LineNumber : 153
+Line       :     void* view = MapViewOfFile(h_map, FILE_MAP_READ, 0, 0, 0);
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\memory\mmap_file.cpp
+LineNumber : 157
+Line       :                          "MapViewOfFile failed for '" + path + "': " + format_win32_error(err));
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\memory\mmap_file.cpp
+LineNumber : 210
+Line       :     void* view = ::mmap(nullptr, fsize, PROT_READ, MAP_PRIVATE, fd, 0);
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\memory\mmap_file.cpp
+LineNumber : 223
+Line       : MmapFile::~MmapFile() {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\memory\mmap_file.cpp
+LineNumber : 226
+Line       :         UnmapViewOfFile(data_);
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+
+
+
+==========================================================================================
+7. MEMORY ESTIMATION IMPLEMENTATION
+==========================================================================================
+
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\config.cpp
+LineNumber : 641
+Line       : MemoryEstimate ModelConfig::estimate_memory(size_t weight_bytes,
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\config.cpp
+LineNumber : 653
+Line       :     MemoryEstimate est;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\config.cpp
+LineNumber : 671
+Line       :         est.kv_cache_bytes = kv;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\config.cpp
+LineNumber : 702
+Line       :         checked_add_size(est.weight_bytes, est.kv_cache_bytes, "total memory estimate"),
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 396
+Line       :                 report.memory_estimate =
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 397
+Line       :                     config_.estimate_memory(report.total_weight_bytes, context_length, 1, limits);
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 405
+Line       :             report.memory_estimate.weight_bytes = report.total_weight_bytes;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 406
+Line       :             report.memory_estimate.total_estimated_bytes = report.total_weight_bytes;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 407
+Line       :             report.memory_estimate.exceeds_host_limit =
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 409
+Line       :             report.memory_estimate.note =
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 414
+Line       :         report.memory_estimate.weight_bytes = report.total_weight_bytes;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 415
+Line       :         report.memory_estimate.total_estimated_bytes = report.total_weight_bytes;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 416
+Line       :         report.memory_estimate.exceeds_host_limit =
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 418
+Line       :         report.memory_estimate.note =
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.cpp
+LineNumber : 425
+Line       :     if (report.memory_estimate.exceeds_host_limit) {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\config.hpp
+LineNumber : 26
+Line       : struct MemoryEstimate {
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\config.hpp
+LineNumber : 28
+Line       :     size_t kv_cache_bytes = 0;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\config.hpp
+LineNumber : 68
+Line       :     MemoryEstimate estimate_memory(size_t weight_bytes,
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+Path       : D:\FunPlus\Desktop\Inference(Attention)\engine\loaders\tensor_registry.hpp
+LineNumber : 50
+Line       :     MemoryEstimate memory_estimate;
+Context    : Microsoft.PowerShell.Commands.MatchInfoContext
+
+
+
+
+==========================================================================================
+8. SMOLLM2-1.7B CONFIGURATION
+==========================================================================================
+
+
+architectures           : {LlamaForCausalLM}
+attention_bias          : False
+attention_dropout       : 0.0
+bos_token_id            : 0
+eos_token_id            : 0
+hidden_act              : silu
+hidden_size             : 2048
+initializer_range       : 0.02
+intermediate_size       : 8192
+max_position_embeddings : 8192
+model_type              : llama
+num_attention_heads     : 32
+num_hidden_layers       : 24
+num_key_value_heads     : 32
+pretraining_tp          : 1
+rms_norm_eps            : 1E-05
+rope_scaling            :
+rope_theta              : 130000
+tie_word_embeddings     : True
+torch_dtype             : bfloat16
+transformers_version    : 4.40.1
+use_cache               : True
+vocab_size              : 49152
+
+
+
+
+==========================================================================================
+9. EXISTING BUILD CONFIGURATION
+==========================================================================================
+
+
+==========================================================================================
+10. PYTHON ENVIRONMENT
+==========================================================================================
+
+
+
+==========================================================================================
+11. AUREL CLI PROFILE HELP
+==========================================================================================
+
+
+==========================================================================================
+12. AUREL CLI INSPECT HELP
+==========================================================================================
+
+
+==========================================================================================
+13. PREFLIGHT COMPLETE
+==========================================================================================
+No source files were modified.
+No model inference was launched.
+No rebuild was performed.
+Report saved to: D:\FunPlus\Desktop\Inference(Attention)\audit_1_7b_preflight.txt
+build\CMakeCache.txt:18:AUREL_BINARY_DIR:STATIC=D:/FunPlus/Desktop/Inference(Attention)/build
+build\CMakeCache.txt:21:AUREL_BUILD_BENCHMARKS:BOOL=ON
+build\CMakeCache.txt:23://Build standalone native C++ CLI (aurel_cli)
+build\CMakeCache.txt:24:AUREL_BUILD_CLI:BOOL=ON
+build\CMakeCache.txt:26://Build pybind11 Python native bindings (_aurel_native)
+build\CMakeCache.txt:27:AUREL_BUILD_PYTHON:BOOL=ON
+build\CMakeCache.txt:30:AUREL_BUILD_TESTS:BOOL=ON
+build\CMakeCache.txt:33:AUREL_ENABLE_CUDA:BOOL=OFF
+build\CMakeCache.txt:36:AUREL_ENABLE_PROFILING:BOOL=ON
+build\CMakeCache.txt:39:AUREL_ENABLE_SANITIZERS:BOOL=OFF
+build\CMakeCache.txt:42:AUREL_IS_TOP_LEVEL:STATIC=ON
+build\CMakeCache.txt:45:AUREL_PYTHON_DLL:FILEPATH=E:/js.bsic/python313.dll
+build\CMakeCache.txt:48:AUREL_SOURCE_DIR:STATIC=D:/FunPlus/Desktop/Inference(Attention)
+build\CMakeCache.txt:51:AUREL_WINPTHREAD_STATIC:FILEPATH=AUREL_WINPTHREAD_STATIC-NOTFOUND
+build\CMakeCache.txt:67:CMAKE_BUILD_TYPE:STRING=Release
+build\CMakeCache.txt:72:CMAKE_CXX_COMPILER:UNINITIALIZED=E:/C++/ucrt64/bin/g++.exe
+build\CMakeCache.txt:558:CMAKE_GENERATOR:INTERNAL=Ninja
+
+
+PS D:\FunPlus\Desktop\Inference(Attention)> finally {
+    Stop-Transcript
+}
+finally : The term 'finally' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ finally {
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (finally:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+finally : The term 'finally' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct
+and try again.
+At line:1 char:1
++ finally {
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (finally:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`nAudit finished. Send me audit_1_7b_preflight.txt." -ForegroundColor Green
+
+Audit finished. Send me audit_1_7b_preflight.txt.
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli inspect ".\Models\SmolLM2-1.7B" --context 512 --json
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $env:PYTHONPATH = "$PWD\python;$env:PYTHONPATH"
+PS D:\FunPlus\Desktop\Inference(Attention)> python -c "import aurel; print('AUREL package found:', aurel.__file__)"
+
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli inspect ".\Models\SmolLM2-1.7B" --context 512 --json
+
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli inspect ".\Models\SmolLM2-1.7B" --context 512 --json
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $ErrorActionPreference = "Continue"
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n============================================" -ForegroundColor Cyan
+
+============================================
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host " AUREL - SMOLLM2 1.7B FIRST INFERENCE TEST" -ForegroundColor Cyan
+ AUREL - SMOLLM2 1.7B FIRST INFERENCE TEST
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "============================================" -ForegroundColor Cyan
+============================================
+PS D:\FunPlus\Desktop\Inference(Attention)> # 1. Configure Python package discovery
+PS D:\FunPlus\Desktop\Inference(Attention)> $env:PYTHONPATH = "$PWD\python;$env:PYTHONPATH"
+PS D:\FunPlus\Desktop\Inference(Attention)> # 2. Check available physical memory
+PS D:\FunPlus\Desktop\Inference(Attention)> $OS = Get-CimInstance Win32_OperatingSystem
+PS D:\FunPlus\Desktop\Inference(Attention)> $FreeRAM = [math]::Round($OS.FreePhysicalMemory / 1MB, 2)
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`nAvailable RAM: $FreeRAM GiB"
+
+Available RAM: 2.75 GiB
+PS D:\FunPlus\Desktop\Inference(Attention)> # 3. Safety gate
+PS D:\FunPlus\Desktop\Inference(Attention)> if ($FreeRAM -lt 4.0) {
+    Write-Host "`nTEST NOT STARTED." -ForegroundColor Yellow
+    Write-Host "Insufficient free RAM for a responsible first inference attempt."
+    Write-Host "Required: at least 4.0 GiB free."
+    Write-Host "Available: $FreeRAM GiB"
+    return
+}
+
+TEST NOT STARTED.
+Insufficient free RAM for a responsible first inference attempt.
+Required: at least 4.0 GiB free.
+Available: 2.75 GiB
+PS D:\FunPlus\Desktop\Inference(Attention)> # 4. Verify model directory
+PS D:\FunPlus\Desktop\Inference(Attention)> $Model = ".\Models\SmolLM2-1.7B"
+PS D:\FunPlus\Desktop\Inference(Attention)> if (!(Test-Path "$Model\config.json")) {
+    Write-Host "config.json missing. Aborting." -ForegroundColor Red
+    return
+}
+PS D:\FunPlus\Desktop\Inference(Attention)> if (!(Test-Path "$Model\model (1).safetensors")) {
+    Write-Host "Safetensors checkpoint missing. Aborting." -ForegroundColor Red
+    return
+}
+Safetensors checkpoint missing. Aborting.
+PS D:\FunPlus\Desktop\Inference(Attention)> # 5. Run minimal inference
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`nStarting one-token inference..." -ForegroundColor Green
+
+Starting one-token inference...
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Backend: cpu_avx2"
+Backend: cpu_avx2
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Context: 128"
+Context: 128
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Generation: 1 token"
+Generation: 1 token
+PS D:\FunPlus\Desktop\Inference(Attention)> $Start = Get-Date
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli profile $Model `
+    --prompt "The capital of France is" `
+    --max-tokens 1 `
+    --context 128 `
+    --backend cpu_avx2 `
+    --repeats 1
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $ExitCode = $LASTEXITCODE
+PS D:\FunPlus\Desktop\Inference(Attention)> $Elapsed = ((Get-Date) - $Start).TotalSeconds
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n============================================" -ForegroundColor Cyan
+
+============================================
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host " FIRST INFERENCE TEST RESULT" -ForegroundColor Cyan
+ FIRST INFERENCE TEST RESULT
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "============================================" -ForegroundColor Cyan
+============================================
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Exit code: $ExitCode"
+Exit code: 0
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Elapsed time: $([math]::Round($Elapsed, 2)) seconds"
+Elapsed time: 10.29 seconds
+PS D:\FunPlus\Desktop\Inference(Attention)> if ($ExitCode -eq 0) {
+    Write-Host "AUREL inference command completed successfully." -ForegroundColor Green
+}
+AUREL inference command completed successfully.
+PS D:\FunPlus\Desktop\Inference(Attention)> else {
+    Write-Host "AUREL inference command failed." -ForegroundColor Red
+}
+else : The term 'else' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ else {
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (else:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+else : The term 'else' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and
+try again.
+At line:1 char:1
++ else {
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (else:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $OS = Get-CimInstance Win32_OperatingSystem
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Free RAM after test: $([math]::Round($OS.FreePhysicalMemory / 1MB, 2)) GiB"
+Free RAM after test: 3.4 GiB
+PS D:\FunPlus\Desktop\Inference(Attention)> $ErrorActionPreference = "Continue"
+PS D:\FunPlus\Desktop\Inference(Attention)> $env:PYTHONPATH = "$PWD\python;$env:PYTHONPATH"
+PS D:\FunPlus\Desktop\Inference(Attention)> $Model = ".\Models\SmolLM2-1.7B"
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n========================================" -ForegroundColor Cyan
+
+========================================
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host " AUREL 1.7B - SUSTAINED GENERATION TEST"
+ AUREL 1.7B - SUSTAINED GENERATION TEST
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "========================================" -ForegroundColor Cyan
+========================================
+PS D:\FunPlus\Desktop\Inference(Attention)> # Check memory before starting
+PS D:\FunPlus\Desktop\Inference(Attention)> $OS = Get-CimInstance Win32_OperatingSystem
+PS D:\FunPlus\Desktop\Inference(Attention)> $FreeRAM = [math]::Round($OS.FreePhysicalMemory / 1MB, 2)
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Available RAM: $FreeRAM GiB"
+Available RAM: 3.28 GiB
+PS D:\FunPlus\Desktop\Inference(Attention)> if ($FreeRAM -lt 2.0) {
+    Write-Host "Insufficient memory. Test aborted." -ForegroundColor Yellow
+    return
+}
+PS D:\FunPlus\Desktop\Inference(Attention)> # Verify model
+PS D:\FunPlus\Desktop\Inference(Attention)> if (!(Test-Path "$Model\config.json")) {
+    throw "Model configuration missing."
+}
+PS D:\FunPlus\Desktop\Inference(Attention)> # Run generation
+PS D:\FunPlus\Desktop\Inference(Attention)> $Start = Get-Date
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli profile $Model `
+    --prompt "Artificial intelligence is transforming the world because" `
+    --max-tokens 16 `
+    --context 128 `
+    --backend cpu_avx2 `
+    --repeats 1 `
+    --per-token
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $ExitCode = $LASTEXITCODE
+PS D:\FunPlus\Desktop\Inference(Attention)> $Elapsed = ((Get-Date) - $Start).TotalSeconds
+PS D:\FunPlus\Desktop\Inference(Attention)> # Collect final memory
+PS D:\FunPlus\Desktop\Inference(Attention)> $OS = Get-CimInstance Win32_OperatingSystem
+PS D:\FunPlus\Desktop\Inference(Attention)> $FreeAfter = [math]::Round($OS.FreePhysicalMemory / 1MB, 2)
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "`n========================================" -ForegroundColor Cyan
+
+========================================
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host " SUSTAINED GENERATION RESULTS"
+ SUSTAINED GENERATION RESULTS
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "========================================" -ForegroundColor Cyan
+========================================
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Exit code: $ExitCode"
+Exit code: 0
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Elapsed time: $([math]::Round($Elapsed, 2)) seconds"
+Elapsed time: 17.29 seconds
+PS D:\FunPlus\Desktop\Inference(Attention)> Write-Host "Free RAM after test: $FreeAfter GiB"
+Free RAM after test: 3.79 GiB
+PS D:\FunPlus\Desktop\Inference(Attention)> if ($ExitCode -eq 0) {
+    Write-Host "Generation command completed successfully." -ForegroundColor Green
+}
+Generation command completed successfully.
+PS D:\FunPlus\Desktop\Inference(Attention)> else {
+    Write-Host "Generation command failed." -ForegroundColor Red
+}
+else : The term 'else' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ else {
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (else:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+else : The term 'else' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and
+try again.
+At line:1 char:1
++ else {
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (else:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $env:PYTHONPATH = "$PWD\python;$env:PYTHONPATH"
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli --help
+
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli run --help
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $env:PYTHONPATH = "$PWD\python;$env:PYTHONPATH"
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli run ".\Models\SmolLM2-1.7B" `
+    --prompt "Artificial intelligence is transforming the world because" `
+    --max-tokens 32 `
+    --context 128 `
+    --backend cpu_avx2 `
+    --temperature 0 `
+    --seed 42
+
+PS D:\FunPlus\Desktop\Inference(Attention)> New-Item -ItemType Directory -Force .\audit | Out-Null
+PS D:\FunPlus\Desktop\Inference(Attention)> @'
+import os
+import sys
+import json
+import time
+import shutil
+from pathlib import Path
+
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+MODEL = Path(r".\Models\SmolLM2-1.7B").resolve()
+STAGE = Path(r".\audit\hf_reference_smollm2_1_7b").resolve()
+PROMPT = "Artificial intelligence is transforming the world because"
+MAX_NEW_TOKENS = 32
+
+print("=" * 65)
+print("HUGGING FACE REFERENCE — SmolLM2-1.7B")
+print("=" * 65)
+
+if not MODEL.exists():
+    raise SystemExit(f"Model directory not found: {MODEL}")
+
+free_gib = 0
+try:
+    import ctypes
+    class MEMORYSTATUSEX(ctypes.Structure):
+        _fields_ = [
+            ("dwLength", ctypes.c_ulong),
+            ("dwMemoryLoad", ctypes.c_ulong),
+            ("ullTotalPhys", ctypes.c_ulonglong),
+            ("ullAvailPhys", ctypes.c_ulonglong),
+            ("ullTotalPageFile", ctypes.c_ulonglong),
+            ("ullAvailPageFile", ctypes.c_ulonglong),
+            ("ullTotalVirtual", ctypes.c_ulonglong),
+            ("ullAvailVirtual", ctypes.c_ulonglong),
+            ("ullAvailExtendedVirtual", ctypes.c_ulonglong),
+        ]
+    status = MEMORYSTATUSEX()
+    status.dwLength = ctypes.sizeof(status)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status))
+    free_gib = status.ullAvailPhys / (1024 ** 3)
+except Exception:
+    pass
+
+print(f"Available physical RAM: {free_gib:.2f} GiB")
+
+if free_gib and free_gib < 3.0:
+    raise SystemExit("Safety stop: less than 3 GiB RAM available.")
+
+if not __import__("importlib").util.find_spec("accelerate"):
+    raise SystemExit(
+        "Accelerate is required for low-memory loading. "
+        "Install it with: python -m pip install accelerate"
+    )
+
+checkpoint = MODEL / "model.safetensors"
+if not checkpoint.exists():
+    checkpoint = MODEL / "model (1).safetensors"
+
+if not checkpoint.exists():
+    raise SystemExit("Could not locate the model Safetensors checkpoint.")
+
+STAGE.mkdir(parents=True, exist_ok=True)
+
+# Copy the small model/tokenizer metadata files.
+metadata = [
+    "config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "vocab.json",
+    "merges.txt",
+]
+
+for name in metadata:
+    src = MODEL / name
+    if not src.exists():
+        raise SystemExit(f"Required metadata file missing: {src}")
+    shutil.copy2(src, STAGE / name)
+
+# Create a hard link, not a 3.4 GB duplicate.
+target = STAGE / "model.safetensors"
+if target.exists():
+    target.unlink()
+
+os.link(checkpoint, target)
+
+print(f"Checkpoint: {checkpoint.name}")
+print("Reference checkpoint staged using a hard link.")
+print(f"PyTorch: {torch.__version__}")
+print(f"Transformers: {__import__('transformers').__version__}")
+
+torch.set_num_threads(6)
+torch.set_num_interop_threads(1)
+
+print("\nLoading reference model in BF16...")
+start = time.perf_counter()
+
+tokenizer = AutoTokenizer.from_pretrained(
+    str(STAGE),
+    local_files_only=True,
+    use_fast=True
+)
+
+model = AutoModelForCausalLM.from_pretrained(
+    str(STAGE),
+    torch_dtype=torch.bfloat16,
+    low_cpu_mem_usage=True,
+    local_files_only=True,
+    attn_implementation="eager"
+)
+
+model.eval()
+print(f"Model loaded in {time.perf_counter() - start:.2f} seconds")
+
+inputs = tokenizer(PROMPT, return_tensors="pt")
+print(f"\nPrompt: {PROMPT}")
+print(f"Prompt token IDs: {inputs['input_ids'][0].tolist()}")
+
+print("\nGenerating 32 tokens with greedy decoding...")
+start = time.perf_counter()
+
+with torch.inference_mode():
+    output = model.generate(
+        **inputs,
+        max_new_tokens=MAX_NEW_TOKENS,
+        do_sample=False,
+        use_cache=True,
+        repetition_penalty=1.0,
+        eos_token_id=tokenizer.eos_token_id,
+        pad_token_id=tokenizer.eos_token_id
+    )
+
+elapsed = time.perf_counter() - start
+new_ids = output[0, inputs["input_ids"].shape[1]:].tolist()
+continuation = tokenizer.decode(new_ids, skip_special_tokens=True)
+
+print("\n" + "=" * 65)
+print("HUGGING FACE GENERATED RESPONSE")
+print("=" * 65)
+print(continuation)
+print("\nGenerated token IDs:")
+print(new_ids)
+print(f"\nGenerated tokens: {len(new_ids)}")
+print(f"Total generation time: {elapsed:.3f} seconds")
+print(f"Generation throughput: {len(new_ids) / elapsed:.2f} tokens/sec")
+
+result = {
+    "prompt": PROMPT,
+    "generated_token_ids": new_ids,
+    "generated_text": continuation,
+    "generated_tokens": len(new_ids),
+    "generation_seconds": elapsed,
+    "dtype": "bfloat16",
+    "greedy": True
+}
+
+Path(r".\audit\hf_smollm2_1_7b_reference.json").write_text(
+    json.dumps(result, indent=2),
+    encoding="utf-8"
+)
+
+print("\nReference saved to:")
+print(r".\audit\hf_smollm2_1_7b_reference.json")
+'@ | Set-Content -Encoding UTF8 .\audit\hf_reference_smollm2_1_7b.py
+PS D:\FunPlus\Desktop\Inference(Attention)> python .\audit\hf_reference_smollm2_1_7b.py
+
+PS D:\FunPlus\Desktop\Inference(Attention)> $env:PYTHONPATH = "$PWD\python;$env:PYTHONPATH"
+PS D:\FunPlus\Desktop\Inference(Attention)> python -m cli.aurel_cli run ".\Models\SmolLM2-1.7B" `
+    --prompt "Artificial intelligence is transforming the world because" `
+    --max-tokens 32 `
+    --context 128 `
+    --backend cpu_avx2 `
+    --temperature 0 `
+    --seed 42
+
+PS D:\FunPlus\Desktop\Inference(Attention)> python .\audit\hf_reference_smollm2_1_7b.py
+

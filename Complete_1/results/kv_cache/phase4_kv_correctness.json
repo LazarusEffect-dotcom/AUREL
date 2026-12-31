@@ -1,0 +1,1008 @@
+{
+  "audit_phase": "Phase IV \u2014 KV-Cache Correctness Audit",
+  "cpp_direct_kv_tests": {
+    "smollm2_135m_cpu_avx2": {
+      "model_path": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-135M",
+      "backend": "cpu_avx2",
+      "load_ms": 351.3959,
+      "config": {
+        "num_hidden_layers": 30,
+        "num_key_value_heads": 3,
+        "head_dim": 64,
+        "vocab_size": 49152
+      },
+      "unit_and_boundary_tests": {
+        "empty_cache_init_passed": true,
+        "empty_buffers_zero_initialized": true,
+        "expected_memory_bytes": 1474560,
+        "actual_memory_bytes": 1474560,
+        "def018_get_k_allows_uncommitted_read": true,
+        "def018_uncommitted_slots_all_zero": true,
+        "def018_note": "Confirmed DEF-018: get_k/get_v(valid_len=16) succeeded while seq_len(0)==0, returning zero-initialized uncommitted slots.",
+        "get_k_over_max_seq_len_throws": true,
+        "get_k_over_max_seq_len_error": "[OutOfBounds] KVCache::get_k valid_len 17 out of bounds (0, 16]",
+        "get_k_zero_len_throws": true,
+        "get_k_zero_len_error": "[OutOfBounds] KVCache::get_k valid_len 0 out of bounds (0, 16]",
+        "kv_update_gap_rejection_throws": true,
+        "kv_update_gap_rejection_error": "[OutOfBounds] KV cache start_pos exceeds current cached seq_len (gap not permitted)",
+        "forward_gap_rejection_throws": true,
+        "forward_gap_rejection_error": "[OutOfBounds] KV cache start_pos exceeds current cached seq_len (gap not permitted)",
+        "kv_update_overflow_rejection_throws": true,
+        "kv_update_overflow_rejection_error": "[OutOfBounds] KVCache::update range [5, 5+4) exceeds max_seq_len=8",
+        "forward_overflow_rejection_throws": true,
+        "forward_overflow_rejection_error": "[OutOfBounds] Sequence exceeds KVCache max_seq_len=8",
+        "reset_slot_isolates_other_batch_slot": true,
+        "reset_all_clears_all_slots": true,
+        "exact_capacity_fit_passed": true,
+        "exact_capacity_plus1_throws": true,
+        "exact_capacity_plus1_error": "[OutOfBounds] Sequence exceeds KVCache max_seq_len=8"
+      },
+      "sequence_length_regimes": [
+        {
+          "regime": "short_5tok",
+          "prompt_len": 5,
+          "decode_steps": 4,
+          "final_seq_len": 9,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            260,
+            3575,
+            282,
+            260
+          ],
+          "uncached_generated_ids": [
+            260,
+            3575,
+            282,
+            260
+          ],
+          "max_abs_diff_across_all_steps": 1.33514404297e-05,
+          "min_cosine_across_all_steps": 0.999999999999,
+          "cached_prefill_ms": 26.8696,
+          "cached_decode_total_ms": 80.9258,
+          "uncached_final_ms": 21.5278,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 260,
+            "argmax_b": 260,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 1.33514404297e-05,
+            "mean_abs_diff": 2.01642463556e-06,
+            "rmse": 2.55251014608e-06,
+            "cosine_similarity": 1,
+            "argmax_a": 1798,
+            "argmax_b": 1798,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": false,
+            "any_non_finite": false
+          }
+        },
+        {
+          "regime": "medium_35tok",
+          "prompt_len": 35,
+          "decode_steps": 4,
+          "final_seq_len": 39,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            817,
+            30,
+            198,
+            198
+          ],
+          "uncached_generated_ids": [
+            817,
+            30,
+            198,
+            198
+          ],
+          "max_abs_diff_across_all_steps": 1.52587890625e-05,
+          "min_cosine_across_all_steps": 1,
+          "cached_prefill_ms": 51.2039,
+          "cached_decode_total_ms": 79.6661,
+          "uncached_final_ms": 48.7579,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 817,
+            "argmax_b": 817,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 1.14440917969e-05,
+            "mean_abs_diff": 1.99039883834e-06,
+            "rmse": 2.59683269455e-06,
+            "cosine_similarity": 1,
+            "argmax_a": 504,
+            "argmax_b": 504,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": false,
+            "any_non_finite": false
+          }
+        },
+        {
+          "regime": "long_256tok",
+          "prompt_len": 252,
+          "decode_steps": 4,
+          "final_seq_len": 256,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            3197,
+            30,
+            41554,
+            2978
+          ],
+          "uncached_generated_ids": [
+            3197,
+            30,
+            41554,
+            2978
+          ],
+          "max_abs_diff_across_all_steps": 1.71661376953e-05,
+          "min_cosine_across_all_steps": 1,
+          "cached_prefill_ms": 342.0126,
+          "cached_decode_total_ms": 93.7035,
+          "uncached_final_ms": 347.5448,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 3197,
+            "argmax_b": 3197,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 1.71661376953e-05,
+            "mean_abs_diff": 2.77528306469e-06,
+            "rmse": 3.45508349373e-06,
+            "cosine_similarity": 1,
+            "argmax_a": 260,
+            "argmax_b": 260,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": false,
+            "any_non_finite": false
+          }
+        }
+      ],
+      "chunked_prefill_and_last_token_only": {
+        "chunk1_len": 9,
+        "chunk2_len": 7,
+        "total_len": 16,
+        "chunk1_kv_immutable_after_chunk2": true,
+        "chunk_seq_len_exact": true,
+        "chunked_cached_vs_full_uncached": {
+          "max_abs_diff": 1.71661376953e-05,
+          "mean_abs_diff": 2.59155179568e-06,
+          "rmse": 3.31457683589e-06,
+          "cosine_similarity": 1,
+          "argmax_a": 284,
+          "argmax_b": 284,
+          "argmax_match": true,
+          "top5_overlap": 5,
+          "bit_exact": false,
+          "any_non_finite": false
+        },
+        "last_token_only_vs_full_last_row": {
+          "max_abs_diff": 1.71661376953e-05,
+          "mean_abs_diff": 1.76810741929e-06,
+          "rmse": 2.32788884061e-06,
+          "cosine_similarity": 1,
+          "argmax_a": 284,
+          "argmax_b": 284,
+          "argmax_match": true,
+          "top5_overlap": 5,
+          "bit_exact": false,
+          "any_non_finite": false
+        }
+      },
+      "causal_masking_verification": {
+        "seq_len": 16,
+        "perturb_start_pos": 8,
+        "prefix_positions_0_to_7_bit_exact": true,
+        "prefix_max_abs_diff": 0,
+        "suffix_positions_8_to_15_all_changed": true,
+        "suffix_min_max_abs_diff": 19.9631099701,
+        "kv_prefill_deterministic_bit_exact": true,
+        "kv_prefix_unchanged_after_base_step8": true,
+        "kv_prefix_unchanged_after_pert_step8": true,
+        "kv_step8_base_vs_pert_max_abs_diff": 28.3365011215
+      }
+    },
+    "smollm2_135m_cpu_scalar": {
+      "model_path": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-135M",
+      "backend": "cpu_scalar",
+      "load_ms": 177.7901,
+      "config": {
+        "num_hidden_layers": 30,
+        "num_key_value_heads": 3,
+        "head_dim": 64,
+        "vocab_size": 49152
+      },
+      "unit_and_boundary_tests": {
+        "empty_cache_init_passed": true,
+        "empty_buffers_zero_initialized": true,
+        "expected_memory_bytes": 1474560,
+        "actual_memory_bytes": 1474560,
+        "def018_get_k_allows_uncommitted_read": true,
+        "def018_uncommitted_slots_all_zero": true,
+        "def018_note": "Confirmed DEF-018: get_k/get_v(valid_len=16) succeeded while seq_len(0)==0, returning zero-initialized uncommitted slots.",
+        "get_k_over_max_seq_len_throws": true,
+        "get_k_over_max_seq_len_error": "[OutOfBounds] KVCache::get_k valid_len 17 out of bounds (0, 16]",
+        "get_k_zero_len_throws": true,
+        "get_k_zero_len_error": "[OutOfBounds] KVCache::get_k valid_len 0 out of bounds (0, 16]",
+        "kv_update_gap_rejection_throws": true,
+        "kv_update_gap_rejection_error": "[OutOfBounds] KV cache start_pos exceeds current cached seq_len (gap not permitted)",
+        "forward_gap_rejection_throws": true,
+        "forward_gap_rejection_error": "[OutOfBounds] KV cache start_pos exceeds current cached seq_len (gap not permitted)",
+        "kv_update_overflow_rejection_throws": true,
+        "kv_update_overflow_rejection_error": "[OutOfBounds] KVCache::update range [5, 5+4) exceeds max_seq_len=8",
+        "forward_overflow_rejection_throws": true,
+        "forward_overflow_rejection_error": "[OutOfBounds] Sequence exceeds KVCache max_seq_len=8",
+        "reset_slot_isolates_other_batch_slot": true,
+        "reset_all_clears_all_slots": true,
+        "exact_capacity_fit_passed": true,
+        "exact_capacity_plus1_throws": true,
+        "exact_capacity_plus1_error": "[OutOfBounds] Sequence exceeds KVCache max_seq_len=8"
+      },
+      "sequence_length_regimes": [
+        {
+          "regime": "short_5tok",
+          "prompt_len": 5,
+          "decode_steps": 4,
+          "final_seq_len": 9,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            260,
+            3575,
+            282,
+            260
+          ],
+          "uncached_generated_ids": [
+            260,
+            3575,
+            282,
+            260
+          ],
+          "max_abs_diff_across_all_steps": 0,
+          "min_cosine_across_all_steps": 1,
+          "cached_prefill_ms": 528.819,
+          "cached_decode_total_ms": 528.5541,
+          "uncached_final_ms": 932.155,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 260,
+            "argmax_b": 260,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 1798,
+            "argmax_b": 1798,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          }
+        },
+        {
+          "regime": "medium_35tok",
+          "prompt_len": 35,
+          "decode_steps": 4,
+          "final_seq_len": 39,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            817,
+            30,
+            198,
+            198
+          ],
+          "uncached_generated_ids": [
+            817,
+            30,
+            198,
+            198
+          ],
+          "max_abs_diff_across_all_steps": 0,
+          "min_cosine_across_all_steps": 1,
+          "cached_prefill_ms": 3685.5708,
+          "cached_decode_total_ms": 534.0176,
+          "uncached_final_ms": 4026.755,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 817,
+            "argmax_b": 817,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 504,
+            "argmax_b": 504,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          }
+        },
+        {
+          "regime": "long_128tok",
+          "prompt_len": 124,
+          "decode_steps": 4,
+          "final_seq_len": 128,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            12316,
+            2433,
+            6388,
+            338
+          ],
+          "uncached_generated_ids": [
+            12316,
+            2433,
+            6388,
+            338
+          ],
+          "max_abs_diff_across_all_steps": 0,
+          "min_cosine_across_all_steps": 1,
+          "cached_prefill_ms": 12893.5839,
+          "cached_decode_total_ms": 542.274,
+          "uncached_final_ms": 13424.9801,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 12316,
+            "argmax_b": 12316,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 1533,
+            "argmax_b": 1533,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          }
+        }
+      ],
+      "chunked_prefill_and_last_token_only": {
+        "chunk1_len": 9,
+        "chunk2_len": 7,
+        "total_len": 16,
+        "chunk1_kv_immutable_after_chunk2": true,
+        "chunk_seq_len_exact": true,
+        "chunked_cached_vs_full_uncached": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0,
+          "rmse": 0,
+          "cosine_similarity": 1,
+          "argmax_a": 284,
+          "argmax_b": 284,
+          "argmax_match": true,
+          "top5_overlap": 5,
+          "bit_exact": true,
+          "any_non_finite": false
+        },
+        "last_token_only_vs_full_last_row": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0,
+          "rmse": 0,
+          "cosine_similarity": 1,
+          "argmax_a": 284,
+          "argmax_b": 284,
+          "argmax_match": true,
+          "top5_overlap": 5,
+          "bit_exact": true,
+          "any_non_finite": false
+        }
+      },
+      "causal_masking_verification": {
+        "seq_len": 16,
+        "perturb_start_pos": 8,
+        "prefix_positions_0_to_7_bit_exact": true,
+        "prefix_max_abs_diff": 0,
+        "suffix_positions_8_to_15_all_changed": true,
+        "suffix_min_max_abs_diff": 19.9631381035,
+        "kv_prefill_deterministic_bit_exact": true,
+        "kv_prefix_unchanged_after_base_step8": true,
+        "kv_prefix_unchanged_after_pert_step8": true,
+        "kv_step8_base_vs_pert_max_abs_diff": 28.3365507126
+      }
+    },
+    "smollm2_1_7b_cpu_avx2": {
+      "model_path": "D:\\FunPlus\\Desktop\\Inference(Attention)\\Models\\SmolLM2-1.7B",
+      "backend": "cpu_avx2",
+      "load_ms": 983.0138,
+      "config": {
+        "num_hidden_layers": 24,
+        "num_key_value_heads": 32,
+        "head_dim": 64,
+        "vocab_size": 49152
+      },
+      "unit_and_boundary_tests": {
+        "empty_cache_init_passed": true,
+        "empty_buffers_zero_initialized": true,
+        "expected_memory_bytes": 12582912,
+        "actual_memory_bytes": 12582912,
+        "def018_get_k_allows_uncommitted_read": true,
+        "def018_uncommitted_slots_all_zero": true,
+        "def018_note": "Confirmed DEF-018: get_k/get_v(valid_len=16) succeeded while seq_len(0)==0, returning zero-initialized uncommitted slots.",
+        "get_k_over_max_seq_len_throws": true,
+        "get_k_over_max_seq_len_error": "[OutOfBounds] KVCache::get_k valid_len 17 out of bounds (0, 16]",
+        "get_k_zero_len_throws": true,
+        "get_k_zero_len_error": "[OutOfBounds] KVCache::get_k valid_len 0 out of bounds (0, 16]",
+        "kv_update_gap_rejection_throws": true,
+        "kv_update_gap_rejection_error": "[OutOfBounds] KV cache start_pos exceeds current cached seq_len (gap not permitted)",
+        "forward_gap_rejection_throws": true,
+        "forward_gap_rejection_error": "[OutOfBounds] KV cache start_pos exceeds current cached seq_len (gap not permitted)",
+        "kv_update_overflow_rejection_throws": true,
+        "kv_update_overflow_rejection_error": "[OutOfBounds] KVCache::update range [5, 5+4) exceeds max_seq_len=8",
+        "forward_overflow_rejection_throws": true,
+        "forward_overflow_rejection_error": "[OutOfBounds] Sequence exceeds KVCache max_seq_len=8",
+        "reset_slot_isolates_other_batch_slot": true,
+        "reset_all_clears_all_slots": true,
+        "exact_capacity_fit_passed": true,
+        "exact_capacity_plus1_throws": true,
+        "exact_capacity_plus1_error": "[OutOfBounds] Sequence exceeds KVCache max_seq_len=8"
+      },
+      "sequence_length_regimes": [
+        {
+          "regime": "short_5tok",
+          "prompt_len": 5,
+          "decode_steps": 4,
+          "final_seq_len": 9,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            7042,
+            30,
+            198,
+            198
+          ],
+          "uncached_generated_ids": [
+            7042,
+            30,
+            198,
+            198
+          ],
+          "max_abs_diff_across_all_steps": 4.67300415039e-05,
+          "min_cosine_across_all_steps": 0.999999999998,
+          "cached_prefill_ms": 450.7979,
+          "cached_decode_total_ms": 969.0536,
+          "uncached_final_ms": 456.8682,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 7042,
+            "argmax_b": 7042,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 1.33514404297e-05,
+            "mean_abs_diff": 1.54037782825e-06,
+            "rmse": 1.99262321794e-06,
+            "cosine_similarity": 1,
+            "argmax_a": 504,
+            "argmax_b": 504,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": false,
+            "any_non_finite": false
+          }
+        },
+        {
+          "regime": "medium_35tok",
+          "prompt_len": 35,
+          "decode_steps": 4,
+          "final_seq_len": 39,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            817,
+            30,
+            198,
+            198
+          ],
+          "uncached_generated_ids": [
+            817,
+            30,
+            198,
+            198
+          ],
+          "max_abs_diff_across_all_steps": 2.28881835938e-05,
+          "min_cosine_across_all_steps": 0.999999999999,
+          "cached_prefill_ms": 906.3223,
+          "cached_decode_total_ms": 931.0505,
+          "uncached_final_ms": 1047.9313,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 817,
+            "argmax_b": 817,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 1.52587890625e-05,
+            "mean_abs_diff": 2.11819284838e-06,
+            "rmse": 2.68055996713e-06,
+            "cosine_similarity": 1,
+            "argmax_a": 49,
+            "argmax_b": 49,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": false,
+            "any_non_finite": false
+          }
+        },
+        {
+          "regime": "long_128tok",
+          "prompt_len": 124,
+          "decode_steps": 4,
+          "final_seq_len": 128,
+          "seq_len_progression_exact": true,
+          "kv_prefix_immutable_all_layers": true,
+          "kv_prev_immutable_all_layers": true,
+          "all_steps_argmax_match": true,
+          "cached_generated_ids": [
+            12316,
+            2433,
+            6388,
+            338
+          ],
+          "uncached_generated_ids": [
+            12316,
+            2433,
+            6388,
+            338
+          ],
+          "max_abs_diff_across_all_steps": 2.00271606445e-05,
+          "min_cosine_across_all_steps": 0.999999999999,
+          "cached_prefill_ms": 1737.9387,
+          "cached_decode_total_ms": 1067.2046,
+          "uncached_final_ms": 1863.9058,
+          "prefill_cached_vs_uncached": {
+            "max_abs_diff": 0,
+            "mean_abs_diff": 0,
+            "rmse": 0,
+            "cosine_similarity": 1,
+            "argmax_a": 12316,
+            "argmax_b": 12316,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": true,
+            "any_non_finite": false
+          },
+          "final_step_cached_vs_uncached": {
+            "max_abs_diff": 2.00271606445e-05,
+            "mean_abs_diff": 3.57427870767e-06,
+            "rmse": 4.4399154024e-06,
+            "cosine_similarity": 0.999999999999,
+            "argmax_a": 1533,
+            "argmax_b": 1533,
+            "argmax_match": true,
+            "top5_overlap": 5,
+            "bit_exact": false,
+            "any_non_finite": false
+          }
+        }
+      ],
+      "chunked_prefill_and_last_token_only": {
+        "chunk1_len": 9,
+        "chunk2_len": 7,
+        "total_len": 16,
+        "chunk1_kv_immutable_after_chunk2": true,
+        "chunk_seq_len_exact": true,
+        "chunked_cached_vs_full_uncached": {
+          "max_abs_diff": 2.47955322266e-05,
+          "mean_abs_diff": 3.26238417377e-06,
+          "rmse": 4.23093208667e-06,
+          "cosine_similarity": 1,
+          "argmax_a": 284,
+          "argmax_b": 284,
+          "argmax_match": true,
+          "top5_overlap": 5,
+          "bit_exact": false,
+          "any_non_finite": false
+        },
+        "last_token_only_vs_full_last_row": {
+          "max_abs_diff": 2.47955322266e-05,
+          "mean_abs_diff": 2.11817435532e-06,
+          "rmse": 2.96292559902e-06,
+          "cosine_similarity": 1,
+          "argmax_a": 284,
+          "argmax_b": 284,
+          "argmax_match": true,
+          "top5_overlap": 5,
+          "bit_exact": false,
+          "any_non_finite": false
+        }
+      },
+      "causal_masking_verification": {
+        "seq_len": 16,
+        "perturb_start_pos": 8,
+        "prefix_positions_0_to_7_bit_exact": true,
+        "prefix_max_abs_diff": 0,
+        "suffix_positions_8_to_15_all_changed": true,
+        "suffix_min_max_abs_diff": 13.0895490646,
+        "kv_prefill_deterministic_bit_exact": true,
+        "kv_prefix_unchanged_after_base_step8": true,
+        "kv_prefix_unchanged_after_pert_step8": true,
+        "kv_step8_base_vs_pert_max_abs_diff": 20.1870498657
+      }
+    }
+  },
+  "python_sdk_kv_lifecycle": {
+    "smollm2_135m": {
+      "prompt_a_run1_ids": [
+        260,
+        3575,
+        282,
+        260,
+        1798,
+        30,
+        198,
+        198
+      ],
+      "prompt_a_run2_ids": [
+        260,
+        3575,
+        282,
+        260,
+        1798,
+        30,
+        198,
+        198
+      ],
+      "prompt_a_run3_ids": [
+        260,
+        3575,
+        282,
+        260,
+        1798,
+        30,
+        198,
+        198
+      ],
+      "interleaved_repeatability_bit_exact": true,
+      "temp_tensor_unfreed_bytes_across_5_runs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_runs_zero_unfreed_temp_bytes": true,
+      "memory_lifecycle_bytes": {
+        "before_load": {
+          "available": true,
+          "current_rss_bytes": 31596544,
+          "peak_rss_bytes": 31596544,
+          "private_bytes": 393830400,
+          "pagefile_bytes": 393830400,
+          "peak_pagefile_bytes": 393830400
+        },
+        "after_load": {
+          "available": true,
+          "current_rss_bytes": 214020096,
+          "peak_rss_bytes": 214020096,
+          "private_bytes": 519835648,
+          "pagefile_bytes": 519835648,
+          "peak_pagefile_bytes": 519835648
+        },
+        "after_gen1": {
+          "available": true,
+          "current_rss_bytes": 428613632,
+          "peak_rss_bytes": 428613632,
+          "private_bytes": 521973760,
+          "pagefile_bytes": 521973760,
+          "peak_pagefile_bytes": 521973760
+        },
+        "after_gen5": {
+          "available": true,
+          "current_rss_bytes": 430215168,
+          "peak_rss_bytes": 430215168,
+          "private_bytes": 522768384,
+          "pagefile_bytes": 522768384,
+          "peak_pagefile_bytes": 522768384
+        },
+        "after_pool_clear": {
+          "available": true,
+          "current_rss_bytes": 430215168,
+          "peak_rss_bytes": 430215168,
+          "private_bytes": 522768384,
+          "pagefile_bytes": 522768384,
+          "peak_pagefile_bytes": 522768384
+        },
+        "after_unload": {
+          "available": true,
+          "current_rss_bytes": 80171008,
+          "peak_rss_bytes": 764035072,
+          "private_bytes": 473722880,
+          "pagefile_bytes": 473722880,
+          "peak_pagefile_bytes": 857382912
+        }
+      },
+      "pool_lifecycle": {
+        "before_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "after_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "after_gen5": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 9536,
+          "peak_in_use_bytes": 6208,
+          "pool_hits": 5991,
+          "pool_misses": 9,
+          "total_allocated_bytes": 9536
+        },
+        "after_pool_clear": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 6208,
+          "pool_hits": 5991,
+          "pool_misses": 9,
+          "total_allocated_bytes": 9536
+        }
+      }
+    },
+    "smollm2_1_7b": {
+      "prompt_a_run1_ids": [
+        7042,
+        30,
+        198,
+        198,
+        504,
+        3575,
+        282,
+        260
+      ],
+      "prompt_a_run2_ids": [
+        7042,
+        30,
+        198,
+        198,
+        504,
+        3575,
+        282,
+        260
+      ],
+      "prompt_a_run3_ids": [
+        7042,
+        30,
+        198,
+        198,
+        504,
+        3575,
+        282,
+        260
+      ],
+      "interleaved_repeatability_bit_exact": true,
+      "temp_tensor_unfreed_bytes_across_5_runs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_runs_zero_unfreed_temp_bytes": true,
+      "memory_lifecycle_bytes": {
+        "before_load": {
+          "available": true,
+          "current_rss_bytes": 31559680,
+          "peak_rss_bytes": 31559680,
+          "private_bytes": 393961472,
+          "pagefile_bytes": 393961472,
+          "peak_pagefile_bytes": 393961472
+        },
+        "after_load": {
+          "available": true,
+          "current_rss_bytes": 648445952,
+          "peak_rss_bytes": 648445952,
+          "private_bytes": 816574464,
+          "pagefile_bytes": 816574464,
+          "peak_pagefile_bytes": 816574464
+        },
+        "after_gen1": {
+          "available": true,
+          "current_rss_bytes": 3870121984,
+          "peak_rss_bytes": 3875979264,
+          "private_bytes": 816709632,
+          "pagefile_bytes": 816709632,
+          "peak_pagefile_bytes": 822738944
+        },
+        "after_gen5": {
+          "available": true,
+          "current_rss_bytes": 3871219712,
+          "peak_rss_bytes": 3877670912,
+          "private_bytes": 818565120,
+          "pagefile_bytes": 818565120,
+          "peak_pagefile_bytes": 823857152
+        },
+        "after_pool_clear": {
+          "available": true,
+          "current_rss_bytes": 3871219712,
+          "peak_rss_bytes": 3877670912,
+          "private_bytes": 818565120,
+          "pagefile_bytes": 818565120,
+          "peak_pagefile_bytes": 823857152
+        },
+        "after_unload": {
+          "available": true,
+          "current_rss_bytes": 69951488,
+          "peak_rss_bytes": 4208353280,
+          "private_bytes": 436797440,
+          "pagefile_bytes": 436797440,
+          "peak_pagefile_bytes": 1155776512
+        }
+      },
+      "pool_lifecycle": {
+        "before_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "after_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "after_gen5": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 9536,
+          "peak_in_use_bytes": 6208,
+          "pool_hits": 4791,
+          "pool_misses": 9,
+          "total_allocated_bytes": 9536
+        },
+        "after_pool_clear": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 6208,
+          "pool_hits": 4791,
+          "pool_misses": 9,
+          "total_allocated_bytes": 9536
+        }
+      }
+    }
+  },
+  "direct_operator_parity": {
+    "rope_consistency": {
+      "cpu_avx2": {
+        "prefill_max_abs_diff": 0.0,
+        "decode_max_abs_diff": 0.0,
+        "bit_exact": true
+      },
+      "cpu_scalar": {
+        "prefill_max_abs_diff": 0.0,
+        "decode_max_abs_diff": 0.0,
+        "bit_exact": true
+      },
+      "avx2_vs_scalar_max_abs_diff": 4.76837158203125e-07
+    },
+    "attention_parity": {
+      "prefill_gqa_80": {
+        "tiled_avx2_vs_fp64_ref_max_abs": 3.788718422326198e-08,
+        "naive_avx2_vs_fp64_ref_max_abs": 5.46233696052667e-08,
+        "tiled_scalar_vs_fp64_ref_max_abs": 4.191047570101247e-08,
+        "tiled_vs_naive_avx2_max_abs": 5.960464477539063e-08
+      },
+      "decode_gqa_1_of_80": {
+        "tiled_avx2_vs_fp64_ref_max_abs": 2.1121935089851718e-08,
+        "naive_avx2_vs_fp64_ref_max_abs": 2.793367252784673e-08,
+        "tiled_scalar_vs_fp64_ref_max_abs": 2.1121935089851718e-08,
+        "tiled_vs_naive_avx2_max_abs": 2.9802322387695312e-08
+      },
+      "chunked_mha_16_of_96": {
+        "tiled_avx2_vs_fp64_ref_max_abs": 2.9019231365112752e-08,
+        "naive_avx2_vs_fp64_ref_max_abs": 3.162369509659979e-08,
+        "tiled_scalar_vs_fp64_ref_max_abs": 3.545206086336128e-08,
+        "tiled_vs_naive_avx2_max_abs": 3.3527612686157227e-08
+      }
+    }
+  },
+  "summary_verdict": {
+    "empty_init_passed_all_models": true,
+    "gap_and_overflow_rejection_passed": true,
+    "exact_capacity_fit_and_plus1_rejection_passed": true,
+    "reset_and_slot_isolation_passed": true,
+    "kv_immutability_across_decode_steps_bit_exact": true,
+    "causal_masking_bit_exact_zero_future_leak": true,
+    "sequential_request_repeatability_bit_exact": true,
+    "zero_unfreed_temp_tensors": true,
+    "def018_empirically_confirmed": true
+  }
+}

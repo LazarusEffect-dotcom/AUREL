@@ -1,0 +1,285 @@
+{
+  "audit_phase": "Phase VII — Regression Testing (Existing Suites, Unmodified)",
+  "generated_at_utc": "2026-12-31T03:56:00+00:00",
+  "workspace_root": "D:\\FunPlus\\Desktop\\Inference(Attention)",
+  "overall_summary": {
+    "cpp_ctest_total": 89,
+    "cpp_ctest_passed": 89,
+    "cpp_ctest_failed": 0,
+    "cpp_ctest_skipped": 0,
+    "pytest_collected": 121,
+    "pytest_passed": 121,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "pytest_errors": 0,
+    "standalone_scripts_executed": 1,
+    "standalone_scripts_passed": 1,
+    "standalone_scripts_failed": 0,
+    "cli_smoke_commands_executed": 7,
+    "cli_smoke_commands_passed": 7,
+    "cli_smoke_commands_failed": 0,
+    "all_executed_suites_passed": true
+  },
+  "runs": [
+    {
+      "id": "cpp_ctest_full",
+      "category": "cpp_gtest_ctest",
+      "command": "E:\\js.bsic\\Lib\\site-packages\\cmake\\data\\bin\\ctest.exe --test-dir build --output-on-failure",
+      "exit_code": 0,
+      "duration_sec": 37.668,
+      "ctest_reported_real_sec": 37.59,
+      "total": 89,
+      "passed": 89,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "log_path": "Complete_1\\results\\logs\\phase7_ctest.log",
+      "notes": [
+        "100% tests passed out of 89 across all 6 C++ GoogleTest binaries.",
+        "Test #27 LoadersSecurityTest.SafetensorsValidMultiDtypeAndZeroCopy PASSED in 0.11s (also 5 ms via direct binary execution).",
+        "Test #74 RuntimeHardeningRegressionTest.RealSmolLM2PhaseCFullVsCachedMultiTileEquivalence PASSED in 32.82s (real SmolLM2-135M full vs cached multi-tile equivalence)."
+      ]
+    },
+    {
+      "id": "cpp_gtest_direct_skip_audit",
+      "category": "cpp_gtest_direct",
+      "command": "Direct execution of aurel_test_tensor_core.exe, aurel_test_backends_quant.exe, aurel_test_loaders_security.exe, aurel_test_tokenizer.exe, aurel_test_profiler.exe, and aurel_test_architectures.exe --gtest_filter=-*RealSmolLM2*",
+      "exit_code": 0,
+      "total": 88,
+      "passed": 88,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "log_path": "Complete_1\\results\\logs\\phase7_gtest_details.log",
+      "per_binary_breakdown": {
+        "build\\aurel_test_tensor_core.exe": { "passed": 12, "failed": 0, "skipped": 0, "exit_code": 0 },
+        "build\\aurel_test_backends_quant.exe": { "passed": 14, "failed": 0, "skipped": 0, "exit_code": 0 },
+        "build\\aurel_test_loaders_security.exe": { "passed": 11, "failed": 0, "skipped": 0, "exit_code": 0 },
+        "build\\aurel_test_tokenizer.exe": { "passed": 7, "failed": 0, "skipped": 0, "exit_code": 0 },
+        "build\\aurel_test_profiler.exe": { "passed": 6, "failed": 0, "skipped": 0, "exit_code": 0 },
+        "build\\aurel_test_architectures.exe (--gtest_filter=-*RealSmolLM2*)": { "passed": 38, "failed": 0, "skipped": 0, "exit_code": 0 }
+      },
+      "notes": [
+        "Confirmed zero GTEST_SKIP() occurrences across all 88 direct tests; test #89 (RealSmolLM2PhaseCFullVsCachedMultiTileEquivalence) ran for 32.82s and passed in CTest."
+      ]
+    },
+    {
+      "id": "pytest_collect_only",
+      "category": "python_pytest_collection",
+      "command": "E:\\js.bsic\\python.exe -m pytest --collect-only",
+      "exit_code": 0,
+      "duration_sec": 26.651,
+      "pytest_reported_sec": 24.54,
+      "collected": 121,
+      "warnings": 1,
+      "log_path": "Complete_1\\results\\logs\\phase7_pytest_collect.log",
+      "notes": [
+        "Collected 121 tests total: 72 in tests/unit, 15 in tests/integration, 34 in tests/compatibility. Standalone 1.7B scripts (test_generation_parity_1_7b.py, test_kv_cache_parity_1_7b.py) define no pytest test_* functions and collected 0 items."
+      ]
+    },
+    {
+      "id": "pytest_unit",
+      "category": "python_pytest",
+      "command": "E:\\js.bsic\\python.exe -m pytest tests/unit -v -ra",
+      "exit_code": 0,
+      "duration_sec": 4.67,
+      "pytest_reported_sec": 3.82,
+      "total": 72,
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "warnings": 1,
+      "log_path": "Complete_1\\results\\logs\\phase7_pytest_unit.log",
+      "modules": [
+        "tests/unit/test_profiler.py (5 passed)",
+        "tests/unit/test_python_reference.py (29 passed)",
+        "tests/unit/test_pytorch_importer.py (15 passed)",
+        "tests/unit/test_tokenizer_hf_reference.py (23 passed, including real SmolLM2-135M tokenizer exact ID parity)"
+      ]
+    },
+    {
+      "id": "pytest_integration",
+      "category": "python_pytest",
+      "command": "E:\\js.bsic\\python.exe -m pytest tests/integration -v -ra",
+      "exit_code": 0,
+      "duration_sec": 4.619,
+      "pytest_reported_sec": 3.68,
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "warnings": 1,
+      "log_path": "Complete_1\\results\\logs\\phase7_pytest_integration.log",
+      "modules": [
+        "tests/integration/test_cli_sdk_http.py (15 passed)"
+      ]
+    },
+    {
+      "id": "pytest_compatibility",
+      "category": "python_pytest",
+      "command": "E:\\js.bsic\\python.exe -m pytest tests/compatibility -v -ra",
+      "exit_code": 0,
+      "duration_sec": 77.57,
+      "pytest_reported_sec": 76.72,
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "warnings": 1,
+      "log_path": "Complete_1\\results\\logs\\phase7_pytest_compatibility.log",
+      "modules": [
+        "tests/compatibility/test_arch_pytorch_ref.py (30 passed across Charlatan v1/v2, Llama-2/3, Qwen2/2.5 in Safetensors/PyTorch/GGUF F32/F16/Q8_0)",
+        "tests/compatibility/test_smollm2_generation_parity.py (4 passed: synthetic BF16 GQA multi-tile + real SmolLM2-135M 5-prompt 32-token greedy parity, logits parity, and KV-cache isolation on both cpu_scalar and cpu_avx2)"
+      ]
+    },
+    {
+      "id": "standalone_smollm2_135m_logits",
+      "category": "python_standalone_135m",
+      "command": "E:\\js.bsic\\python.exe tests\\compare_smollm2_logits.py",
+      "exit_code": 0,
+      "duration_sec": 17.539,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "warnings": 1,
+      "log_path": "Complete_1\\results\\logs\\phase7_smollm2_135m_logits.log",
+      "metrics": {
+        "model": "Models/SmolLM2-135M",
+        "backend": "cpu_scalar",
+        "prompt": "The capital of France is",
+        "token_ids_exact_match": true,
+        "logits_shape": [5, 49152],
+        "max_abs_error": 0.0003383159637451172,
+        "mean_abs_error": 4.0003917092690244e-05,
+        "top5_exact_match": true,
+        "top5_ids": [260, 7042, 3807, 1217, 253]
+      }
+    },
+    {
+      "id": "cli_smoke_tests",
+      "category": "cli_smoke",
+      "exit_code": 0,
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "log_path": "Complete_1\\results\\logs\\phase7_cli_smoke.log",
+      "subcommands": [
+        {
+          "name": "native_cli_help",
+          "command": "build\\aurel_cli.exe --help",
+          "exit_code": 0,
+          "duration_sec": 0.033
+        },
+        {
+          "name": "python_cli_help",
+          "command": "E:\\js.bsic\\python.exe -m cli.aurel_cli --help",
+          "exit_code": 0,
+          "duration_sec": 0.113
+        },
+        {
+          "name": "native_cli_inspect_135m",
+          "command": "build\\aurel_cli.exe inspect Models\\SmolLM2-135M",
+          "exit_code": 0,
+          "duration_sec": 0.026
+        },
+        {
+          "name": "python_cli_inspect_135m",
+          "command": "E:\\js.bsic\\python.exe -m cli.aurel_cli inspect Models\\SmolLM2-135M --json",
+          "exit_code": 0,
+          "duration_sec": 0.139
+        },
+        {
+          "name": "native_bench_help",
+          "command": "build\\aurel_bench.exe --help",
+          "exit_code": 0,
+          "duration_sec": 0.176
+        },
+        {
+          "name": "native_cli_capabilities",
+          "command": "build\\aurel_cli.exe capabilities",
+          "exit_code": 0,
+          "duration_sec": 0.017
+        },
+        {
+          "name": "python_cli_capabilities",
+          "command": "E:\\js.bsic\\python.exe -m cli.aurel_cli capabilities --json",
+          "exit_code": 0,
+          "duration_sec": 0.118
+        }
+      ]
+    }
+  ],
+  "stale_artifact_forensic_note": {
+    "file": "build\\Testing\\Temporary\\LastTestsFailed.log",
+    "file_mtime_local": "2026-12-26 09:20:13",
+    "contents": "19:LoadersSecurityTest.SafetensorsValidMultiDtypeAndZeroCopy",
+    "finding": "Stale CTest artifact from 2026-12-26 (3 days prior to the 2026-12-29 build binaries, when the test was index #19 instead of #27). CTest does not remove LastTestsFailed.log after subsequent 100%-passing runs. Verified live on the current build: test #27 LoadersSecurityTest.SafetensorsValidMultiDtypeAndZeroCopy PASSED in 0.11s via CTest and 5 ms via direct execution."
+  },
+  "warnings_observed": [
+    {
+      "source": "pytest (third-party plugin anyio 4.14.0 on pytest 9.2.0)",
+      "location": "E:\\js.bsic\\Lib\\site-packages\\anyio\\pytest_plugin.py:14",
+      "category": "PytestRemovedIn10Warning",
+      "message": "_pytest.python.CallSpec2 has been renamed to CallSpec. The CallSpec2 alias will be removed in pytest 10.",
+      "aurel_code_defect": false
+    },
+    {
+      "source": "tests\\compare_smollm2_logits.py (transformers 5.12.1)",
+      "location": "tests\\compare_smollm2_logits.py:20",
+      "category": "DeprecationWarning",
+      "message": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!",
+      "aurel_code_defect": false,
+      "note": "Legacy standalone script uses `torch_dtype=torch.float32`; `tests/compatibility/test_smollm2_generation_parity.py` already uses `dtype=torch.float32` with fallback."
+    }
+  ],
+  "standalone_scripts_inventory": [
+    {
+      "path": "tests\\compare_smollm2_logits.py",
+      "target_model": "Models\\SmolLM2-135M",
+      "executed_in_phase7": true,
+      "status": "PASSED",
+      "reason": "Fast (~17.5s) single-prompt SmolLM2-135M HF FP32 vs AUREL cpu_scalar logit check."
+    },
+    {
+      "path": "tests\\compare_smollm2_generation.py",
+      "target_model": "Models\\SmolLM2-135M",
+      "executed_in_phase7": false,
+      "status": "COVERED_BY_PYTEST",
+      "reason": "Checks 5 canonical prompts x 32 greedy tokens on SmolLM2-135M cpu_scalar; already fully covered (both cpu_scalar and cpu_avx2) and passed in tests/compatibility/test_smollm2_generation_parity.py."
+    },
+    {
+      "path": "tests\\diagnose_smollm2_generation_parity.py",
+      "target_model": "Models\\SmolLM2-135M",
+      "executed_in_phase7": false,
+      "status": "DIAGNOSTIC_TOOL_NOT_RUN",
+      "reason": "Interactive teacher-forced per-layer debugging tool rather than a regression test suite."
+    },
+    {
+      "path": "tests\\extended_smollm2_regression.py",
+      "target_model": "Models\\SmolLM2-135M",
+      "executed_in_phase7": false,
+      "status": "DEFERRED_LONG_RUNNING",
+      "reason": "Long-running 135M extended script (32/64/128/256-token generation + 128/256/480-token long-context on cpu_scalar with HF FP32 resident in the same process)."
+    },
+    {
+      "path": "tests\\test_generation_parity_1_7b.py",
+      "target_model": "Models\\SmolLM2-1.7B",
+      "executed_in_phase7": false,
+      "status": "NOT_RUN_HEAVY_1_7B_OFFLOAD",
+      "reason": "Standalone 3-stage CLI (aurel/hf/compare) running SmolLM2-1.7B with HF FP32 disk offload (audit\\fp32_offload, max_memory=2500MiB). Existing outputs preserved in audit\\ and archived to Complete_1\\results\\generation\\."
+    },
+    {
+      "path": "tests\\test_kv_cache_parity_1_7b.py",
+      "target_model": "Models\\SmolLM2-1.7B",
+      "executed_in_phase7": false,
+      "status": "NOT_RUN_HEAVY_1_7B_OFFLOAD",
+      "reason": "Standalone 3-stage CLI (aurel/hf/compare) running SmolLM2-1.7B KV-cache generation with HF FP32 disk offload (audit\\kv_fp32_offload, max_memory=2500MiB). Existing outputs preserved in audit\\ and archived to Complete_1\\results\\kv_cache\\."
+    }
+  ]
+}

@@ -1,0 +1,1033 @@
+================================================================================
+1. REPORT TITLE
+================================================================================
+
+AUREL (Autonomous Universal Runtime & Execution Layer)
+COMPREHENSIVE AUTOMATED TESTING & TECHNICAL AUDIT REPORT (UNMODIFIED BASELINE)
+
+Project Root : D:\FunPlus\Desktop\Inference(Attention)
+Audit Scope  : Phases A through I (Sections 1-14) on the unmodified baseline
+               repository (including the Phase-1 profiler instrumentation, prior
+               to any post-audit optimization edits).
+Audit Mode   : Strictly Read-Only (zero source, build, model, tokenizer, config,
+               or prior audit files modified, created, or deleted; zero packages
+               installed or upgraded; zero Git commits/pushes).
+Audit Agents : 2 dedicated baseline audit agents:
+               - Agent 1: Baseline Static & Security Auditor (Phases A & H,
+                 including CodeRabbit CLI v0.9.8 static analysis)
+               - Agent 2: Baseline Test & Benchmark Auditor (Phases B, C, D, E,
+                 F, and G)
+
+================================================================================
+2. DATE AND TIME
+================================================================================
+
+Report Generated : 2026-12-29 17:46:00 +05:30
+Audit Execution  : 2026-12-29 16:30:00 +05:30 to 17:45:00 +05:30
+Saved Matrix Ref : 2026-12-28 03:35:00 UTC to 03:42:32 UTC
+                   (benchmarks\results\smollm2_profile_matrix_cpu_{scalar,avx2}.json)
+
+================================================================================
+3. MACHINE AND SOFTWARE ENVIRONMENT
+================================================================================
+
+Command Executed (Exit Code: 0):
+  Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version,
+    BuildNumber, OSArchitecture, TotalVisibleMemorySize, FreePhysicalMemory;
+  Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores,
+    NumberOfLogicalProcessors, MaxClockSpeed, Architecture;
+  Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM,
+    DriverVersion, Status, VideoProcessor
+
+Hardware & Operating System:
+  - OS                 : Microsoft Windows 11 Pro, Version 10.0.22621,
+                         Build 22621, 64-bit
+  - Shell              : Windows PowerShell 5.1
+  - CPU                : Intel(R) Core(TM) i5-10400F CPU @ 2.90GHz
+                         (6 physical cores / 12 logical processors, 2904 MHz,
+                         x64 / Architecture 9)
+  - CPU Instruction Set: Verified via CPUID + OS XCR0 runtime check in AUREL:
+                         SSE/AVX/AVX2=True, FMA=True, F16C=True
+  - Physical Memory    : 8,251,024 KiB (~7.87 GiB / 8.06 GB) total;
+                         2,136,856 KiB (~2.04 GiB) free at audit time
+                         (constrains parallel heavy model execution)
+  - GPU                : NVIDIA GeForce GT 730, AdapterRAM 4,293,918,720 B
+                         (~4 GiB), Driver 27.21.14.5671 (NVIDIA-SMI 456.71,
+                         Driver CUDA 11.1, WDDM, 593 MiB / 4096 MiB in use)
+
+CUDA Toolkit Verification (Exit Code: 0):
+  - nvidia-smi         : FOUND at C:\Windows\system32\nvidia-smi.exe (EC=0)
+  - nvcc               : NOT FOUND on PATH
+  - Standard CUDA Dirs : C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA,
+                         C:\CUDA, D:\CUDA, E:\CUDA -> ALL MISSING
+                         (C:\Program Files\NVIDIA Corporation contains only
+                         Installer2)
+  - CUDA/NVIDIA Env    : None set
+  - Classification     : UNSUPPORTED / NOT VERIFIED (no CUDA Toolkit installed;
+                         AUREL_ENABLE_CUDA=OFF)
+
+Build & Compiler Toolchain:
+  - CMake              : cmake version 4.5.1 (EC=0)
+  - Ninja              : 1.13.2.git.kitware.jobserver-pipe-1
+                         at E:/js.bsic/Scripts/ninja.exe (EC=0)
+  - C++ Compiler       : E:/C++/ucrt64/bin/g++.exe
+                         g++.exe (Rev8, Built by MSYS2 project) 15.2.0 (EC=0)
+  - C Compiler         : E:/C++/ucrt64/bin/cc.exe
+
+Python Environment:
+  - Active Interpreter : E:/js.bsic/python.exe -> Python 3.13.2 (EC=0)
+  - Other PATH Pythons : C:\Users\maina\AppData\Local\Microsoft\WindowsApps\python.exe (stub)
+                         E:\C++\ucrt64\bin\python.exe (3.12)
+  - Key Installed Packages (E:/js.bsic/python.exe -m pip list, EC=0):
+      fastapi          0.139.0      pydantic         2.13.4
+      httpx            0.28.1       pytest           9.2.0
+      huggingface_hub  1.33.0       safetensors      0.8.0
+      numpy            2.4.6        setuptools       81.0.0
+      psutil           7.2.2        tokenizers       0.22.2
+      pybind11         3.1.0        torch            2.12.1+cpu
+      transformers     5.12.1       uvicorn          0.49.0
+  - wheel Package      : NOT INSTALLED (`pip show wheel` -> EC=1, WARNING)
+  - CodeRabbit CLI     : C:\Users\maina\AppData\Local\Programs\coderabbit\coderabbit.exe
+                         version 0.9.8, authenticated as LazarusEffect-dotcom (Free)
+
+================================================================================
+4. PROJECT INVENTORY
+================================================================================
+
+Git Repository State (`git rev-parse HEAD`, `git ls-files`, `git status -sb`, EC=0):
+  - HEAD Commit  : 5127104eb9b0662ba7fc3d3c33ea9af443511e88
+                   ("chore: initial AUREL engineering specification documents")
+  - Tracked Files: 4 files only (constraint.md, engineer.md, prompt.md, security.md)
+  - Untracked    : All C++ engine, Python SDK, CLI, server, test, benchmark,
+                   build config, and audit files are untracked (`??`) in Git.
+
+Key Inspected Project Configuration Files:
+  - CMakeLists.txt (246 lines): C++20, FetchContent GoogleTest v1.15.2 (SHA256
+    pinned), per-file `-mavx2 -mfma -mf16c` strictly on avx2_backend.cpp only,
+    optional CUDA/profiling/sanitizers/python/CLI/benchmarks/tests targets.
+  - pyproject.toml (75 lines): `requires = ["setuptools>=68.0", "wheel"]`, zero
+    mandatory runtime dependencies; optional extras declare `psutil>=5.9.0,<7.0.0`
+    and `pybind11>=2.12.0,<3.0.0` (both upper bounds exceeded by installed
+    psutil 7.2.2 and pybind11 3.1.0 -> WARNING).
+  - setup.py (158 lines): ABI-strict EXT_SUFFIX packaging shim for prebuilt
+    _aurel_native extension.
+  - .gitignore (45 lines): Ignores build/, __pycache__/, Models/, *.pyd, etc.
+
+Pre-Existing Audit Folder Contents (Preserved Untouched):
+  - audit\git_status_after_audit.txt  (201 B,     12/28/2026 2:10:04 PM)
+  - audit\phase0_followup.txt         (779,169 B, 12/29/2026 5:17:06 PM)
+  - audit\phase0_inventory.txt        (21,912 B,  12/28/2026 2:09:49 PM)
+  - audit\python_dependencies.txt     (4,693 B,   12/28/2026 2:03:06 PM)
+
+Local Model Assets Inspected:
+  - Models\SmolLM2-135M (HuggingFace Safetensors, BF16, 272 tensors, 1 tied
+    lm_head.weight, 134,515,008 parameters, 269,030,016 B weights,
+    tokenizer.json + config.json)
+
+Compiled Binaries, Libraries & Native Extension Inventory (EC=0):
+  Artifact                                       Size (Bytes)  LastWriteTime
+  --------------------------------------------------------------------------------
+  python\aurel\_aurel_native.cp313-win_amd64.pyd    3,266,560  12/28/2026 09:04:00
+  build\aurel_cli.exe                               1,852,269  12/28/2026 09:03:30
+  build\aurel_bench.exe                             1,816,795  12/28/2026 09:03:30
+  build\aurel_test_architectures.exe                2,918,095  12/28/2026 09:03:40
+  build\aurel_test_profiler.exe                     2,452,880  12/28/2026 09:04:30
+  build\aurel_test_loaders_security.exe             1,931,355  12/28/2026 09:03:34
+  build\aurel_test_backends_quant.exe               1,576,371  12/28/2026 09:03:31
+  build\aurel_test_tensor_core.exe                  1,574,591  12/28/2026 09:03:30
+  build\aurel_test_tokenizer.exe                    1,405,725  12/28/2026 09:03:31
+  build\libaurel_runtime.a                          1,096,514  12/28/2026 09:03:29
+  build\libaurel_core.a                               862,952  12/28/2026 09:03:22
+  build\libaurel_loaders.a                            527,534  12/28/2026 09:03:23
+  build\lib\libgtest.a                                843,092  12/26/2026 20:44:02
+  build\lib\libgmock.a                                165,588  12/26/2026 20:44:02
+  build\lib\libgmock_main.a                             1,836  12/26/2026 20:44:02
+  build\lib\libgtest_main.a                             1,614  12/26/2026 20:44:02
+
+DLL Import Inspection (`E:/C++/ucrt64/bin/objdump.exe -p`, EC=0):
+  - _aurel_native.cp313-win_amd64.pyd:
+      KERNEL32.dll, api-ms-win-crt-*.dll, python313.dll,
+      libwinpthread-1.dll  <-- WARNING: dynamic MSYS2 runtime DLL dependency!
+      (libgcc and libstdc++ were statically linked, but libwinpthread was not)
+  - aurel_cli.exe:
+      KERNEL32.dll, api-ms-win-crt-*.dll,
+      libgcc_s_seh-1.dll, libwinpthread-1.dll, libstdc++-6.dll
+
+Native Extension Import Smoke Test (EC=0 -> PASS):
+  Command:
+    $env:PYTHONPATH = "$PWD\python;$PWD";
+    & 'E:/js.bsic/python.exe' -c "import aurel; print(aurel.__version__, aurel.detect_capabilities())"
+  Output:
+    0.1.0 <BackendCapabilities cpu_avx2=True cpu_fma=True cuda_runtime_available=False>
+
+================================================================================
+5. EXISTING BUILD CONFIGURATION
+================================================================================
+
+Inspected from build\CMakeCache.txt (EC=0):
+  - CMAKE_GENERATOR              : Ninja
+  - CMAKE_MAKE_PROGRAM           : E:/js.bsic/Scripts/ninja.exe
+  - CMAKE_CXX_COMPILER           : E:/C++/ucrt64/bin/g++.exe (GCC 15.2.0)
+  - CMAKE_C_COMPILER             : E:/C++/ucrt64/bin/cc.exe
+  - CMAKE_BUILD_TYPE             : Release
+  - CMAKE_CXX_FLAGS_RELEASE      : -O3 -DNDEBUG
+  - AUREL_BUILD_TESTS            : ON
+  - AUREL_BUILD_BENCHMARKS       : ON
+  - AUREL_BUILD_CLI              : ON
+  - AUREL_BUILD_PYTHON           : ON
+  - AUREL_ENABLE_PROFILING       : ON
+  - AUREL_ENABLE_CUDA            : OFF  (UNSUPPORTED on this host)
+  - AUREL_ENABLE_SANITIZERS      : OFF  (NOT VERIFIED)
+  - Python3_EXECUTABLE           : E:/js.bsic/python.exe
+  - AUREL_PYTHON_DLL             : E:/js.bsic/python313.dll
+  - PYTHON_MODULE_EXTENSION      : .cp313-win_amd64.pyd
+  - pybind11_DIR                 : E:/js.bsic/Lib/site-packages/pybind11/share/cmake/pybind11
+  - AUREL_WINPTHREAD_STATIC      : AUREL_WINPTHREAD_STATIC-NOTFOUND (WARNING:
+                                   E:\C++\ucrt64\lib\libwinpthread.a [90,846 B]
+                                   exists on disk, but CMake find_library missed it)
+
+================================================================================
+6. BUILD VERIFICATION
+================================================================================
+
+Command Executed:
+  cmake --build .\build --parallel 2; Write-Output "EXIT_CODE=$LASTEXITCODE"
+Exit Code : 0
+Output    : ninja: no work to do.
+Status    : PASS (Incremental build valid; all targets up to date; 0 errors)
+
+Warnings / Unverified Items:
+  - Clean-compile compiler warnings : NOT VERIFIED (existing build directory was
+    already up to date, and read-only audit rules prohibited cleaning or forcing
+    a rebuild of baseline binaries).
+  - CUDA compilation                : UNSUPPORTED (AUREL_ENABLE_CUDA=OFF; nvcc
+    not installed).
+  - ASan / UBSan builds             : NOT VERIFIED (AUREL_ENABLE_SANITIZERS=OFF).
+  - Static winpthread linking       : WARNING (AUREL_WINPTHREAD_STATIC-NOTFOUND).
+
+================================================================================
+7. C++ TEST RESULTS
+================================================================================
+
+Test Discovery Command:
+  ctest --test-dir .\build -N
+Exit Code : 0
+Discovered: 87 tests across 6 GoogleTest binaries.
+
+Individual Binary Test Count Cross-Check (`--gtest_list_tests`, all EC=0):
+  1. aurel_test_tensor_core.exe       : 12 tests
+  2. aurel_test_backends_quant.exe    : 13 tests
+  3. aurel_test_loaders_security.exe  : 11 tests
+  4. aurel_test_architectures.exe     : 39 tests
+  5. aurel_test_tokenizer.exe         :  7 tests
+  6. aurel_test_profiler.exe          :  5 tests
+  Total                               : 87 tests (1:1 match with CTest)
+
+Full Sequential Execution Command:
+  ctest --test-dir .\build --output-on-failure
+Exit Code : 0
+Result    : 100% tests passed, 0 tests failed out of 87
+Duration  : Total Test time (real) = 38.26 sec
+Status    : PASS
+
+Slowest Individual C++ Tests:
+  - #73 RuntimeHardeningRegressionTest.RealSmolLM2PhaseCFullVsCachedMultiTileEquivalence : 34.19 s (PASS)
+  - #72 RuntimeHardeningRegressionTest.Bf16GqaLlamaMultiTileKvCacheEquivalenceAndUnlimitedHostLimit : 0.72 s (PASS)
+  - #1  TensorCoreTest.CreationMetadataAndCheckedIndexing : 0.21 s (PASS)
+  - Remaining 84 tests : 0.01 - 0.12 s each (ALL PASS)
+
+Subsystem Coverage Breakdown (All 87 Tests Executed & Passed):
+  - Core (Tensor, metadata, shape validation, overflow, indexing, reshape,
+    slicing, transpose, read-only memory safety, JSON/UTF-8):
+    aurel_test_tensor_core.exe (12/12 PASS)
+  - CPU Backends (Scalar, AVX2, dispatch, scalar vs AVX2 equivalence,
+    unsupported instruction checks, explicit CUDA unavailable rejection):
+    aurel_test_backends_quant.exe (13/13 PASS; CUDA kernel execution itself
+    is UNSUPPORTED)
+  - Data Types & Quantization (FP32, FP16, BF16 bit-level conversions, Q8_0,
+    Q4_0, per-row INT8/INT4 round-trip, linear accuracy, edge cases):
+    aurel_test_backends_quant.exe (covered within 13/13 PASS)
+  - Operators (matmul, linear, RMSNorm, LayerNorm, RoPE half/interleaved,
+    embeddings, naive & tiled Flash-style attention, SwiGLU, GeGLU, SiLU, GELU,
+    softmax, NaN/overflow isolation):
+    aurel_test_tensor_core.exe + aurel_test_backends_quant.exe (PASS)
+  - Memory (MemoryPool alignment/reuse/limits, temporary tensors, MmapFile):
+    aurel_test_backends_quant.exe (PASS)
+  - Model Loaders & Security (Safetensors multi-dtype/zero-copy/sharded/
+    unaligned, GGUF v2/v3, malformed file rejection, deterministic fuzzing,
+    integer overflow, path traversal, string sanitization, resource limits,
+    unsupported RoPE scaling / sliding window / ALiBi rejection):
+    aurel_test_loaders_security.exe (11/11 PASS)
+  - Architectures & Runtime (Llama2/3, Qwen2/3 QK-norm, Charlatan v1/v2,
+    registry, strict bias/tied-embedding checks, KV-cache append/rewind/
+    aliasing/failure atomicity, sampling, autoregressive generation, streaming,
+    cancellation, batching, concurrency/reentrancy, SmolLM2 multi-tile parity):
+    aurel_test_architectures.exe (39/39 PASS)
+  - Tokenizer (Digits individual true/false, Unicode digits, Sequence offsets,
+    SmolLM2 tokenizer.json parity, byte fallback, fail-closed unsupported):
+    aurel_test_tokenizer.exe (7/7 PASS)
+  - Profiler (Windows/POSIX memory API, disabled-by-default & output
+    invariance, layer/step timing consistency, weight/KV/scratch/temp memory
+    tracking, exception cleanup):
+    aurel_test_profiler.exe (5/5 PASS)
+
+================================================================================
+8. PYTHON TEST RESULTS
+================================================================================
+
+Command Executed:
+  $env:PYTHONPATH = "$PWD\python;$PWD";
+  & "E:/js.bsic/python.exe" -m pytest -v
+Exit Code : 0
+Summary   : 121 passed, 0 failed, 0 skipped, 1 warning in 108.87s (0:01:48)
+Status    : PASS (with 1 third-party WARNING)
+
+Warning Observed (Verbatim):
+  E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14:
+  PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  (Originates in third-party package anyio-4.14.0 under pytest-9.2.0; not in
+  AUREL source code.)
+
+Per-File Pytest Breakdown:
+  File                                                Pass  Fail  Skip  Status
+  ----------------------------------------------------------------------------
+  tests/compatibility/test_arch_pytorch_ref.py          30     0     0  PASS
+  tests/compatibility/test_smollm2_generation_parity.py  4     0     0  PASS
+  tests/integration/test_cli_sdk_http.py                15     0     0  PASS
+  tests/unit/test_profiler.py                            5     0     0  PASS
+  tests/unit/test_python_reference.py                   29     0     0  PASS
+  tests/unit/test_pytorch_importer.py                   15     0     0  PASS
+  tests/unit/test_tokenizer_hf_reference.py             23     0     0  PASS
+  ----------------------------------------------------------------------------
+  TOTAL                                                121     0     0  PASS
+
+Direct Python SDK & Native Extension Smoke Verification (EC=0 -> PASS):
+  - aurel.__file__         : D:\FunPlus\Desktop\Inference(Attention)\python\aurel\__init__.py
+  - aurel.__version__      : 0.1.0
+  - _aurel_native.__file__ : D:\FunPlus\Desktop\Inference(Attention)\python\aurel\_aurel_native.cp313-win_amd64.pyd
+  - detect_capabilities()  : cpu_scalar=True, cpu_avx2=True, cpu_fma=True,
+                             cpu_f16c=True, cuda_compiled=False,
+                             cuda_runtime_available=False, cuda_device_count=0
+  - default_backend()      : BackendType.CpuScalar
+  - Tensor.from_numpy -> ops.matmul -> to_numpy : matmul_ok=True
+  - AurelEngine() init     : is_loaded=False (clean)
+
+================================================================================
+9. MODEL COMPATIBILITY RESULTS
+================================================================================
+
+Model Tested: Models\SmolLM2-135M (Real HuggingFace Safetensors Checkpoint)
+  - Format               : safetensors-1 (BF16 weights)
+  - Config Parsing       : 11/11 fields exact match vs HF config.json:
+                           architecture=llama (variant=llama-3),
+                           vocab_size=49152, hidden_size=576,
+                           intermediate_size=1536, num_hidden_layers=30,
+                           num_attention_heads=9, num_key_value_heads=3,
+                           max_position_embeddings=8192,
+                           tie_word_embeddings=True, rope_theta=100000.0,
+                           rms_norm_eps=1e-05 (FP32 9.999999747378752e-06,
+                           rel diff 2.5e-8) -> PASS
+  - Weight Mapping       : AUREL registry = 272 tensors, 134,515,008 params,
+                           269,030,016 B (256.57 MiB BF16). HF state_dict =
+                           273 keys (1 tied lm_head.weight), 134,515,008
+                           unique params -> EXACT MATCH (PASS)
+  - Tokenizer Parity     : Tokenizer.from_tokenizer_json vs HF AutoTokenizer
+                           (vocab_size=49152 == 49152): 5/5 diverse prompts
+                           (prose, digits/decimals, ASCII/code, multiline/tabs,
+                           Unicode combining marks + accents + Greek + Japanese
+                           + emoji) achieved 100% exact token-ID match and 100%
+                           exact decode match -> PASS
+
+Synthetic Multi-Architecture Compatibility (via pytest & C++ tests):
+  - Llama2, Llama3 (GQA), Qwen2 (QKV bias), Qwen3 (QK-norm), Charlatan v1
+    (RMSNorm+SwiGLU), Charlatan v2 (LayerNorm+GeGLU) across Safetensors
+    FP32/FP16, imported PyTorch state_dicts, and GGUF F32/F16/Q8_0 -> 30/30
+    PASS in test_arch_pytorch_ref.py and 39/39 PASS in aurel_test_architectures.
+
+Real-World Compatibility Gaps Identified via Static Audit (NOT tested against
+real third-party Llama-2/3 or Qwen2/2.5/3 checkpoints because only SmolLM2-135M
+is present locally):
+  - Real HF tokenizer.json files for Llama-2/3 and Qwen2/2.5/3 currently fail
+    closed due to unimplemented Split / Metaspace / NFC / TemplateProcessing /
+    SentencePiece decoder stages (see [H-5]).
+  - Real llama.cpp-exported Llama GGUF checkpoints permute Q/K for interleaved
+    RoPE, while gguf_loader.cpp sets rope_interleaved=false (see [H-2]).
+  - SentencePiece GGUF models relying on tokenizer.ggml.scores / token_type are
+    not supported (see [M-6]).
+
+================================================================================
+10. NUMERICAL VALIDATION
+================================================================================
+
+Reference Implementation: Hugging Face Transformers 5.12.1 + PyTorch 2.12.1+cpu
+(torch.float32 reference, strictly used as test oracle — never in runtime).
+
+A. Extended SmolLM2-135M Regression Suite (`tests\extended_smollm2_regression.py`)
+   Command:
+     $env:PYTHONPATH = "$PWD\python;$PWD";
+     & "E:/js.bsic/python.exe" .\tests\extended_smollm2_regression.py
+   Exit Code : 0  (Duration: 5m 56s, Backend: cpu_scalar, Context: 512)
+   Result    : 12/12 PASSED, 0 FAILED (PASS)
+   Load Time : HF 582.11 ms, AUREL 253.96 ms
+
+   1. Generation Length Parity ("The capital of France is", 5 prompt tokens):
+      - 32 tokens  : PASS (Exact token sequence match; HF 1600.04 ms, AUREL 4803.54 ms, 7.78 tok/s)
+      - 64 tokens  : PASS (Exact token sequence match; HF 2876.76 ms, AUREL 9027.98 ms, 7.63 tok/s)
+      - 128 tokens : PASS (Exact token sequence match; HF 6088.57 ms, AUREL 17696.98 ms, 7.51 tok/s)
+      - 256 tokens : PASS (Exact token sequence match; HF 11892.80 ms, AUREL 35333.26 ms, 7.38 tok/s)
+
+   2. Long-Context Generation Parity (16 generated tokens):
+      - 128 prompt tokens (total 144) : PASS (Exact token match; HF 997.65 ms, AUREL 18423.41 ms)
+      - 256 prompt tokens (total 272) : PASS (Exact token match; HF 917.62 ms, AUREL 35065.17 ms)
+      - 480 prompt tokens (total 496) : PASS (Exact token match; HF 1147.59 ms, AUREL 64705.51 ms)
+
+   3. Full-Sequence Logit Parity vs HF float32 (cpu_scalar, tol <= 0.005):
+      - Prompt len   5 : PASS | max_abs=4.196e-5 | mean_abs=8.55e-6  | argmax 260 == 260
+      - Prompt len 128 : PASS | max_abs=4.625e-5 | mean_abs=9.68e-6  | argmax 30 == 30
+      - Prompt len 256 : PASS | max_abs=8.249e-5 | mean_abs=3.073e-5 | argmax 1096 == 1096
+      - Prompt len 480 : PASS | max_abs=1.106e-4 | mean_abs=5.987e-5 | argmax 1096 == 1096
+
+   4. Deterministic Reproducibility (32 tokens):
+      - Run 1 vs Run 2 : PASS (Exact token sequence match)
+
+   Harness WARNING: The standalone regression script printed
+   "Peak process memory: unavailable" from its own ctypes Windows helper
+   (AUREL's native C++ query_process_memory() works cleanly).
+
+B. Dual-Backend (cpu_scalar & cpu_avx2) Logit Error Analysis vs HF float32
+   Executed sequentially (unloading HF before AUREL, Exit Code: 0 -> PASS):
+
+   Backend     Prompt  Max Abs Err  Mean Abs Err  L2 Rel Err  Mean Rel Err  Cosine Sim    Argmax  Top-5
+   -----------------------------------------------------------------------------------------------------
+   cpu_scalar  P=5     4.196e-5     8.55e-6       2.637e-6    1.483e-5      1.0000000000  MATCH   MATCH
+   cpu_scalar  P=128   4.625e-5     9.68e-6       3.835e-6    1.016e-4      0.9999998808  MATCH   MATCH
+   cpu_avx2    P=5     2.623e-5     2.91e-6       9.445e-7    4.637e-6      1.0000001192  MATCH   MATCH
+   cpu_avx2    P=128   3.052e-5     5.77e-6       2.312e-6    6.581e-5      1.0000000000  MATCH   MATCH
+
+   Direct cpu_scalar vs cpu_avx2 Logit Parity:
+   - P=5   : max_abs=4.292e-5, mean_abs=8.60e-6, l2_rel=2.638e-6 (PASS)
+   - P=128 : max_abs=3.874e-5, mean_abs=6.54e-6, l2_rel=2.702e-6 (PASS)
+   Note: Floating-point logits exhibit close numerical agreement (~1e-5 to 1e-4
+   max abs error, expected FP32/BF16 FMA accumulation differences), while greedy
+   argmax, top-5 ordering, and multi-token autoregressive generations match HF
+   token-for-token across all tested lengths (up to 480 prompt / 256 gen).
+
+================================================================================
+11. PERFORMANCE BENCHMARKS
+================================================================================
+
+Hardware : Intel Core i5-10400F (6C/12T, 2.90 GHz, AVX2/FMA/F16C), 8 GB RAM
+OS/Build : Windows 11 x64, GCC 15.2.0 Release (-O3 -DNDEBUG), Profiling ON
+
+A. Native C++ Microbenchmarks (`.\build\aurel_bench.exe --json`, EC=0 -> PASS)
+   - Matmul (FP32):
+       256x256 : Scalar  2.3241 ms (14.44 GFLOPS) | AVX2 0.9873 ms (33.98 GFLOPS) | 2.35x | max_diff=3.58e-7
+       512x512 : Scalar 19.2985 ms (13.91 GFLOPS) | AVX2 7.8784 ms (34.07 GFLOPS) | 2.45x | max_diff=7.15e-7
+   - Linear (262,144 B FP32 baseline):
+       FP32 : Scalar 0.8665 ms | AVX2 0.0471 ms | 18.40x | max_diff=1.13e-6
+       FP16 : Scalar 1.6878 ms | AVX2 0.0635 ms | 26.58x | max_diff=4.15e-4 (2.00x comp)
+       BF16 : Scalar 0.8829 ms | AVX2 0.0839 ms | 10.52x | max_diff=3.52e-3 (2.00x comp)
+       Q8_0 : Scalar 0.6024 ms | AVX2 0.1178 ms |  5.11x | max_diff=7.41e-3 (3.76x comp)
+       Q4_0 : Scalar 0.3896 ms | AVX2 0.1332 ms |  2.92x | max_diff=1.55e-1 (7.11x comp)
+   - Attention (4 heads, head_dim=32):
+       seq=128 : Naive 1.1495 ms ( 65,536 B) | Tiled 0.5822 ms (66,304 B) | 1.97x | max_diff=2.98e-8
+       seq=256 : Naive 4.5201 ms (262,144 B) | Tiled 1.9709 ms (66,304 B) | 2.29x | 3.95x less score scratch
+   - Memory Pool (1000 x 65,536 B):
+       Heap 7.1219 ms | Pool 0.3374 ms | 21.11x | 999 hits / 1 miss (99.90% hit)
+   - Synthetic Transformer (charlatan-v1-bench, cpu_avx2, P=16, G=24):
+       KV-cached 2.2866 ms (11,456.94 tok/s) vs Recompute 7.4351 ms (3,227.92 tok/s) -> 3.25x, exact tokens.
+
+B. Fresh Controlled Sequential SmolLM2-135M Profiling
+   Conditions: Models\SmolLM2-135M, context=512, ignore_eos=True, temp=0.0,
+               seed=42, 1 warmup + 3 measured runs per isolated subprocess (EC=0)
+
+   Metric                      cpu_scalar (P=5,G=16)       cpu_avx2 (P=5,G=16)         Speedup  cpu_avx2 (P=128,G=16)
+   ----------------------------------------------------------------------------------------------------------------------
+   Model Load (ms)             172.08                      172.23                      1.00x    173.05
+   Tokenization mean (ms)      0.0427 (sd 0.0003)          0.0410 (sd 0.0003)          -        0.7728 (sd 0.0311)
+   Warmup Total (ms)           2681.48 (P 686.9, D 1994.1) 487.26 (P 135.4, D 351.4)   5.50x    2484.58 (P 2051.6, D 429.7)
+   Prefill / TTFT mean (ms)    634.65 (med 633.00,         86.49 (med 85.71,           7.34x    1985.00 (med 1988.46,
+                               min 628.52, max 642.42,     min 84.71, max 89.05,                min 1974.23, max 1992.31,
+                               sd 7.09)                    sd 2.27)                             sd 9.52)
+   Decode mean (ms)            1975.90 (med 1962.93,       350.66 (med 351.01,         5.63x    432.23 (med 435.75,
+                               min 1954.87, max 2009.90,   min 349.88, max 351.08,              min 425.04, max 435.90,
+                               sd 29.72)                   sd 0.67)                             sd 6.23)
+   Total Request mean (ms)     2610.85 (med 2596.25,       437.54 (med 437.29,         5.97x    2420.25 (med 2416.60,
+                               min 2583.64, max 2652.67,   min 436.06, max 439.27,              min 2412.76, max 2431.38,
+                               sd 36.76)                   sd 1.62)                             sd 9.83)
+   Prefill tok/s mean          7.88 (sd 0.09)              57.84 (sd 1.50)             7.34x    64.48 (sd 0.31)
+   Decode tok/s mean           8.10 (sd 0.12)              45.63 (sd 0.09)             5.63x    37.02 (sd 0.54)
+
+C. Full Baseline Profiling Matrix (SmolLM2-135M, context=512, ignore_eos=True)
+   Source: benchmarks\results\smollm2_profile_matrix_cpu_{scalar,avx2}.json
+   (1 measured run per cell after sequential load; 5-repeat statistics below)
+
+   P / G    Scalar Pre(ms / t/s)   Scalar Dec(ms / t/s)  AVX2 Pre(ms / t/s)    AVX2 Dec(ms / t/s)   Pre Spd  Dec Spd
+   ------------------------------------------------------------------------------------------------------------------
+     5 / 16    719.81 ( 6.95)       2106.99 ( 7.59)        180.35 (27.72)        457.15 (35.00)       3.99x    4.61x
+     5 / 32    679.40 ( 7.36)       4555.38 ( 7.02)        107.96 (46.32)        909.54 (35.18)       6.29x    5.01x
+   128 / 16  17484.59 ( 7.32)       2192.41 ( 7.30)       2461.63 (52.00)        525.49 (30.45)       7.10x    4.17x
+   128 / 32  17197.40 ( 7.44)       4449.75 ( 7.19)       2372.65 (53.95)       1012.61 (31.60)       7.25x    4.39x
+   256 / 16  34593.50 ( 7.40)       2202.01 ( 7.27)       4814.11 (53.18)        623.30 (25.67)       7.19x    3.53x
+   256 / 32  34277.34 ( 7.47)       4483.79 ( 7.14)       4843.23 (52.86)       1192.42 (26.84)       7.08x    3.76x
+   480 / 16  66244.82 ( 7.25)       2338.91 ( 6.84)       9226.38 (52.02)        665.14 (24.05)       7.18x    3.52x
+   480 / 32  65437.70 ( 7.34)       4931.70 ( 6.49)       9369.77 (51.23)       1386.87 (23.07)       6.98x    3.56x
+
+   5-Repeat Statistical Summary (P=128, G=16, context=512):
+   - cpu_scalar:
+       prefill_ms : mean 17157.74, med 17100.77, min 17073.82, max 17356.37, sd 115.39 (7.46 tok/s)
+       decode_ms  : mean  2143.87, med  2145.07, min  2136.26, max  2149.61, sd   4.96 (7.46 tok/s)
+       total_ms   : mean 19301.63, med 19246.70, min 19218.91, max 19506.01, sd 118.44
+   - cpu_avx2:
+       prefill_ms : mean  2401.20, med  2398.55, min  2382.93, max  2421.82, sd  15.98 (53.31 tok/s, 7.15x)
+       decode_ms  : mean   518.50, med   514.14, min   501.34, max   550.99, sd  19.34 (30.89 tok/s, 4.13x)
+       total_ms   : mean  2919.72, med  2926.81, min  2899.90, max  2933.93, sd  14.57 (6.61x)
+
+   Operator Attribution & Root-Cause Bottlenecks at P=480, G=32:
+   - cpu_scalar prefill (65,437.70 ms):
+       MLP linear + SwiGLU : 37,398.53 ms (57.15%)
+       lm_head projection  : 13,818.47 ms (21.12%)  <-- projects all 480 rows, discards 479
+       Attn QKV + O proj   : 12,074.92 ms (18.45%)
+       Attn tiled kernel   :  2,001.89 ms ( 3.06%)
+   - cpu_avx2 prefill (9,369.77 ms):
+       lm_head projection  :  4,174.23 ms (44.55%)  <-- #1 bottleneck (51.9 GiB DRAM streaming)
+       MLP linear + SwiGLU :  3,436.85 ms (36.68%)  <-- single-threaded 1-row BF16 GEMV
+       Attn QKV + O proj   :  1,073.45 ms (11.45%)
+       Attn tiled kernel   :    563.07 ms ( 6.01%)
+   - cpu_avx2 decode (1,386.87 ms for 32 tokens at P=480):
+       Attn tiled kernel   : 35.65% of decode time (up from 4.87% at P=5), driven
+                             by 148,925 temporary tensor heap allocations (s_tile, pv_prod)
+       MLP                 : 33.23%
+       lm_head             : 18.17%
+
+================================================================================
+12. MEMORY PROFILING
+================================================================================
+
+API: Native Windows K32GetProcessMemoryInfo (PROCESS_MEMORY_COUNTERS_EX) via
+     engine/core/profiler.cpp (verified working; 100% consistent).
+
+Model Weight Residency (SmolLM2-135M):
+  - Registry raw bytes     : 269,030,016 B (256.57 MiB, 272 tensors, 1 tied)
+  - Memory-mapped (mmap)   : 212,336,640 B (202.50 MiB, BF16 weights zero-copy)
+  - Owned FP32 heap copies : 113,386,752 B (108.13 MiB, promoted token_embeddings/lm_head + norms)
+  - Total resident weights : 325,723,392 B (310.63 MiB)
+
+Per-Context Memory Scaling (Baseline Matrix, SmolLM2-135M, context=512):
+  Prompt/Gen  KV-Cache    Peak Live Temp   Temp Allocs (Pre / Dec)   Peak RSS (Scalar / AVX2)  Unfreed
+  ----------------------------------------------------------------------------------------------------
+    5 / 16     0.92 MiB    1.31 MiB           754 /  15,361          398.2 / 398.1 MiB         0 B
+    5 / 32     1.63 MiB    1.31 MiB           754 /  31,745          399.4 / 399.4 MiB         0 B
+  128 / 16     6.33 MiB   24.38 MiB         1,564 /  31,561          428.2 / 428.2 MiB         0 B
+  128 / 32     7.03 MiB   24.38 MiB         1,564 /  65,225          429.1 / 429.4 MiB         0 B
+  256 / 16    11.95 MiB   48.56 MiB         4,804 /  47,761          457.8 / 458.3 MiB         0 B
+  256 / 32    12.66 MiB   48.56 MiB         4,804 /  98,705          459.2 / 459.7 MiB         0 B
+  480 / 16    21.80 MiB   91.06 MiB        17,764 /  72,061          511.0 / 510.9 MiB         0 B
+  480 / 32    22.50 MiB   91.06 MiB        17,764 / 148,925          512.8 / 512.9 MiB         0 B
+
+Repeated-Request Memory Stability (5 repeats at P=128, G=16):
+  - cpu_scalar : initial RSS 417.30 MB -> final RSS 418.92 MB; steady-state RSS
+                 growth = 643,072 B (0.61 MiB); private growth = 397,312 B;
+                 max_unfreed_temp_tensor_bytes = 0 B.
+  - cpu_avx2   : initial RSS 417.44 MB -> final RSS 418.67 MB; steady-state RSS
+                 growth = 802,816 B (0.77 MiB); private growth = 1,130,496 B;
+                 max_unfreed_temp_tensor_bytes = 0 B.
+  - Scratch pool hit rate in fresh controlled tests : 100.0%, 0 B unfreed.
+
+Key Memory Diagnosis:
+  - Peak temporary tensor allocation jumps linearly with prompt length to
+    91.06 MiB at P=480 solely because full-sequence lm_head materializes a
+    [480, 49152] FP32 logits matrix (90.00 MiB) that generate() immediately
+    discards except row 479. This accounts for the +114 MiB Peak RSS jump from
+    P=5 (398.2 MiB) to P=480 (512.8 MiB).
+
+================================================================================
+13. CLI RESULTS
+================================================================================
+
+A. Python CLI (`E:/js.bsic/python.exe -m cli.aurel_cli`) — 9/9 PASS
+  1. --help (EC=0): Lists capabilities, inspect, run, convert, profile, bench,
+     serve, models -> PASS
+  2. capabilities (EC=0): Intel Core i5-10400F, AVX2/FMA/F16C=True, CUDA=False,
+     default_backend=CpuScalar -> PASS
+  3. inspect Models\SmolLM2-135M --context 512 (EC=0): safetensors-1, llama
+     (llama-3), 272 tensors, 134,515,008 params, 256.57 MiB weights, 289.75 MiB
+     est (kv=22.50 MiB, scratch=10.69 MiB) -> PASS
+  4. run Models\SmolLM2-135M --prompt "The capital of France is" --max-tokens 8
+     --context 512 --backend cpu_avx2 (EC=0): Output ' the capital of the
+     country.\n\n', load=173.35 ms, prefill=136.77 ms, decode=165.30 ms
+     (48.40 tok/s), finish=length -> PASS
+  5. profile Models\SmolLM2-135M ... --backend cpu_avx2 --json (EC=0): Valid
+     JSON (12 top-level keys), prefill=134.75 ms, decode=164.44 ms (48.65 t/s)
+     -> PASS
+  6. run ... --backend invalid_xyz (EC=2): Rejected cleanly -> PASS
+  7. inspect Models\NonExistentModel (EC=1): [IoError] Model path does not exist
+     -> PASS
+  8. run ... --backend cuda (EC=1): [UnsupportedBackend] explicit refusal -> PASS
+  9. serve Models\SmolLM2-135M --host 0.0.0.0 (EC=2): Refused without
+     --allow-remote -> PASS
+
+B. Native C++ CLI (`.\build\aurel_cli.exe`) — 8/8 PASS
+  1. --help (EC=0): Usage printed -> PASS
+  2. capabilities (EC=0): Matches Python CLI -> PASS
+  3. inspect Models\SmolLM2-135M --context 512 (EC=0): Exact match + 12 sample
+     BF16 tensor descriptors -> PASS
+  4. run Models\SmolLM2-135M --prompt "The capital of France is" --max-tokens 8
+     --context 512 --backend avx2 (EC=0): Exact identical text output
+     ' the capital of the country.\n\n', prefill=136.62 ms, decode=167.20 ms
+     (47.85 tok/s) -> PASS
+  5. run ... --backend invalid_xyz (EC=2): [UnsupportedBackend] -> PASS
+  6. bogus_subcmd (EC=1): unknown command + usage -> PASS
+  7. inspect Models\NonExistentModel (EC=2): [IoError] -> PASS
+  8. run ... --backend cuda (EC=2): [UnsupportedBackend] -> PASS
+
+CLI Consistency Observation (Informational):
+  Python CLI uses `--backend {auto,cpu_scalar,cpu_avx2,cuda}` and
+  `--temperature`; Native C++ CLI uses `--backend {scalar,avx2,cuda,auto}` and
+  `--temp`.
+
+================================================================================
+14. SERVER RESULTS
+================================================================================
+
+Local Loopback Test Launch (strict try/finally cleanup, zero public binding):
+  E:\js.bsic\python.exe -m cli.aurel_cli serve Models\SmolLM2-135M
+    --host 127.0.0.1 --port 18766 --backend cpu_avx2 --max-context 256
+  Startup Ready Time : 1304.1 ms  |  Test Driver Exit Code : 0
+
+Endpoint Verification (10/10 PASS, 1 Windows TCP client WARNING):
+  1. GET /health                      -> HTTP 200 (status=ok, model_loaded=true,
+                                         model_id=SmolLM2-135M, backend=CpuAvx2) -> PASS
+  2. GET /v1/models                   -> HTTP 200 (owned_by=aurel, llama-3) -> PASS
+  3. POST /v1/completions (sync)      -> HTTP 200 (text=' the capital of the
+                                         country.\n\n', finish_reason=length,
+                                         usage=5+8=13) -> PASS
+  4. POST /v1/completions (SSE)       -> HTTP 200 (text/event-stream, 8 chunks +
+                                         [DONE], exact text match with sync) -> PASS
+  5. POST /v1/chat/completions        -> HTTP 200 (role=assistant, finish=length,
+                                         usage=11+8=19) -> PASS
+  6. POST /v1/completions max_tokens=-5 -> HTTP 422 (validation_error) -> PASS
+  7. POST >1 MiB body (httpx & raw TCP) -> HTTP 413 (payload_too_large JSON,
+                                         connection: close) -> PASS (WARNING below)
+  8. GET /v1/unknown_route_audit      -> HTTP 404 (http_404) -> PASS
+  9. 2 Concurrent Requests            -> HTTP 200 & 200 (516.56 ms & 516.26 ms,
+                                         identical deterministic outputs) -> PASS
+ 10. GET /metrics                     -> HTTP 200 (requests_total=5, failed=0,
+                                         active=0, tokens=40, pool in_use=0 B,
+                                         hits=45568, misses=32) -> PASS
+ 11. Shutdown & Cleanup               -> Process terminated (poll=1), TCP
+                                         connect refused, Get-NetTCPConnection
+                                         confirmed NO_LISTENERS_ON_18765_18766=True -> PASS
+
+Server WARNING (TCP Early-Reject on Windows):
+  When synchronous stdlib urllib.request POSTs a >1 MiB body on Windows,
+  _BodySizeLimitMiddleware writes HTTP 413 and closes the socket immediately
+  without draining the unread client send buffer, causing Windows TCP to return
+  ConnectionResetError (WinError 10054) to urllib before it reads the 413 body.
+  Async/modern HTTP clients (httpx) and raw HTTP/1.1 sockets receive the clean
+  HTTP 413 JSON response.
+
+================================================================================
+15. SECURITY AUDIT FINDINGS
+================================================================================
+
+Note: Static inspection plus targeted security unit tests do NOT constitute a
+complete security guarantee.
+
+Verified Positive Security Controls:
+  - Path traversal & symlink escape prevention (resolve_safe_path, ModelManager,
+    /api/v1/inspect 403 fail-closed when models_dir is unset/escaped).
+  - Read-only zero-copy memory enforcement (Tensor::mutable_data checks
+    !read_only), strict Safetensors overlap/gap/trailing-byte checks, GGUF
+    pre-allocation DoS caps, deterministic malformed-input fuzz tests.
+  - PyTorch importer enforces torch >= 2.6.0 (CVE-2025-32434), weights_only=True
+    exclusively, forbids custom safe_globals, caps logical uncompressed sizes,
+    and writes output atomically.
+  - HTTP server binds 127.0.0.1 by default (refuses 0.0.0.0 without
+    --allow-remote), bans wildcard '*' CORS, uses constant-time Bearer token
+    comparison (hmac.compare_digest), enforces pure-ASGI 413 body limit,
+    Pydantic extra="forbid", finite float validation, and sanitized errors.
+  - Stateful TerminalStreamSanitizer strips CSI/OSC/ESC and C0/C1/DEL controls
+    across chunk boundaries in both C++ and Python CLIs.
+
+Security & DoS Findings Requiring Remediation (details in Section 19):
+  - [H-4] HIGH   : SSE disconnect/timeout under slow prefill (>5s) can leak
+                   background native threads and bypass max_concurrent_requests
+                   semaphore -> host CPU/RAM exhaustion risk.
+  - [M-2] MEDIUM : ModelConfig::estimate_memory underestimates prefill logits
+                   (1 token vs full seq_len), letting max_host_memory_bytes
+                   admission checks approve OOM-inducing long-context prefills.
+  - [M-3] MEDIUM : ResourceLimits == 0 ("unlimited") fails closed in
+                   Tokenizer::from_tokenizer_json.
+  - [M-10] MEDIUM: pytorch_importer.py _validate_zip_checkpoint_bounds trusts
+                   ZIP Central Directory file_size headers (spoofed DEFLATE bomb
+                   defense-in-depth gap) and has a minor TOCTOU window between
+                   ZIP check and torch.load(str(path)).
+  - [L-4] LOW    : Duplicate JSON/Safetensors/GGUF keys silently overwritten.
+  - [L-6] LOW    : POSIX MmapFile retains fd_ open after mmap() (FD exhaustion
+                   risk on heavily sharded checkpoints).
+  - [L-10] LOW   : Unbounded distinct-IP key growth in _SlidingWindowRateLimiter
+                   within a time window; unsanitized prompt logging if opt-in
+                   log_prompts=True is enabled.
+
+================================================================================
+16. ARCHITECTURE AUDIT FINDINGS
+================================================================================
+
+A. Genuine Engine Independence Verification: PASS
+   Command: PowerShell regex scan across all .cpp/.hpp/.cu/.h/.c/.py files in
+            engine/, python/aurel/, cli/, server/ (EC=0).
+   Result : ZERO runtime inference delegation to llama.cpp, Ollama, ONNX
+            Runtime, Hugging Face Transformers, PyTorch, vLLM, CTranslate2,
+            SentencePiece, or external BLAS/inference libraries.
+            - All "ggml" matches are GGUF format metadata key strings only.
+            - python/aurel/importers/pytorch_importer.py lazily imports torch
+              strictly for offline .pt/.pth/.bin -> .safetensors conversion.
+            - tests/ appropriately uses PyTorch/Transformers strictly as test
+              reference oracles.
+
+B. Runtime CPUID & ISA Isolation: PASS
+   - -mavx2 -mfma -mf16c is isolated strictly to avx2_backend.cpp in
+     CMakeLists.txt and gated at runtime by CPUID + OS XCR0 YMM check
+     (engine/backends/dispatch.cpp:85-141).
+   - CudaBackend fails explicitly with UnsupportedBackend (no silent CPU
+     fallback).
+
+C. CodeRabbit CLI Static Audit (v0.9.8, Authenticated LazarusEffect-dotcom)
+   Commands & Outcomes:
+   - `coderabbit --version` (EC=0) -> 0.9.8
+   - `coderabbit auth status --agent` (EC=0) -> authenticated: true
+   - `coderabbit review --agent --uncommitted` (EC=0) -> SKIPPED
+     (review_skipped: no uncommitted changes because all source files are
+     untracked `??` in Git)
+   - `coderabbit review --agent --uncommitted --include-untracked --fresh --dir engine`
+     (EC=0, Duration: 7m 54s, 56 files in engine/ reviewed) -> PASS
+     Results: 11 verified findings (2 major, 9 minor) + 20 unverified findings.
+
+   Independent Code Cross-Check of CodeRabbit CLI Findings:
+   - Verified findings (11/11 CONFIRMED):
+     1. [major] engine/core/profiler.cpp:161 - macOS local `task_info` shadows
+        Mach `::task_info()` -> CONFIRMED ([H-3])
+     2. [major] engine/runtime/unicode_tables.hpp:299 - Incomplete Unicode \w
+        class (omits Mn/Mc/Me/Pc/ZWJ/ZWNJ) -> CONFIRMED ([M-9])
+     3. [minor] engine/memory/mmap_file.cpp:219 - Close POSIX fd_ after mmap ->
+        CONFIRMED ([L-6])
+     4. [minor] engine/runtime/inference_engine.cpp:1095-1097 - Flush held-back
+        text on cancel -> CONFIRMED ([L-7])
+     5. [minor] engine/operators/attention.cpp:231 - FP32 q*scale pre-scale
+        overflow for extreme scale_override > 1 -> CONFIRMED ([L-8])
+     6. [minor] engine/runtime/tokenizer.cpp:1263-1264 - Empty decoder Sequence
+        treated as NoneSpaceJoin -> CONFIRMED ([L-9])
+     7. [minor] engine/runtime/tokenizer.cpp:338 - Repeated ByteLevel decoders
+        collapsed -> CONFIRMED ([L-9])
+     8. [minor] engine/runtime/tokenizer.cpp:593-594 - ByteLevel span offset
+        mapping -> CONFIRMED ([L-9])
+     9. [minor] engine/runtime/tokenizer.cpp:1873-1874, 1937-1939 - Non-special
+        added tokens bypass explicit ByteLevel decoder -> CONFIRMED ([L-9])
+    10. [minor] engine/runtime/tokenizer.cpp:139-140 - Per-char vs whole-token
+        ByteLevel fallback -> CONFIRMED ([L-9])
+    11. [minor] engine/runtime/tokenizer.cpp:1520-1522 - All-occurrence BPE
+        merge pass violates merge priority -> CONFIRMED ([M-9])
+   - Unverified findings (20 total):
+     10 CONFIRMED (GGUF Llama interleaved RoPE [H-2], UTF-8 streaming split
+     tokens [H-1], prefill logits memory estimate [M-2], GGUF scores/token_type
+     [M-6], Windows ANSI/UTF-8 paths [M-7], CUDA FP16/BF16 weights [M-8], CUDA
+     quantized bias [L-12], duplicate JSON keys [L-4], tied-embedding strict
+     rejection [Info #9]).
+     9 REFUTED by source evidence (rope_scaling already rejected in config.cpp;
+     KVCache::update does not prematurely advance seq_lens_; causal_offset
+     already aligns attention mask; CUDA INT_MAX/even head_dim/INT64_MAX checks
+     present; last_profile() cannot deadlock GIL; tensor.cpp uses
+     checked_mul_size; gguf_loader.cpp already calls
+     finalize_gguf_config_from_registry).
+
+================================================================================
+17. ALL SKIPPED, UNSUPPORTED, AND UNVERIFIED TESTS
+================================================================================
+
+Skipped Tests (Automated Suites):
+  - C++ CTest (87 tests) : 0 skipped
+  - Python pytest (121 tests) : 0 skipped
+  - Extended SmolLM2 regression (12 tests) : 0 skipped
+  - CodeRabbit default `--uncommitted` : SKIPPED (Git tracks only 4 *.md files;
+    compensated via `--uncommitted --include-untracked --fresh --dir engine`)
+
+Unsupported Capabilities / Tests:
+  - CUDA backend compilation, unit tests, and GPU inference : UNSUPPORTED
+    (nvcc not installed on host, AUREL_ENABLE_CUDA=OFF, and end-to-end
+    Transformer CUDA residency/KV-cache/attention kernels not yet implemented).
+    Fail-closed rejection of CUDA requests WAS verified and PASSED.
+
+Not Verified Items:
+  1. Clean-from-scratch C++ compiler warnings : NOT VERIFIED (existing Release
+     build was up-to-date; read-only audit rules forbade cleaning/rebuilding).
+  2. AddressSanitizer / UndefinedBehaviorSanitizer runtime checks : NOT VERIFIED
+     (AUREL_ENABLE_SANITIZERS=OFF).
+  3. macOS and Linux runtime builds : NOT VERIFIED on this Windows 11 host
+     (static inspection identified a definite macOS compile breaker at
+     engine/core/profiler.cpp:161).
+  4. Real third-party Llama-2/3, Qwen2/2.5/3, and real llama.cpp GGUF model
+     files : NOT VERIFIED end-to-end (only Models\SmolLM2-135M exists locally;
+     synthetic fixtures for Llama/Qwen/Charlatan passed, while static audit
+     flagged [H-2], [H-5], [M-6] blockers for real third-party checkpoints).
+  5. CodeRabbit CLI review of Python/CLI/Server directories : NOT VERIFIED via
+     CodeRabbit CLI (scoped to all 56 C++ files in engine/ due to Free-tier
+     quota/runtime budget; python/cli/server were manually audited in full).
+
+================================================================================
+18. COMPLETE FAILURE DESCRIPTIONS
+================================================================================
+
+Automated Test Execution Failures : NONE (0 failures across 87 C++ tests, 121
+pytest tests, 12 extended SmolLM2 regression checks, 17 CLI checks, 10 live
+HTTP server checks, and 1 native microbenchmark run).
+
+However, static inspection, packaging checks, and edge-case analysis exposed
+substantive defects and warnings that are NOT covered by current automated
+tests:
+  - Hard macOS compile error (`engine/core/profiler.cpp:161`, [H-3]).
+  - Runtime crash (`UnicodeDecodeError`) when streaming multi-byte UTF-8 BPE
+    tokens across Python/SSE boundaries ([H-1]).
+  - Silent logit corruption on real llama.cpp-exported Llama GGUF checkpoints
+    due to `rope_interleaved=false` ([H-2]).
+  - SSE disconnect/timeout semaphore bypass under slow prefill ([H-4]).
+  - HF `tokenizer.json` incompatibility with real Llama-2/3 & Qwen2/2.5/3 ([H-5]).
+  - Dynamic `libwinpthread-1.dll` wheel portability defect and missing `wheel`
+    package ([M-4]).
+  - Windows stdlib `urllib.request` TCP reset (`WinError 10054`) on >1 MiB
+    early-413 server rejection (WARNING).
+  - Standalone `extended_smollm2_regression.py` prints `Peak process memory:
+    unavailable` in its Windows ctypes helper (WARNING).
+  - Third-party `anyio-4.14.0` pytest deprecation warning under `pytest-9.2.0`
+    (WARNING).
+
+================================================================================
+19. SEVERITY-CLASSIFIED ISSUES
+================================================================================
+
+CRITICAL (0):
+  None identified.
+
+HIGH (5):
+  [H-1] Split Multi-Byte UTF-8 BPE Tokens Crash Python SDK & SSE Streaming
+        Files: engine/runtime/inference_engine.cpp:931-945,1031-1058;
+               engine/bindings/aurel_pybind.cpp:385-405,707-722,1012-1020;
+               python/aurel/engine.py:478-485,569-575
+        Impact: Incomplete UTF-8 byte deltas trigger strict PyUnicode_DecodeUTF8
+        UnicodeDecodeError inside SafeStreamBridge, aborting streaming generation.
+
+  [H-2] Real-World Llama GGUF Models Use Wrong RoPE Layout (Silent Corruption)
+        Files: engine/loaders/gguf/gguf_loader.cpp:758-827;
+               engine/architectures/llama.cpp:213; engine/loaders/config.hpp:52
+        Impact: llama.cpp Llama GGUFs permute Q/K for interleaved RoPE, but AUREL
+        leaves rope_interleaved=false and ignores rope.dimension_count /
+        attention.value_length.
+
+  [H-3] macOS Compile Error in Profiler (Local Variable Shadows ::task_info)
+        Files: engine/core/profiler.cpp:158-166 (CodeRabbit CLI `major`)
+        Impact: `mach_task_basic_info_data_t task_info{}` shadows Mach syscall
+        `::task_info(...)`, breaking all macOS builds.
+
+  [H-4] SSE Client Disconnect/Timeout Can Bypass Concurrency Semaphore + Race
+        Files: server/app.py:592-622; python/aurel/engine.py:584-623;
+               engine/bindings/aurel_pybind.cpp:938
+        Impact: Two daemon threads per SSE request; cancel_flag=nullptr during
+        prefill; 5s thread.join timeout releases semaphore while native C++
+        compute continues running; call_soon_threadsafe race on loop shutdown.
+
+  [H-5] Real-World HF tokenizer.json Blocks Llama-2/3 and Qwen2/2.5/3 Models
+        Files: engine/runtime/tokenizer.cpp:175-354
+        Impact: Fails closed on Split regex, Metaspace, NFC/Replace/Prepend
+        normalizers, TemplateProcessing, and SentencePiece decoder stages.
+
+MEDIUM (10):
+  [M-1] Softmax NaN Suppression & AVX2 Lane-Order-Dependent Max + Attention
+        All-(-Inf) Divergence
+        Files: engine/backends/cpu/scalar_backend.cpp:454-475;
+               engine/backends/cpu/avx2_backend.cpp:861-925;
+               engine/operators/attention.cpp:126-150,316
+  [M-2] ModelConfig::estimate_memory Underestimates Prefill Logits (1 vs seq_len)
+        Files: engine/loaders/config.cpp:692-698;
+               engine/architectures/transformer_layers.cpp:397
+  [M-3] ResourceLimits == 0 ("Unlimited") Broken in Tokenizer::from_tokenizer_json
+        Files: engine/runtime/tokenizer.cpp:897-899,1080
+  [M-4] Portable Wheel Defect: Dynamic libwinpthread-1.dll, Missing `wheel`,
+        Stale pyproject.toml Upper Bounds (psutil<7, pybind11<3)
+        Files: CMakeLists.txt:195-199; build/CMakeCache.txt; pyproject.toml:2,42,49,55
+  [M-5] GGUF Prefixed MoE Keys (*.expert_count) Bypass Early MoE Rejection
+        Files: engine/loaders/gguf/gguf_loader.cpp:849; engine/loaders/config.cpp:559-639
+  [M-6] GGUF Loader Discards tokenizer.ggml.scores and tokenizer.ggml.token_type
+        Files: engine/loaders/gguf/gguf_loader.cpp:571-585;
+               engine/runtime/inference_engine.cpp:166-210
+  [M-7] Windows Non-ASCII Path Encoding Mismatch (ANSI fs::path vs Strict UTF-8)
+        Files: engine/loaders/config.cpp:261,484,962;
+               engine/loaders/tensor_registry.cpp:119,145,193;
+               engine/memory/mmap_file.cpp:31-51; cli/main.cpp:482
+  [M-8] CUDA Backend Rejects Native FP16/BF16 Weights (Compile-Time Unverified)
+        Files: engine/backends/cuda/cuda_backend.cpp:294-295,485-486
+  [M-9] Tokenizer All-Occurrence BPE Merge-Priority Bug & Incomplete Unicode \w
+        Files: engine/runtime/tokenizer.cpp:1519-1522;
+               engine/runtime/unicode_tables.hpp:298-300 (CodeRabbit `major`/`minor`)
+  [M-10] Architectural Performance Bottlenecks & PyTorch Importer ZIP Defense
+        Files: engine/backends/cpu/avx2_backend.cpp (single-threaded token-outer
+               linear; 1-row FP16/BF16); engine/operators/attention.cpp:264,370
+               (per-tile heap allocs); engine/architectures/{llama,qwen,charlatan}.cpp
+               (eager FP32 embeddings); engine/runtime/inference_engine.cpp:1033,1239
+               (O(T^2) detokenize, sequential batching);
+               python/aurel/importers/pytorch_importer.py:170-250 (ZIP header
+               trust / TOCTOU defense-in-depth).
+
+LOW (14):
+  [L-1]  Python Tensor.view/reshape rejects -1 inference (aurel_pybind.cpp:46-58).
+  [L-2]  Safetensors 0-D scalar tensor inconsistency (error.hpp:78-80; safetensors_loader.cpp:175).
+  [L-3]  TensorRegistry::get_tensor drops read_only on unaligned fallback + profiler gap (tensor_registry.cpp:277-285).
+  [L-4]  Silent duplicate keys in JSON/Safetensors/GGUF (json.cpp:490; gguf_loader.cpp:588).
+  [L-5]  Silent skip of GGUF tokenizers >262,144 tokens; unread unknown_token_id (gguf_loader.cpp:49,440-457,828-833).
+  [L-6]  POSIX MmapFile retains fd_ open after mmap() (mmap_file.cpp:219).
+  [L-7]  Held-back stop-sequence text dropped on cancellation (inference_engine.cpp:1095-1097).
+  [L-8]  attention_tiled FP32 q*scale pre-scale overflow on extreme scale_override > 1 (attention.cpp:231).
+  [L-9]  Six minor HF tokenizer parity edge cases (tokenizer.cpp:139,338,593,907,1263,1873).
+  [L-10] Server/CLI minor schema & hardening items (rate-limiter unbounded IP keys, unsanitized log_prompts, 429 vs 400 context error, +1 EOS stream token count, "eos" vs "stop" mismatch).
+  [L-11] build_exact_length_prompt infinite-loop risk on 0-token base_text (profiler.py:818-823).
+  [L-12] CUDA minor gaps (quantized linear with bias rejected; rows==0 norm short-circuit).
+  [L-13] Minor numerical/UB/API polish (silu/gelu(-Inf) NaN, outer/inner size_t wrap before numel==0, INT4 AVX2 rows==0, generate_batch timing/profiler, BackendCapabilities.__repr__ missing cpu_f16c, utf8_to_wide cast).
+  [L-14] Unguarded public static AVX2 conversion helpers (avx2_backend.hpp:49-50).
+
+INFORMATIONAL (10):
+  Documented positive engineering/security controls (CPUID/XCR0 gating, explicit
+  CUDA stub errors, zero-copy read-only checks, path containment, thread-safe
+  state snapshotting & KV rollback, PyTorch importer hardening, HTTP server
+  hardening, terminal ANSI sanitization, strict tied-embedding rejection, and
+  9 verified non-issues from CodeRabbit cross-check).
+
+================================================================================
+20. RECOMMENDED FIXES (NOT IMPLEMENTED IN BASELINE AUDIT)
+================================================================================
+
+Priority 1 — High-ROI Performance & Memory Optimizations (Directly Supported by Profiling):
+  1. Last-Token-Only lm_head Projection During Autoregressive Prefill:
+     Add optional `last_token_only` flag (default false to preserve full
+     [seq_len, vocab] forward_logits()) to ModelArchitecture::forward and
+     run_decoder_forward; enable during generate/generate_tokens/generate_batch
+     prefill. Eliminates 99.79% of wasted prefill lm_head compute at P=480
+     (44.5% of cpu_avx2 prefill, 21.1% of cpu_scalar prefill) and cuts peak
+     temporary tensor allocation from 91.06 MiB to ~1.1 MiB (~83x), also
+     resolving [M-2] for generation paths.
+  2. Blocked Multi-Threaded Prefill GEMM (`linear`) + SIMD Backend Default:
+     Add zero-dependency C++20 std::thread parallelism and M-tiled + N-blocked
+     AVX2+FMA GEMM kernels in avx2_backend.cpp (for FP32, BF16, FP16, and
+     quantized weights) so weights stay cache-resident across token tiles and
+     work scales across physical CPU cores; default BackendRegistry to CpuAvx2
+     when AVX2+FMA+F16C are available (retaining CpuScalar as exact reference).
+  3. Zero-Heap-Churn `attention_tiled` Scratch Reuse:
+     Hoist tile buffers (q_tile, k_tile, v_tile, s_tile, p_tile) outside the
+     (head, q_tile, kv_tile) loops in engine/operators/attention.cpp using
+     MemoryPool::global_scratch_pool(), eliminating ~149,000 per-request decode
+     heap allocations and cutting the 35.6% cpu_avx2 long-context decode
+     attention bottleneck.
+
+Priority 2 — Correctness, Reliability & Cross-Platform Build Fixes:
+  4. Fix UTF-8 streaming boundary hold-back & safe "replace" decoding ([H-1]).
+  5. Fix GGUF Llama interleaved RoPE metadata/default and dimension checks ([H-2]).
+  6. Fix macOS `::task_info` shadowing in engine/core/profiler.cpp:161 ([H-3]).
+  7. Propagate CancelToken into pybind11/layer loops & refactor SSE worker ([H-4]).
+  8. Fix Softmax NaN propagation (scalar + AVX2) & attention -Inf parity ([M-1]).
+
+Priority 3 — Model Compatibility, Packaging & Security Hardening:
+  9. Implement Split/Metaspace/NFC/TemplateProcessing/SentencePiece tokenizer
+     stages, priority-queue BPE merging, and complete Unicode \w table
+     ([H-5], [M-6], [M-9]).
+ 10. Fix static libwinpthread.a resolution in CMakeLists.txt and align
+     pyproject.toml bounds ([M-4]).
+ 11. Fix ResourceLimits==0 in Tokenizer::from_tokenizer_json ([M-3]), GGUF MoE
+     prefix rejection ([M-5]), Windows UTF-8 path handling ([M-7]), streaming
+     ZIP decompression checks in pytorch_importer.py ([M-10]), and [L-1]..[L-14].
+
+================================================================================
+21. FINAL PROJECT HEALTH ASSESSMENT & SUBSYSTEM SUMMARY
+================================================================================
+
+Phase I — Subsystem-by-Subsystem Assessment (Baseline State):
+
+  Subsystem        Status       Tests Run/Pass/Fail/Skip  Key Evidence & Limitations
+  -----------------------------------------------------------------------------------------
+  Core & Tensor    PASS         12 / 12 / 0 / 0           Solid shape/overflow/read-only safety;
+                                                          minor -1 pybind reshape & 0-D safetensors gaps.
+  CPU Backends     PASS         13 / 13 / 0 / 0           Scalar vs AVX2 numerically tight (<=4.3e-5 on
+                                                          SmolLM2); single-threaded & Softmax NaN gap;
+                                                          defaults to CpuScalar instead of CpuAvx2.
+  CUDA Backend     UNSUPPORTED  1* / 1* / 0 / 0           *Fail-closed rejection tested & PASS; actual
+                                                          CUDA compilation/execution UNSUPPORTED (nvcc
+                                                          absent, FP16/BF16 & Transformer CUDA incomplete).
+  DTypes & Quant   PASS         (in 13 C++ + 29 Py)       FP32/FP16/BF16/Q8_0/Q4_0/INT8/INT4 verified.
+  Operators        PASS         (in 25 C++ + 29 Py)       Strong parity; attention_tiled per-tile heap
+                                                          alloc churn drives 35.6% AVX2 decode latency.
+  Memory & Pool    PASS         (in 13 C++ + 5 Prof)      100% pool hit rate, 0 B unfreed temporaries,
+                                                          0.61-0.77 MiB 5-repeat RSS drift; POSIX fd_ leak.
+  Model Loaders    WARNING      11 / 11 / 0 / 0           Strong Safetensors/GGUF fuzz/security tests;
+                                                          real Llama GGUF RoPE [H-2], GGUF scores [M-6],
+                                                          MoE prefix [M-5], Windows UTF-8 paths [M-7].
+  Architectures    PASS         39 / 39 / 0 / 0 (+30 Py)  Llama/Qwen/Charlatan verified vs PyTorch & HF
+                                                          SmolLM2; prefill lm_head wastes 44.5% AVX2 time.
+  Runtime/Engine   WARNING      (in 39 C++ + 19 Py)       Exact SmolLM2 generation & KV-cache parity;
+                                                          UTF-8 stream crash [H-1], SSE cancel gap [H-4].
+  Tokenizer        WARNING      7 / 7 / 0 / 0 (+23 Py)    Exact SmolLM2 parity; fails closed on real
+                                                          Llama-2/3 & Qwen2+ tokenizer.json [H-5], BPE
+                                                          merge-priority & Unicode \w gaps [M-9].
+  Profiler         WARNING      5 / 5 / 0 / 0 (+5 Py)     Accurate Windows timings/memory & output
+                                                          invariance; macOS compile error at line 161 [H-3].
+  Python SDK/CLI   PASS         15 + 9 + 8 / all PASS     Clean native bindings, exact parity, ANSI
+                                                          sanitization; dynamic libwinpthread-1.dll [M-4].
+  HTTP Server      WARNING      10 / 10 / 0 / 0 (+in 15)  Strong loopback/CORS/413/concurrency controls;
+                                                          SSE slow-prefill semaphore bypass [H-4]; Windows
+                                                          urllib TCP reset on early 413.
+
+--------------------------------------------------------------------------------
+FINAL SUMMARY (SECTION 13 CHECKLIST)
+--------------------------------------------------------------------------------
+  Total Tests Discovered  : 248 (87 C++ CTest + 121 Python pytest + 12 extended
+                            SmolLM2 regression + 9 Python CLI + 8 Native CLI +
+                            10 live HTTP server checks + 1 native microbenchmark)
+  Total Tests Executed    : 248
+  Total Passed            : 248
+  Total Failed            : 0
+  Total Skipped           : 0  (CodeRabbit default `--uncommitted` skipped due
+                                to untracked files; full 56-file engine/ scan
+                                completed via `--include-untracked`)
+  Total Unverified        : 5 areas (clean-build compiler warnings, ASan/UBSan,
+                            macOS/Linux builds, real Llama-2/3/Qwen2+ checkpoints,
+                            CodeRabbit CLI on Python/CLI/Server)
+  Total Unsupported       : 1 major subsystem (CUDA compilation & GPU execution)
+
+  Build Status            : PASS (incremental Release build up to date, EC=0;
+                            WARNING: dynamic libwinpthread-1.dll, clean warnings
+                            NOT VERIFIED)
+  Python SDK Status       : PASS (121/121 pytest PASS, native .pyd loads cleanly;
+                            WARNING: portable wheel DLL & pyproject.toml bounds)
+  Model Compatibility     : PARTIAL / WARNING (PASS with exact token & ~1e-5
+                            logit parity on real SmolLM2-135M and synthetic
+                            Llama/Qwen/Charlatan; real Llama-2/3 & Qwen2+ HF
+                            tokenizers and real llama.cpp GGUFs blocked by
+                            [H-2], [H-5], [M-6])
+  CPU Backend Status      : PASS WITH PERFORMANCE LIMITATIONS (Scalar & AVX2
+                            numerically validated; single-threaded GEMV,
+                            full-sequence prefill lm_head, per-tile attention
+                            heap churn, and CpuScalar default leave major
+                            CPU performance unrealized)
+  Security Assessment     : MODERATE / WARNING (Strong baseline parser, path,
+                            sandbox, importer, and HTTP controls; 0 CRITICAL,
+                            but [H-4] SSE semaphore bypass, [M-2] prefill memory
+                            underestimation, [M-3] limits==0, and [M-10] ZIP
+                            header validation should be hardened before untrusted
+                            multi-tenant deployment)
+  Overall Readiness       : CONDITIONAL / ALPHA-GRADE FOR LOCAL CPU EVALUATION
+                            (Genuine independent C++20/Python runtime with
+                            verified numerical fidelity on SmolLM2-135M and zero
+                            automated test failures, NOT YET READY for broad
+                            production or multi-model deployment until High
+                            findings [H-1]..[H-5], portable packaging [M-4], and
+                            long-context CPU performance bottlenecks are resolved)
+
+================================================================================
+END OF BASELINE COMPREHENSIVE AUDIT REPORT
+================================================================================

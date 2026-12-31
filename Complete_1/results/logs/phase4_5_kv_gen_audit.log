@@ -1,0 +1,46 @@
+[2026-12-31 09:48:23] >>> Spawning isolated subprocess for Phase IV/V stage: cpp_135m_avx2
+[2026-12-31 09:48:23] Running C++ phase4_kv_tests: SmolLM2-135M (cpu_avx2, long=256)
+[2026-12-31 09:48:28]   [cpp] [phase4_kv_tests] Loaded D:\FunPlus\Desktop\Inference(Attention)\Models\SmolLM2-135M (30L, 3 kv_heads, D=64) in 351.396 ms
+[2026-12-31 09:48:28]   [cpp] [phase4_kv_tests] Running regime short_5tok (P=5, decode=4)...
+[2026-12-31 09:48:28]   [cpp] [phase4_kv_tests] Running regime medium_35tok (P=35, decode=4)...
+[2026-12-31 09:48:28]   [cpp] [phase4_kv_tests] Running regime long_256tok (P=252, decode=4)...
+[2026-12-31 09:48:28]   [cpp] [phase4_kv_tests] Completed. Wrote D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\cpp_phase4_kv_tests_135m.json
+[2026-12-31 09:48:28] Completed cpp_phase4_kv_tests_135m.json in 4.54s
+[2026-12-31 09:48:28] >>> Spawning isolated subprocess for Phase IV/V stage: cpp_135m_scalar
+[2026-12-31 09:48:28] Running C++ phase4_kv_tests: SmolLM2-135M (cpu_scalar, long=128)
+[2026-12-31 09:50:28]   [cpp] [phase4_kv_tests] Loaded D:\FunPlus\Desktop\Inference(Attention)\Models\SmolLM2-135M (30L, 3 kv_heads, D=64) in 177.79 ms
+[2026-12-31 09:50:28]   [cpp] [phase4_kv_tests] Running regime short_5tok (P=5, decode=4)...
+[2026-12-31 09:50:28]   [cpp] [phase4_kv_tests] Running regime medium_35tok (P=35, decode=4)...
+[2026-12-31 09:50:28]   [cpp] [phase4_kv_tests] Running regime long_128tok (P=124, decode=4)...
+[2026-12-31 09:50:28]   [cpp] [phase4_kv_tests] Completed. Wrote D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\cpp_phase4_kv_tests_135m_scalar.json
+[2026-12-31 09:50:28] Completed cpp_phase4_kv_tests_135m_scalar.json in 119.87s
+[2026-12-31 09:50:28] >>> Spawning isolated subprocess for Phase IV/V stage: cpp_1_7b_avx2
+[2026-12-31 09:50:28] Running C++ phase4_kv_tests: SmolLM2-1.7B (cpu_avx2, long=128)
+[2026-12-31 09:51:03]   [cpp] [phase4_kv_tests] Loaded D:\FunPlus\Desktop\Inference(Attention)\Models\SmolLM2-1.7B (24L, 32 kv_heads, D=64) in 983.014 ms
+[2026-12-31 09:51:03]   [cpp] [phase4_kv_tests] Running regime short_5tok (P=5, decode=4)...
+[2026-12-31 09:51:03]   [cpp] [phase4_kv_tests] Running regime medium_35tok (P=35, decode=4)...
+[2026-12-31 09:51:03]   [cpp] [phase4_kv_tests] Running regime long_128tok (P=124, decode=4)...
+[2026-12-31 09:51:03]   [cpp] [phase4_kv_tests] Completed. Wrote D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\cpp_phase4_kv_tests_1_7b.json
+[2026-12-31 09:51:03] Completed cpp_phase4_kv_tests_1_7b.json in 34.97s
+[2026-12-31 09:51:03] >>> Spawning isolated subprocess for Phase IV/V stage: py_135m
+[2026-12-31 09:51:03] Starting Python Phase IV/V suite on SmolLM2-135M (is_1_7b=False)...
+[2026-12-31 09:51:03] ERROR: Phase IV/V stage py_135m failed with rc=1
+[2026-12-31 09:51:36] Starting Python Phase IV/V suite on SmolLM2-135M (is_1_7b=False)...
+[2026-12-31 09:51:38]   [phase4] Interleaved repeatability=True, unfreed=[0, 0, 0, 0, 0]
+[2026-12-31 09:51:41]   [phase5] Varied prompt & generation length matrix complete.
+[2026-12-31 09:51:41]   [phase5] Defects: DEF-003=True, DEF-009=True, DEF-010=False, DEF-019=True
+[2026-12-31 09:51:44]   [phase5] Running DEF-002 (streaming UTF-8), DEF-013 (int32 tensor), DEF-022 (generate_batch str), and ops parity...
+[2026-12-31 09:51:45] Saved Python Phase IV/V results: D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\generation\_tmp_phase4_5\py_phase4_5_135m.json
+[2026-12-31 09:51:45] Starting Python Phase IV/V suite on SmolLM2-1.7B (is_1_7b=True)...
+[2026-12-31 09:52:00]   [phase4] Interleaved repeatability=True, unfreed=[0, 0, 0, 0, 0]
+[2026-12-31 09:52:24]   [phase5] Varied prompt & generation length matrix complete.
+[2026-12-31 09:52:28]   [phase5] Defects: DEF-003=True, DEF-009=True, DEF-010=False, DEF-019=True
+[2026-12-31 09:52:32] Saved Python Phase IV/V results: D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\generation\_tmp_phase4_5\py_phase4_5_1_7b.json
+[2026-12-31 09:52:32] Saved Phase IV report: D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\phase4_kv_correctness.json
+[2026-12-31 09:52:32] Saved Phase V report:  D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\generation\phase5_generation_correctness.json
+[2026-12-31 09:52:32] Phase IV verdict: {"empty_init_passed_all_models": true, "gap_and_overflow_rejection_passed": true, "exact_capacity_fit_and_plus1_rejection_passed": true, "reset_and_slot_isolation_passed": true, "kv_immutability_across_decode_steps_bit_exact": true, "causal_masking_bit_exact_zero_future_leak": true, "sequential_request_repeatability_bit_exact": true, "zero_unfreed_temp_tensors": true, "def018_empirically_confirmed": true}
+[2026-12-31 09:52:32] Phase V empirical defects: {"DEF-002_streaming_utf8_split_crash": true, "DEF-003_bos_mismatch_and_forced_add_bos": true, "DEF-009_stop_sequences_untrimmed_token_ids": true, "DEF-010_profiler_extra_decode_step_on_stop_token": false, "DEF-013_int_tensor_to_numpy_unsupported_dtype": true, "DEF-018_kv_cache_get_k_uncommitted_read": true, "DEF-019_max_new_tokens_zero_allocs_kv_and_prefills": true, "DEF-022_generate_batch_accepts_bare_str": true}
+[2026-12-31 09:53:32] Saved Phase IV report: D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\kv_cache\phase4_kv_correctness.json
+[2026-12-31 09:53:32] Saved Phase V report:  D:\FunPlus\Desktop\Inference(Attention)\Complete_1\results\generation\phase5_generation_correctness.json
+[2026-12-31 09:53:32] Phase IV verdict: {"empty_init_passed_all_models": true, "gap_and_overflow_rejection_passed": true, "exact_capacity_fit_and_plus1_rejection_passed": true, "reset_and_slot_isolation_passed": true, "kv_immutability_across_decode_steps_bit_exact": true, "causal_masking_bit_exact_zero_future_leak": true, "sequential_request_repeatability_bit_exact": true, "zero_unfreed_temp_tensors": true, "def018_empirically_confirmed": true}
+[2026-12-31 09:53:32] Phase V empirical defects: {"DEF-002_streaming_utf8_split_crash": true, "DEF-003_bos_mismatch_and_forced_add_bos": true, "DEF-009_stop_sequences_untrimmed_token_ids": true, "DEF-010_profiler_extra_decode_step_on_stop_token": true, "DEF-013_int_tensor_to_numpy_unsupported_dtype": true, "DEF-018_kv_cache_get_k_uncommitted_read": true, "DEF-019_max_new_tokens_zero_allocs_kv_and_prefills": true, "DEF-022_generate_batch_accepts_bare_str": true}

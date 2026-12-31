@@ -1,0 +1,658 @@
+{
+  "audit_phase": "Phase VI \u2014 Memory & Footprint Audit",
+  "host_physical_ram_gib": 7.87,
+  "summary": {
+    "aurel_1_7b_avx2": {
+      "model": "SmolLM2-1.7B",
+      "engine": "AUREL",
+      "disk_offloaded": false,
+      "weight_memory": {
+        "registry_bytes": 3422752768,
+        "mapped_bytes": 3221225472,
+        "owned_bytes": 403054592,
+        "total_resident_bytes": 3624280064,
+        "tensor_count": 218,
+        "tied_tensor_count": 1
+      },
+      "memory_lifecycle": {
+        "before_load_native": {
+          "available": true,
+          "current_rss_bytes": 24997888,
+          "peak_rss_bytes": 24997888,
+          "private_bytes": 17059840,
+          "pagefile_bytes": 17059840,
+          "peak_pagefile_bytes": 17059840
+        },
+        "after_load_native": {
+          "available": true,
+          "current_rss_bytes": 641495040,
+          "peak_rss_bytes": 641495040,
+          "private_bytes": 439406592,
+          "pagefile_bytes": 439406592,
+          "peak_pagefile_bytes": 439406592
+        },
+        "after_gen_native": {
+          "available": true,
+          "current_rss_bytes": 3653996544,
+          "peak_rss_bytes": 3872804864,
+          "private_bytes": 439484416,
+          "pagefile_bytes": 439484416,
+          "peak_pagefile_bytes": 466264064
+        },
+        "after_unload_native": {
+          "available": true,
+          "current_rss_bytes": 23371776,
+          "peak_rss_bytes": 3872804864,
+          "private_bytes": 19243008,
+          "pagefile_bytes": 19243008,
+          "peak_pagefile_bytes": 466264064
+        },
+        "before_load_psutil": {
+          "rss_bytes": 25018368,
+          "rss_mb": 23.859,
+          "peak_wset_bytes": 25018368,
+          "peak_wset_mb": 23.859,
+          "private_bytes": 17059840,
+          "private_mb": 16.27,
+          "vms_bytes": 17059840,
+          "vms_mb": 16.27
+        },
+        "after_load_psutil": {
+          "rss_bytes": 641495040,
+          "rss_mb": 611.777,
+          "peak_wset_bytes": 641495040,
+          "peak_wset_mb": 611.777,
+          "private_bytes": 439406592,
+          "private_mb": 419.051,
+          "vms_bytes": 439406592,
+          "vms_mb": 419.051
+        },
+        "after_gen_psutil": {
+          "rss_bytes": 3653996544,
+          "rss_mb": 3484.723,
+          "peak_wset_bytes": 3872804864,
+          "peak_wset_mb": 3693.395,
+          "private_bytes": 439484416,
+          "private_mb": 419.125,
+          "vms_bytes": 439484416,
+          "vms_mb": 419.125
+        },
+        "after_unload_psutil": {
+          "rss_bytes": 23371776,
+          "rss_mb": 22.289,
+          "peak_wset_bytes": 3872804864,
+          "peak_wset_mb": 3693.395,
+          "private_bytes": 19927040,
+          "private_mb": 19.004,
+          "vms_bytes": 19927040,
+          "vms_mb": 19.004
+        },
+        "pool_before_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_gen": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 30528,
+          "peak_in_use_bytes": 28032,
+          "pool_hits": 11987,
+          "pool_misses": 13,
+          "total_allocated_bytes": 30528
+        },
+        "pool_after_unload": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 28032,
+          "pool_hits": 11987,
+          "pool_misses": 13,
+          "total_allocated_bytes": 30528
+        }
+      },
+      "kv_cache_bytes_by_case": {
+        "short_5_gen16": 8257536,
+        "medium_34_gen16": 19660800
+      }
+    },
+    "aurel_1_7b_scalar": {
+      "model": "SmolLM2-1.7B",
+      "engine": "AUREL",
+      "disk_offloaded": false,
+      "weight_memory": {
+        "registry_bytes": 3422752768,
+        "mapped_bytes": 3221225472,
+        "owned_bytes": 403054592,
+        "total_resident_bytes": 3624280064,
+        "tensor_count": 218,
+        "tied_tensor_count": 1
+      },
+      "memory_lifecycle": {
+        "before_load_native": {
+          "available": true,
+          "current_rss_bytes": 25657344,
+          "peak_rss_bytes": 25657344,
+          "private_bytes": 17403904,
+          "pagefile_bytes": 17403904,
+          "peak_pagefile_bytes": 17403904
+        },
+        "after_load_native": {
+          "available": true,
+          "current_rss_bytes": 642387968,
+          "peak_rss_bytes": 642387968,
+          "private_bytes": 440492032,
+          "pagefile_bytes": 440492032,
+          "peak_pagefile_bytes": 440492032
+        },
+        "after_gen_native": {
+          "available": true,
+          "current_rss_bytes": 3631722496,
+          "peak_rss_bytes": 3631722496,
+          "private_bytes": 439570432,
+          "pagefile_bytes": 439570432,
+          "peak_pagefile_bytes": 444030976
+        },
+        "after_unload_native": {
+          "available": true,
+          "current_rss_bytes": 15372288,
+          "peak_rss_bytes": 3631861760,
+          "private_bytes": 19968000,
+          "pagefile_bytes": 19968000,
+          "peak_pagefile_bytes": 444030976
+        },
+        "before_load_psutil": {
+          "rss_bytes": 25677824,
+          "rss_mb": 24.488,
+          "peak_wset_bytes": 25677824,
+          "peak_wset_mb": 24.488,
+          "private_bytes": 17403904,
+          "private_mb": 16.598,
+          "vms_bytes": 17403904,
+          "vms_mb": 16.598
+        },
+        "after_load_psutil": {
+          "rss_bytes": 642387968,
+          "rss_mb": 612.629,
+          "peak_wset_bytes": 642387968,
+          "peak_wset_mb": 612.629,
+          "private_bytes": 440492032,
+          "private_mb": 420.086,
+          "vms_bytes": 440492032,
+          "vms_mb": 420.086
+        },
+        "after_gen_psutil": {
+          "rss_bytes": 3631726592,
+          "rss_mb": 3463.484,
+          "peak_wset_bytes": 3631726592,
+          "peak_wset_mb": 3463.484,
+          "private_bytes": 439570432,
+          "private_mb": 419.207,
+          "vms_bytes": 439570432,
+          "vms_mb": 419.207
+        },
+        "after_unload_psutil": {
+          "rss_bytes": 15376384,
+          "rss_mb": 14.664,
+          "peak_wset_bytes": 3631861760,
+          "peak_wset_mb": 3463.613,
+          "private_bytes": 19968000,
+          "private_mb": 19.043,
+          "vms_bytes": 19968000,
+          "vms_mb": 19.043
+        },
+        "pool_before_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_gen": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 2880,
+          "peak_in_use_bytes": 2880,
+          "pool_hits": 475,
+          "pool_misses": 5,
+          "total_allocated_bytes": 2880
+        },
+        "pool_after_unload": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 2880,
+          "pool_hits": 475,
+          "pool_misses": 5,
+          "total_allocated_bytes": 2880
+        }
+      },
+      "kv_cache_bytes_by_case": {
+        "short_5_gen4": 3538944
+      }
+    },
+    "hf_1_7b_fp32_offload": {
+      "model": "SmolLM2-1.7B",
+      "engine": "HuggingFace-Transformers",
+      "disk_offloaded": true,
+      "weight_memory": null,
+      "memory_lifecycle": {
+        "before_load_psutil": {
+          "rss_bytes": 427712512,
+          "rss_mb": 407.898,
+          "peak_wset_bytes": 427712512,
+          "peak_wset_mb": 407.898,
+          "private_bytes": 1130364928,
+          "private_mb": 1078.0,
+          "vms_bytes": 1130364928,
+          "vms_mb": 1078.0
+        },
+        "after_load_psutil": {
+          "rss_bytes": 374218752,
+          "rss_mb": 356.883,
+          "peak_wset_bytes": 3799232512,
+          "peak_wset_mb": 3623.23,
+          "private_bytes": 4583882752,
+          "private_mb": 4371.531,
+          "vms_bytes": 4583882752,
+          "vms_mb": 4371.531
+        },
+        "after_gen_psutil": {
+          "rss_bytes": 2652561408,
+          "rss_mb": 2529.68,
+          "peak_wset_bytes": 3799232512,
+          "peak_wset_mb": 3623.23,
+          "private_bytes": 4627611648,
+          "private_mb": 4413.234,
+          "vms_bytes": 4627611648,
+          "vms_mb": 4413.234
+        },
+        "after_unload_psutil": {
+          "rss_bytes": 1841930240,
+          "rss_mb": 1756.602,
+          "peak_wset_bytes": 3799232512,
+          "peak_wset_mb": 3623.23,
+          "private_bytes": 3755237376,
+          "private_mb": 3581.273,
+          "vms_bytes": 3755237376,
+          "vms_mb": 3581.273
+        }
+      },
+      "kv_cache_bytes_by_case": {
+        "short_5_gen8": 4718592
+      }
+    },
+    "aurel_135m_avx2": {
+      "model": "SmolLM2-135M",
+      "engine": "AUREL",
+      "disk_offloaded": false,
+      "weight_memory": {
+        "registry_bytes": 269030016,
+        "mapped_bytes": 212336640,
+        "owned_bytes": 113386752,
+        "total_resident_bytes": 325723392,
+        "tensor_count": 272,
+        "tied_tensor_count": 1
+      },
+      "memory_lifecycle": {
+        "before_load_native": {
+          "available": true,
+          "current_rss_bytes": 25329664,
+          "peak_rss_bytes": 25329664,
+          "private_bytes": 16998400,
+          "pagefile_bytes": 16998400,
+          "peak_pagefile_bytes": 16998400
+        },
+        "after_load_native": {
+          "available": true,
+          "current_rss_bytes": 207884288,
+          "peak_rss_bytes": 207884288,
+          "private_bytes": 143491072,
+          "pagefile_bytes": 143491072,
+          "peak_pagefile_bytes": 143491072
+        },
+        "after_gen_native": {
+          "available": true,
+          "current_rss_bytes": 421707776,
+          "peak_rss_bytes": 425074688,
+          "private_bytes": 144998400,
+          "pagefile_bytes": 144998400,
+          "peak_pagefile_bytes": 147185664
+        },
+        "after_unload_native": {
+          "available": true,
+          "current_rss_bytes": 28565504,
+          "peak_rss_bytes": 425074688,
+          "private_bytes": 21118976,
+          "pagefile_bytes": 21118976,
+          "peak_pagefile_bytes": 147185664
+        },
+        "before_load_psutil": {
+          "rss_bytes": 25350144,
+          "rss_mb": 24.176,
+          "peak_wset_bytes": 25350144,
+          "peak_wset_mb": 24.176,
+          "private_bytes": 16998400,
+          "private_mb": 16.211,
+          "vms_bytes": 16998400,
+          "vms_mb": 16.211
+        },
+        "after_load_psutil": {
+          "rss_bytes": 207884288,
+          "rss_mb": 198.254,
+          "peak_wset_bytes": 207884288,
+          "peak_wset_mb": 198.254,
+          "private_bytes": 143491072,
+          "private_mb": 136.844,
+          "vms_bytes": 143491072,
+          "vms_mb": 136.844
+        },
+        "after_gen_psutil": {
+          "rss_bytes": 421707776,
+          "rss_mb": 402.172,
+          "peak_wset_bytes": 425074688,
+          "peak_wset_mb": 405.383,
+          "private_bytes": 144998400,
+          "private_mb": 138.281,
+          "vms_bytes": 144998400,
+          "vms_mb": 138.281
+        },
+        "after_unload_psutil": {
+          "rss_bytes": 28565504,
+          "rss_mb": 27.242,
+          "peak_wset_bytes": 425074688,
+          "peak_wset_mb": 405.383,
+          "private_bytes": 21118976,
+          "private_mb": 20.141,
+          "vms_bytes": 21118976,
+          "vms_mb": 20.141
+        },
+        "pool_before_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_gen": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 30528,
+          "peak_in_use_bytes": 28032,
+          "pool_hits": 14987,
+          "pool_misses": 13,
+          "total_allocated_bytes": 30528
+        },
+        "pool_after_unload": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 28032,
+          "pool_hits": 14987,
+          "pool_misses": 13,
+          "total_allocated_bytes": 30528
+        }
+      },
+      "kv_cache_bytes_by_case": {
+        "short_5_gen16": 967680,
+        "medium_34_gen16": 2304000
+      }
+    },
+    "aurel_135m_scalar": {
+      "model": "SmolLM2-135M",
+      "engine": "AUREL",
+      "disk_offloaded": false,
+      "weight_memory": {
+        "registry_bytes": 269030016,
+        "mapped_bytes": 212336640,
+        "owned_bytes": 113386752,
+        "total_resident_bytes": 325723392,
+        "tensor_count": 272,
+        "tied_tensor_count": 1
+      },
+      "memory_lifecycle": {
+        "before_load_native": {
+          "available": true,
+          "current_rss_bytes": 25300992,
+          "peak_rss_bytes": 25300992,
+          "private_bytes": 17043456,
+          "pagefile_bytes": 17043456,
+          "peak_pagefile_bytes": 17043456
+        },
+        "after_load_native": {
+          "available": true,
+          "current_rss_bytes": 207757312,
+          "peak_rss_bytes": 207757312,
+          "private_bytes": 143228928,
+          "pagefile_bytes": 143228928,
+          "peak_pagefile_bytes": 143228928
+        },
+        "after_gen_native": {
+          "available": true,
+          "current_rss_bytes": 421216256,
+          "peak_rss_bytes": 424488960,
+          "private_bytes": 144265216,
+          "pagefile_bytes": 144265216,
+          "peak_pagefile_bytes": 146767872
+        },
+        "after_unload_native": {
+          "available": true,
+          "current_rss_bytes": 28016640,
+          "peak_rss_bytes": 424488960,
+          "private_bytes": 19255296,
+          "pagefile_bytes": 19255296,
+          "peak_pagefile_bytes": 146767872
+        },
+        "before_load_psutil": {
+          "rss_bytes": 25321472,
+          "rss_mb": 24.148,
+          "peak_wset_bytes": 25321472,
+          "peak_wset_mb": 24.148,
+          "private_bytes": 17043456,
+          "private_mb": 16.254,
+          "vms_bytes": 17043456,
+          "vms_mb": 16.254
+        },
+        "after_load_psutil": {
+          "rss_bytes": 207757312,
+          "rss_mb": 198.133,
+          "peak_wset_bytes": 207757312,
+          "peak_wset_mb": 198.133,
+          "private_bytes": 143228928,
+          "private_mb": 136.594,
+          "vms_bytes": 143228928,
+          "vms_mb": 136.594
+        },
+        "after_gen_psutil": {
+          "rss_bytes": 421216256,
+          "rss_mb": 401.703,
+          "peak_wset_bytes": 424488960,
+          "peak_wset_mb": 404.824,
+          "private_bytes": 144265216,
+          "private_mb": 137.582,
+          "vms_bytes": 144265216,
+          "vms_mb": 137.582
+        },
+        "after_unload_psutil": {
+          "rss_bytes": 28016640,
+          "rss_mb": 26.719,
+          "peak_wset_bytes": 424488960,
+          "peak_wset_mb": 404.824,
+          "private_bytes": 19255296,
+          "private_mb": 18.363,
+          "vms_bytes": 19255296,
+          "vms_mb": 18.363
+        },
+        "pool_before_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_load": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 0,
+          "pool_hits": 0,
+          "pool_misses": 0,
+          "total_allocated_bytes": 0
+        },
+        "pool_after_gen": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 30528,
+          "peak_in_use_bytes": 28032,
+          "pool_hits": 14987,
+          "pool_misses": 13,
+          "total_allocated_bytes": 30528
+        },
+        "pool_after_unload": {
+          "current_in_use_bytes": 0,
+          "cached_free_bytes": 0,
+          "peak_in_use_bytes": 28032,
+          "pool_hits": 14987,
+          "pool_misses": 13,
+          "total_allocated_bytes": 30528
+        }
+      },
+      "kv_cache_bytes_by_case": {
+        "short_5_gen16": 967680,
+        "medium_34_gen16": 2304000
+      }
+    },
+    "hf_135m_fp32": {
+      "model": "SmolLM2-135M",
+      "engine": "HuggingFace-Transformers",
+      "disk_offloaded": false,
+      "weight_memory": null,
+      "memory_lifecycle": {
+        "before_load_psutil": {
+          "rss_bytes": 426729472,
+          "rss_mb": 406.961,
+          "peak_wset_bytes": 426729472,
+          "peak_wset_mb": 406.961,
+          "private_bytes": 1129828352,
+          "private_mb": 1077.488,
+          "vms_bytes": 1129828352,
+          "vms_mb": 1077.488
+        },
+        "after_load_psutil": {
+          "rss_bytes": 1005469696,
+          "rss_mb": 958.891,
+          "peak_wset_bytes": 1274155008,
+          "peak_wset_mb": 1215.129,
+          "private_bytes": 1859051520,
+          "private_mb": 1772.93,
+          "vms_bytes": 1859051520,
+          "vms_mb": 1772.93
+        },
+        "after_gen_psutil": {
+          "rss_bytes": 1022406656,
+          "rss_mb": 975.043,
+          "peak_wset_bytes": 1274155008,
+          "peak_wset_mb": 1215.129,
+          "private_bytes": 1840599040,
+          "private_mb": 1755.332,
+          "vms_bytes": 1840599040,
+          "vms_mb": 1755.332
+        },
+        "after_unload_psutil": {
+          "rss_bytes": 1022406656,
+          "rss_mb": 975.043,
+          "peak_wset_bytes": 1274155008,
+          "peak_wset_mb": 1215.129,
+          "private_bytes": 1840599040,
+          "private_mb": 1755.332,
+          "vms_bytes": 1840599040,
+          "vms_mb": 1755.332
+        }
+      },
+      "kv_cache_bytes_by_case": {
+        "short_5_gen16": 921600,
+        "medium_34_gen16": 2257920
+      }
+    },
+    "hf_135m_bf16": {
+      "model": "SmolLM2-135M",
+      "engine": "HuggingFace-Transformers",
+      "disk_offloaded": false,
+      "weight_memory": null,
+      "memory_lifecycle": {
+        "before_load_psutil": {
+          "rss_bytes": 428425216,
+          "rss_mb": 408.578,
+          "peak_wset_bytes": 428425216,
+          "peak_wset_mb": 408.578,
+          "private_bytes": 1130913792,
+          "private_mb": 1078.523,
+          "vms_bytes": 1130913792,
+          "vms_mb": 1078.523
+        },
+        "after_load_psutil": {
+          "rss_bytes": 465969152,
+          "rss_mb": 444.383,
+          "peak_wset_bytes": 465969152,
+          "peak_wset_mb": 444.383,
+          "private_bytes": 1467723776,
+          "private_mb": 1399.73,
+          "vms_bytes": 1467723776,
+          "vms_mb": 1399.73
+        },
+        "after_gen_psutil": {
+          "rss_bytes": 740044800,
+          "rss_mb": 705.762,
+          "peak_wset_bytes": 744067072,
+          "peak_wset_mb": 709.598,
+          "private_bytes": 1438760960,
+          "private_mb": 1372.109,
+          "vms_bytes": 1438760960,
+          "vms_mb": 1372.109
+        },
+        "after_unload_psutil": {
+          "rss_bytes": 471019520,
+          "rss_mb": 449.199,
+          "peak_wset_bytes": 744067072,
+          "peak_wset_mb": 709.598,
+          "private_bytes": 1169170432,
+          "private_mb": 1115.008,
+          "vms_bytes": 1169170432,
+          "vms_mb": 1115.008
+        }
+      },
+      "kv_cache_bytes_by_case": {
+        "short_5_gen16": 460800,
+        "medium_34_gen16": 1128960
+      }
+    }
+  },
+  "key_findings": {
+    "aurel_1_7b_zero_disk_offload": true,
+    "hf_1_7b_fp32_requires_disk_offload_on_8gb_host": true,
+    "def007_token_embeddings_fp32_promotion_1_7b_bytes": 403054592,
+    "aurel_1_7b_mmap_weight_bytes": 3221225472
+  }
+}

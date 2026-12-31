@@ -1,0 +1,97 @@
+﻿=== PYTEST UNIT SUITE ===
+Timestamp: 2026-12-31T09:22:40.2304775+05:30
+Command: E:\js.bsic\python.exe -m pytest tests/unit -v -ra
+DurationSec: 4.67
+ExitCode: 0
+=== OUTPUT ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- E:\js.bsic\python.exe
+cachedir: .pytest_cache
+rootdir: D:\FunPlus\Desktop\Inference(Attention)
+configfile: pyproject.toml
+plugins: anyio-4.14.0
+collecting ... collected 72 items
+
+tests/unit/test_profiler.py::test_process_memory_info_available PASSED   [  1%]
+tests/unit/test_profiler.py::test_profiler_preserves_exact_outputs_and_timing_consistency[cpu_scalar] PASSED [  2%]
+tests/unit/test_profiler.py::test_profiler_preserves_exact_outputs_and_timing_consistency[cpu_avx2] PASSED [  4%]
+tests/unit/test_profiler.py::test_repeated_request_memory_growth_and_toggle PASSED [  5%]
+tests/unit/test_profiler.py::test_cli_profile_single_json_output_repeated_and_matrix PASSED [  6%]
+tests/unit/test_python_reference.py::test_elementwise_ops_vs_numpy[backend0] PASSED [  8%]
+tests/unit/test_python_reference.py::test_elementwise_ops_vs_numpy[backend1] PASSED [  9%]
+tests/unit/test_python_reference.py::test_matmul_and_transpose_vs_pytorch[backend0] PASSED [ 11%]
+tests/unit/test_python_reference.py::test_matmul_and_transpose_vs_pytorch[backend1] PASSED [ 12%]
+tests/unit/test_python_reference.py::test_linear_fp32_fp16_bf16_vs_pytorch[backend0] PASSED [ 13%]
+tests/unit/test_python_reference.py::test_linear_fp32_fp16_bf16_vs_pytorch[backend1] PASSED [ 15%]
+tests/unit/test_python_reference.py::test_softmax_silu_gelu_swiglu_vs_pytorch[backend0] PASSED [ 16%]
+tests/unit/test_python_reference.py::test_softmax_silu_gelu_swiglu_vs_pytorch[backend1] PASSED [ 18%]
+tests/unit/test_python_reference.py::test_rmsnorm_and_layernorm_vs_pytorch[backend0] PASSED [ 19%]
+tests/unit/test_python_reference.py::test_rmsnorm_and_layernorm_vs_pytorch[backend1] PASSED [ 20%]
+tests/unit/test_python_reference.py::test_rope_vs_pytorch[False-backend0] PASSED [ 22%]
+tests/unit/test_python_reference.py::test_rope_vs_pytorch[False-backend1] PASSED [ 23%]
+tests/unit/test_python_reference.py::test_rope_vs_pytorch[True-backend0] PASSED [ 25%]
+tests/unit/test_python_reference.py::test_rope_vs_pytorch[True-backend1] PASSED [ 26%]
+tests/unit/test_python_reference.py::test_embedding_vs_pytorch[backend0] PASSED [ 27%]
+tests/unit/test_python_reference.py::test_embedding_vs_pytorch[backend1] PASSED [ 29%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[4-True-backend0] PASSED [ 30%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[4-True-backend1] PASSED [ 31%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[4-False-backend0] PASSED [ 33%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[4-False-backend1] PASSED [ 34%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[2-True-backend0] PASSED [ 36%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[2-True-backend1] PASSED [ 37%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[2-False-backend0] PASSED [ 38%]
+tests/unit/test_python_reference.py::test_attention_naive_and_tiled_vs_pytorch[2-False-backend1] PASSED [ 40%]
+tests/unit/test_python_reference.py::test_quantization_formats_and_linear_vs_reference[backend0] PASSED [ 41%]
+tests/unit/test_python_reference.py::test_quantization_formats_and_linear_vs_reference[backend1] PASSED [ 43%]
+tests/unit/test_python_reference.py::test_python_native_boundary_validation PASSED [ 44%]
+tests/unit/test_python_reference.py::test_strict_int_validation_rejects_bool_and_float PASSED [ 45%]
+tests/unit/test_python_reference.py::test_deleting_native_error_attr_does_not_crash_translation PASSED [ 47%]
+tests/unit/test_pytorch_importer.py::test_plain_state_dict_conversion_bitwise_exact PASSED [ 48%]
+tests/unit/test_pytorch_importer.py::test_wrapped_state_dict_variants_and_config_export PASSED [ 50%]
+tests/unit/test_pytorch_importer.py::test_malicious_pickle_eval_and_os_system_rejected_without_execution PASSED [ 51%]
+tests/unit/test_pytorch_importer.py::test_oversized_checkpoint_and_source_overwrite_protection PASSED [ 52%]
+tests/unit/test_pytorch_importer.py::test_rejects_unsupported_tensor_dtypes_and_layouts PASSED [ 54%]
+tests/unit/test_pytorch_importer.py::test_rejects_old_or_unparseable_torch_version PASSED [ 55%]
+tests/unit/test_pytorch_importer.py::test_rejects_reserved_metadata_tensor_name PASSED [ 56%]
+tests/unit/test_pytorch_importer.py::test_singleton_stride_transposed_tensor_and_zero_numel_without_numpy PASSED [ 58%]
+tests/unit/test_pytorch_importer.py::test_blocks_output_filename_config_collision_before_writing PASSED [ 59%]
+tests/unit/test_pytorch_importer.py::test_blocks_deflate_zip_bomb_and_zip_traversal_before_torch_load PASSED [ 61%]
+tests/unit/test_pytorch_importer.py::test_refuses_silent_overwrite_of_existing_outputs_unless_explicit PASSED [ 62%]
+tests/unit/test_pytorch_importer.py::test_rejects_legacy_non_zip_pytorch_checkpoints_before_load PASSED [ 63%]
+tests/unit/test_pytorch_importer.py::test_overwrite_refuses_preexisting_symlink_destination PASSED [ 65%]
+tests/unit/test_pytorch_importer.py::test_rejects_custom_torch_add_safe_globals_allowlist PASSED [ 66%]
+tests/unit/test_pytorch_importer.py::test_lazy_negated_tensor_exports_true_logical_values PASSED [ 68%]
+tests/unit/test_tokenizer_hf_reference.py::test_digits_pre_tokenizer_matches_hf_reference[False] PASSED [ 69%]
+tests/unit/test_tokenizer_hf_reference.py::test_digits_pre_tokenizer_matches_hf_reference[True] PASSED [ 70%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_true_then_byte_level_no_prefix] PASSED [ 72%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_false_then_byte_level_no_prefix] PASSED [ 73%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_true_then_byte_level_prefix] PASSED [ 75%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[byte_level_no_prefix_then_digits_true] PASSED [ 76%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[whitespace_then_digits_true] PASSED [ 77%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[digits_true_then_whitespace] PASSED [ 79%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[whitespace_split_then_digits_false] PASSED [ 80%]
+tests/unit/test_tokenizer_hf_reference.py::test_sequence_pre_tokenizers_order_and_offsets_match_hf_reference[nested_sequence_digits_true_then_byte_level] PASSED [ 81%]
+tests/unit/test_tokenizer_hf_reference.py::test_smollm2_135m_tokenizer_exact_id_parity_with_huggingface PASSED [ 83%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[split_standalone_string] PASSED [ 84%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[split_standalone_regex] PASSED [ 86%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[sequence_split_byte_level] PASSED [ 87%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[metaspace_pre_tokenizer] PASSED [ 88%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[punctuation_pre_tokenizer] PASSED [ 90%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[bert_pre_tokenizer] PASSED [ 91%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[normalizer_lowercase] PASSED [ 93%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[normalizer_nfc] PASSED [ 94%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[post_processor_template_processing] PASSED [ 95%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[decoder_metaspace] PASSED [ 97%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[invalid_digits_individual_digits_type] PASSED [ 98%]
+tests/unit/test_tokenizer_hf_reference.py::test_unsupported_tokenizer_components_fail_explicitly[unsupported_model_unigram] PASSED [100%]
+
+============================== warnings summary ===============================
+E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14
+  E:\js.bsic\Lib\site-packages\anyio\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 72 passed, 1 warning in 3.82s ========================

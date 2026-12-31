@@ -1,0 +1,189 @@
+﻿=== CTEST REGRESSION RUN ===
+Timestamp: 2026-12-31T09:21:34.9200858+05:30
+Command: E:\js.bsic\Lib\site-packages\cmake\data\bin\ctest.exe --test-dir build --output-on-failure
+DurationSec: 37.668
+ExitCode: 0
+=== OUTPUT ===
+Test project D:/FunPlus/Desktop/Inference(Attention)/build
+      Start  1: TensorCoreTest.CreationMetadataAndCheckedIndexing
+ 1/89 Test  #1: TensorCoreTest.CreationMetadataAndCheckedIndexing ....................................................   Passed    0.24 sec
+      Start  2: TensorCoreTest.RejectsInvalidShapesAndIntegerOverflow
+ 2/89 Test  #2: TensorCoreTest.RejectsInvalidShapesAndIntegerOverflow ................................................   Passed    0.01 sec
+      Start  3: TensorCoreTest.ViewsReshapesSlicesTransposeContiguousClone
+ 3/89 Test  #3: TensorCoreTest.ViewsReshapesSlicesTransposeContiguousClone ...........................................   Passed    0.01 sec
+      Start  4: TensorCoreTest.ExternalReadOnlyEnforcement
+ 4/89 Test  #4: TensorCoreTest.ExternalReadOnlyEnforcement ...........................................................   Passed    0.01 sec
+      Start  5: JsonParserTest.ValidComplexJsonAndUnicodeSurrogates
+ 5/89 Test  #5: JsonParserTest.ValidComplexJsonAndUnicodeSurrogates ..................................................   Passed    0.01 sec
+      Start  6: JsonParserTest.RejectsMalformedAndLimitViolations
+ 6/89 Test  #6: JsonParserTest.RejectsMalformedAndLimitViolations ....................................................   Passed    0.01 sec
+      Start  7: OperatorsScalarTest.ElementwiseAndScale
+ 7/89 Test  #7: OperatorsScalarTest.ElementwiseAndScale ..............................................................   Passed    0.01 sec
+      Start  8: OperatorsScalarTest.MatmulLinearTranspose2D
+ 8/89 Test  #8: OperatorsScalarTest.MatmulLinearTranspose2D ..........................................................   Passed    0.01 sec
+      Start  9: OperatorsScalarTest.SoftmaxNumericalStabilityAndAxes
+ 9/89 Test  #9: OperatorsScalarTest.SoftmaxNumericalStabilityAndAxes .................................................   Passed    0.01 sec
+      Start 10: OperatorsScalarTest.ActivationsNormsRopeEmbeddingSwiglu
+10/89 Test #10: OperatorsScalarTest.ActivationsNormsRopeEmbeddingSwiglu ..............................................   Passed    0.01 sec
+      Start 11: CoreRegressionTest.JsonStringLiteralCtorUtf8ValidationAndChainedEmptySlices
+11/89 Test #11: CoreRegressionTest.JsonStringLiteralCtorUtf8ValidationAndChainedEmptySlices ..........................   Passed    0.01 sec
+      Start 12: CoreRegressionTest.DtypeStorageBytesPackedValidationAndZeroNumelNoOverflow
+12/89 Test #12: CoreRegressionTest.DtypeStorageBytesPackedValidationAndZeroNumelNoOverflow ...........................   Passed    0.01 sec
+      Start 13: HalfPrecisionTest.Fp16AndBf16BitLevelConversions
+13/89 Test #13: HalfPrecisionTest.Fp16AndBf16BitLevelConversions .....................................................   Passed    0.08 sec
+      Start 14: BackendEquivalenceTest.ScalarVsAvx2AllOperators
+14/89 Test #14: BackendEquivalenceTest.ScalarVsAvx2AllOperators ......................................................   Passed    0.01 sec
+      Start 15: BackendEquivalenceTest.Avx2BlockedMultiThreadedLinearAndAttentionMicrokernels
+15/89 Test #15: BackendEquivalenceTest.Avx2BlockedMultiThreadedLinearAndAttentionMicrokernels ........................   Passed    0.25 sec
+      Start 16: QuantizationTest.RoundTripAndLinearAccuracy
+16/89 Test #16: QuantizationTest.RoundTripAndLinearAccuracy ..........................................................   Passed    0.01 sec
+      Start 17: AttentionTest.TiledFlashAttentionMatchesNaiveAcrossModes
+17/89 Test #17: AttentionTest.TiledFlashAttentionMatchesNaiveAcrossModes .............................................   Passed    0.01 sec
+      Start 18: MemoryPoolTest.AlignmentReusePeakLimitAndOutlivingSafety
+18/89 Test #18: MemoryPoolTest.AlignmentReusePeakLimitAndOutlivingSafety .............................................   Passed    0.01 sec
+      Start 19: MmapFileTest.ReadonlyEmptyMissingDirectoryAndMaxLimit
+19/89 Test #19: MmapFileTest.ReadonlyEmptyMissingDirectoryAndMaxLimit ................................................   Passed    0.02 sec
+      Start 20: CudaCapabilityTest.ExplicitErrorWhenUnavailableNoSilentFallback
+20/89 Test #20: CudaCapabilityTest.ExplicitErrorWhenUnavailableNoSilentFallback ......................................   Passed    0.01 sec
+      Start 21: QuantizationAndBackendRegressionTest.NonFp32Avx2TransposeAndInt4QuantEdgeValidation
+21/89 Test #21: QuantizationAndBackendRegressionTest.NonFp32Avx2TransposeAndInt4QuantEdgeValidation ..................   Passed    0.01 sec
+      Start 22: OperatorsAndBackendsRegressionTest.TiledAttentionLargeFiniteValuesNoOverflow
+22/89 Test #22: OperatorsAndBackendsRegressionTest.TiledAttentionLargeFiniteValuesNoOverflow .........................   Passed    0.01 sec
+      Start 23: OperatorsAndBackendsRegressionTest.QuantizersRejectNonFiniteHandleSubnormalsAndAvoidLinearOverflow
+23/89 Test #23: OperatorsAndBackendsRegressionTest.QuantizersRejectNonFiniteHandleSubnormalsAndAvoidLinearOverflow ...   Passed    0.01 sec
+      Start 24: OperatorsAndBackendsRegressionTest.Avx2NormsLargeValuesEmbeddingHiddenZeroAndRopeOverflow
+24/89 Test #24: OperatorsAndBackendsRegressionTest.Avx2NormsLargeValuesEmbeddingHiddenZeroAndRopeOverflow ............   Passed    0.01 sec
+      Start 25: OperatorsAndBackendsRegressionTest.AttentionPreScaleNoOverflowAndCausalMaskedNanIsolation
+25/89 Test #25: OperatorsAndBackendsRegressionTest.AttentionPreScaleNoOverflowAndCausalMaskedNanIsolation ............   Passed    0.01 sec
+      Start 26: OperatorsAndBackendsRegressionTest.AttentionTiledNanPropagationAndMultiTileGqaParity
+26/89 Test #26: OperatorsAndBackendsRegressionTest.AttentionTiledNanPropagationAndMultiTileGqaParity .................   Passed    0.03 sec
+      Start 27: LoadersSecurityTest.SafetensorsValidMultiDtypeAndZeroCopy
+27/89 Test #27: LoadersSecurityTest.SafetensorsValidMultiDtypeAndZeroCopy ............................................   Passed    0.11 sec
+      Start 28: LoadersSecurityTest.SafetensorsShardedDirectoryAndSniffing
+28/89 Test #28: LoadersSecurityTest.SafetensorsShardedDirectoryAndSniffing ...........................................   Passed    0.02 sec
+      Start 29: LoadersSecurityTest.SafetensorsSecurityRejectsMalformed
+29/89 Test #29: LoadersSecurityTest.SafetensorsSecurityRejectsMalformed ..............................................   Passed    0.07 sec
+      Start 30: LoadersSecurityTest.GgufValidV2AndV3AllSupportedDtypesAndConfig
+30/89 Test #30: LoadersSecurityTest.GgufValidV2AndV3AllSupportedDtypesAndConfig ......................................   Passed    0.03 sec
+      Start 31: LoadersSecurityTest.GgufSecurityRejectsMalformedAndUnsupportedQuant
+31/89 Test #31: LoadersSecurityTest.GgufSecurityRejectsMalformedAndUnsupportedQuant ..................................   Passed    0.09 sec
+      Start 32: LoadersSecurityTest.DeterministicFuzzSafetensorsAndGguf
+32/89 Test #32: LoadersSecurityTest.DeterministicFuzzSafetensorsAndGguf ..............................................   Passed    0.88 sec
+      Start 33: LoadersSecurityTest.PathTraversalBlockedAndStringsSanitized
+33/89 Test #33: LoadersSecurityTest.PathTraversalBlockedAndStringsSanitized ..........................................   Passed    0.02 sec
+      Start 34: LoadersSecurityTest.ResourceLimitsAndModelConfigValidation
+34/89 Test #34: LoadersSecurityTest.ResourceLimitsAndModelConfigValidation ...........................................   Passed    0.02 sec
+      Start 35: LoadersSecurityTest.SafetensorsMixedDtypeUnalignedReadsSafely
+35/89 Test #35: LoadersSecurityTest.SafetensorsMixedDtypeUnalignedReadsSafely ........................................   Passed    0.02 sec
+      Start 36: LoadersSecurityTest.MultiEosTokenIdsParsedAndValidated
+36/89 Test #36: LoadersSecurityTest.MultiEosTokenIdsParsedAndValidated ...............................................   Passed    0.01 sec
+      Start 37: LoadersSecurityTest.RejectsUnsupportedRopeScalingSlidingWindowAndAlibi
+37/89 Test #37: LoadersSecurityTest.RejectsUnsupportedRopeScalingSlidingWindowAndAlibi ...............................   Passed    0.02 sec
+      Start 38: TransformerLayersTest.LinearLayerWithAndWithoutBias
+38/89 Test #38: TransformerLayersTest.LinearLayerWithAndWithoutBias ..................................................   Passed    0.13 sec
+      Start 39: TransformerLayersTest.NormLayerRMSNormAndLayerNorm
+39/89 Test #39: TransformerLayersTest.NormLayerRMSNormAndLayerNorm ...................................................   Passed    0.01 sec
+      Start 40: TransformerLayersTest.SwiGLUAndGeGLUMlp
+40/89 Test #40: TransformerLayersTest.SwiGLUAndGeGLUMlp ..............................................................   Passed    0.01 sec
+      Start 41: TransformerLayersTest.AttentionLayerMHAAndGQAWithKVCacheEquivalence
+41/89 Test #41: TransformerLayersTest.AttentionLayerMHAAndGQAWithKVCacheEquivalence ..................................   Passed    0.02 sec
+      Start 42: TransformerLayersTest.DecoderBlockFullVsIncremental
+42/89 Test #42: TransformerLayersTest.DecoderBlockFullVsIncremental ..................................................   Passed    0.01 sec
+      Start 43: CharlatanArchitectureTest.VariantV1RMSNormMHANativeWeightsAndKVCacheEquivalence
+43/89 Test #43: CharlatanArchitectureTest.VariantV1RMSNormMHANativeWeightsAndKVCacheEquivalence ......................   Passed    0.01 sec
+      Start 44: CharlatanArchitectureTest.VariantV2GQAQKNormTiedEmbeddings
+44/89 Test #44: CharlatanArchitectureTest.VariantV2GQAQKNormTiedEmbeddings ...........................................   Passed    0.01 sec
+      Start 45: CharlatanArchitectureTest.VariantLayerNormGeGLUGGUFWeights
+45/89 Test #45: CharlatanArchitectureTest.VariantLayerNormGeGLUGGUFWeights ...........................................   Passed    0.01 sec
+      Start 46: CharlatanArchitectureTest.RejectsMissingAndMisshapenWeights
+46/89 Test #46: CharlatanArchitectureTest.RejectsMissingAndMisshapenWeights ..........................................   Passed    0.01 sec
+      Start 47: TokenizerTest.WordLevelAndBPEJsonRoundTrip
+47/89 Test #47: TokenizerTest.WordLevelAndBPEJsonRoundTrip ...........................................................   Passed    0.02 sec
+      Start 48: SamplerTest.GreedyTopKTopPRepetitionPenaltyAndValidation
+48/89 Test #48: SamplerTest.GreedyTopKTopPRepetitionPenaltyAndValidation .............................................   Passed    0.01 sec
+      Start 49: InferenceEngineTest.GenerateStreamingCancellationAndResourceLimits
+49/89 Test #49: InferenceEngineTest.GenerateStreamingCancellationAndResourceLimits ...................................   Passed    0.01 sec
+      Start 50: LlamaArchitectureTest.Llama2MHAUntiedHFAndGGUFEquivalence
+50/89 Test #50: LlamaArchitectureTest.Llama2MHAUntiedHFAndGGUFEquivalence ............................................   Passed    0.01 sec
+      Start 51: LlamaArchitectureTest.Llama3GQATiedEmbeddings
+51/89 Test #51: LlamaArchitectureTest.Llama3GQATiedEmbeddings ........................................................   Passed    0.01 sec
+      Start 52: LlamaArchitectureTest.RejectsUnsupportedDeviationsExplicitly
+52/89 Test #52: LlamaArchitectureTest.RejectsUnsupportedDeviationsExplicitly .........................................   Passed    0.01 sec
+      Start 53: QwenArchitectureTest.Qwen2GQARequiredQKVBiasNoOBiasHFAndGGUFEquivalence
+53/89 Test #53: QwenArchitectureTest.Qwen2GQARequiredQKVBiasNoOBiasHFAndGGUFEquivalence ..............................   Passed    0.01 sec
+      Start 54: QwenArchitectureTest.Qwen3StyleQKNormWithDecoupledHeadDim
+54/89 Test #54: QwenArchitectureTest.Qwen3StyleQKNormWithDecoupledHeadDim ............................................   Passed    0.01 sec
+      Start 55: QwenArchitectureTest.RejectsMissingQKVBiasAndUnsupportedConfigs
+55/89 Test #55: QwenArchitectureTest.RejectsMissingQKVBiasAndUnsupportedConfigs ......................................   Passed    0.01 sec
+      Start 56: ArchitectureRegistryTest.SupportedListAndUnknownArchitectureRejection
+56/89 Test #56: ArchitectureRegistryTest.SupportedListAndUnknownArchitectureRejection ................................   Passed    0.01 sec
+      Start 57: BatchInferenceTest.BatchedGenerationMatchesSingleSequenceExactly
+57/89 Test #57: BatchInferenceTest.BatchedGenerationMatchesSingleSequenceExactly .....................................   Passed    0.02 sec
+      Start 58: BatchInferenceTest.RejectsBatchExceedingMaxBatchSize
+58/89 Test #58: BatchInferenceTest.RejectsBatchExceedingMaxBatchSize .................................................   Passed    0.01 sec
+      Start 59: InferenceEngineRegressionTest.MultiEosStopsOnSecondEosId
+59/89 Test #59: InferenceEngineRegressionTest.MultiEosStopsOnSecondEosId .............................................   Passed    0.01 sec
+      Start 60: InferenceEngineRegressionTest.ReentrantUnloadAndLoadInsideStreamCallbackRejected
+60/89 Test #60: InferenceEngineRegressionTest.ReentrantUnloadAndLoadInsideStreamCallbackRejected .....................   Passed    0.01 sec
+      Start 61: InferenceEngineRegressionTest.RejectsCudaBackendUpfrontInLoadFromMemory
+61/89 Test #61: InferenceEngineRegressionTest.RejectsCudaBackendUpfrontInLoadFromMemory ..............................   Passed    0.01 sec
+      Start 62: InferenceEngineRegressionTest.ConcurrentGenerateAndUnloadRemainsMemorySafe
+62/89 Test #62: InferenceEngineRegressionTest.ConcurrentGenerateAndUnloadRemainsMemorySafe ...........................   Passed    0.01 sec
+      Start 63: TokenizerRegressionTest.ByteHexDecodeAddedTokensWhitespaceGroupsAndNormalizerRejection
+63/89 Test #63: TokenizerRegressionTest.ByteHexDecodeAddedTokensWhitespaceGroupsAndNormalizerRejection ...............   Passed    0.05 sec
+      Start 64: ArchitectureRegressionTest.CharlatanAndLlamaRejectUnexpectedBiasQkNormAndLayerNormBiasTensors
+64/89 Test #64: ArchitectureRegressionTest.CharlatanAndLlamaRejectUnexpectedBiasQkNormAndLayerNormBiasTensors ........   Passed    0.01 sec
+      Start 65: ArchitectureRegressionTest.RunDecoderForwardDoesNotAdvanceKvCacheOnDownstreamFailure
+65/89 Test #65: ArchitectureRegressionTest.RunDecoderForwardDoesNotAdvanceKvCacheOnDownstreamFailure .................   Passed    0.01 sec
+      Start 66: ArchitectureRegressionTest.AllArchitecturesRejectMlpBiasesAndQwenRejectsNormBiases
+66/89 Test #66: ArchitectureRegressionTest.AllArchitecturesRejectMlpBiasesAndQwenRejectsNormBiases ...................   Passed    0.01 sec
+      Start 67: ArchitectureRegressionTest.KvCacheAndDecoderForwardRejectForwardGapsWhileAllowingAppendAndRewind
+67/89 Test #67: ArchitectureRegressionTest.KvCacheAndDecoderForwardRejectForwardGapsWhileAllowingAppendAndRewind .....   Passed    0.01 sec
+      Start 68: ArchitectureRegressionTest.TiedEmbeddingsRejectExplicitLmHeadAndFailedRewindTruncatesKvCache
+68/89 Test #68: ArchitectureRegressionTest.TiedEmbeddingsRejectExplicitLmHeadAndFailedRewindTruncatesKvCache .........   Passed    0.01 sec
+      Start 69: RuntimeHardeningRegressionTest.KvCacheUpdateHandlesOverlappingAndCrossAliasedSlices
+69/89 Test #69: RuntimeHardeningRegressionTest.KvCacheUpdateHandlesOverlappingAndCrossAliasedSlices ..................   Passed    0.01 sec
+      Start 70: RuntimeHardeningRegressionTest.OversizedPromptRejectedBeforeTokenization
+70/89 Test #70: RuntimeHardeningRegressionTest.OversizedPromptRejectedBeforeTokenization .............................   Passed    0.01 sec
+      Start 71: RuntimeHardeningRegressionTest.StreamCallbackReceivesFinalEventOnImmediateEosAndStopToken
+71/89 Test #71: RuntimeHardeningRegressionTest.StreamCallbackReceivesFinalEventOnImmediateEosAndStopToken ............   Passed    0.01 sec
+      Start 72: RuntimeHardeningRegressionTest.MissingTokenizerAssetsRejectTextGenerateButAllowTokenInference
+72/89 Test #72: RuntimeHardeningRegressionTest.MissingTokenizerAssetsRejectTextGenerateButAllowTokenInference ........   Passed    0.02 sec
+      Start 73: RuntimeHardeningRegressionTest.Bf16GqaLlamaMultiTileKvCacheEquivalenceAndUnlimitedHostLimit
+73/89 Test #73: RuntimeHardeningRegressionTest.Bf16GqaLlamaMultiTileKvCacheEquivalenceAndUnlimitedHostLimit ..........   Passed    0.62 sec
+      Start 74: RuntimeHardeningRegressionTest.RealSmolLM2PhaseCFullVsCachedMultiTileEquivalence
+74/89 Test #74: RuntimeHardeningRegressionTest.RealSmolLM2PhaseCFullVsCachedMultiTileEquivalence .....................   Passed   32.82 sec
+      Start 75: RuntimeHardeningRegressionTest.SamplerNanVsNegInfNegativeLogitsTieBreakAndNoOpRepPenalty
+75/89 Test #75: RuntimeHardeningRegressionTest.SamplerNanVsNegInfNegativeLogitsTieBreakAndNoOpRepPenalty .............   Passed    0.01 sec
+      Start 76: RuntimeHardeningRegressionTest.DecoderPreValidatesKvCacheHeadDimsWithoutMutatingSeqLen
+76/89 Test #76: RuntimeHardeningRegressionTest.DecoderPreValidatesKvCacheHeadDimsWithoutMutatingSeqLen ...............   Passed    0.01 sec
+      Start 77: TokenizerDigitsTest.DigitsIndividualFalseKeepsNumericSpansAndOffsets
+77/89 Test #77: TokenizerDigitsTest.DigitsIndividualFalseKeepsNumericSpansAndOffsets .................................   Passed    0.08 sec
+      Start 78: TokenizerDigitsTest.DigitsIndividualTrueSplitsEachDigitAndPreservesOffsets
+78/89 Test #78: TokenizerDigitsTest.DigitsIndividualTrueSplitsEachDigitAndPreservesOffsets ...........................   Passed    0.03 sec
+      Start 79: TokenizerDigitsTest.DigitsUnicodeNumericCharactersAndOffsets
+79/89 Test #79: TokenizerDigitsTest.DigitsUnicodeNumericCharactersAndOffsets .........................................   Passed    0.01 sec
+      Start 80: TokenizerDigitsTest.DigitsInsideSequencePreservesStepOrderAndOffsets
+80/89 Test #80: TokenizerDigitsTest.DigitsInsideSequencePreservesStepOrderAndOffsets .................................   Passed    0.04 sec
+      Start 81: TokenizerDigitsTest.RejectsInvalidDigitsConfigAndUnsupportedComponentsExplicitly
+81/89 Test #81: TokenizerDigitsTest.RejectsInvalidDigitsConfigAndUnsupportedComponentsExplicitly .....................   Passed    0.09 sec
+      Start 82: TokenizerDigitsTest.SmolLM2TokenizerJsonLoadsAndMatchesExpectedTokens
+82/89 Test #82: TokenizerDigitsTest.SmolLM2TokenizerJsonLoadsAndMatchesExpectedTokens ................................   Passed    0.09 sec
+      Start 83: TokenizerDigitsTest.JsonSemanticsByteFallbackWordLevelSpecialFalseMergesAndPreMergeUnk
+83/89 Test #83: TokenizerDigitsTest.JsonSemanticsByteFallbackWordLevelSpecialFalseMergesAndPreMergeUnk ...............   Passed    0.07 sec
+      Start 84: ProfilerTest.ProcessMemoryQueryReturnsValidWindowsOrPosixStats
+84/89 Test #84: ProfilerTest.ProcessMemoryQueryReturnsValidWindowsOrPosixStats .......................................   Passed    0.10 sec
+      Start 85: ProfilerTest.DisabledByDefaultAndToggleWorksWithoutAlteringOutputs
+85/89 Test #85: ProfilerTest.DisabledByDefaultAndToggleWorksWithoutAlteringOutputs ...................................   Passed    0.02 sec
+      Start 86: ProfilerTest.TimingMeasurementsAreInternallyConsistentAcrossAllLayersAndSteps
+86/89 Test #86: ProfilerTest.TimingMeasurementsAreInternallyConsistentAcrossAllLayersAndSteps ........................   Passed    0.01 sec
+      Start 87: ProfilerTest.MemoryDiagnosticsTrackWeightsKvCacheScratchAndTemporaryTensors
+87/89 Test #87: ProfilerTest.MemoryDiagnosticsTrackWeightsKvCacheScratchAndTemporaryTensors ..........................   Passed    0.01 sec
+      Start 88: ProfilerTest.ExceptionInsideProfiledCallRestoresActiveProfilerCleanly
+88/89 Test #88: ProfilerTest.ExceptionInsideProfiledCallRestoresActiveProfilerCleanly ................................   Passed    0.01 sec
+      Start 89: ProfilerTest.LastTokenOnlyPrefillMatchesFullLogitsAndReducesTempMemory
+89/89 Test #89: ProfilerTest.LastTokenOnlyPrefillMatchesFullLogitsAndReducesTempMemory ...............................   Passed    0.02 sec
+
+100% tests passed out of 89
+
+Total Test time (real) =  37.59 sec
